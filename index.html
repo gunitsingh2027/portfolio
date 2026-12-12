@@ -202,6 +202,16 @@ h1 .ln>span{animation:up 1.15s var(--ease) both;animation-delay:calc(var(--i)*.1
 #configure .panel{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);background:var(--glass);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);border-radius:44px;padding:clamp(22px,4.4vw,56px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 60px 100px -50px rgba(10,27,33,.3)}
 .fld+.fld{margin-top:30px}
 .fld .l{display:block;font-weight:600;font-size:.95rem;margin-bottom:12px;color:var(--ink2)}
+ .cb{position:relative;max-width:440px}.cb .mg{position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--ink2);pointer-events:none}
+.cb input{width:100%;font:500 1.05rem var(--fb);color:var(--ink);padding:16px 44px 16px 46px;border-radius:99px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(10,27,33,.14);outline:0;transition:box-shadow .25s}
+.cb input:focus{box-shadow:inset 0 0 0 2px var(--ink)}.cb input::placeholder{color:rgba(10,27,33,.42)}
+.cx{position:absolute;right:12px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:0;background:rgba(10,27,33,.07);font-size:1.2rem;line-height:1;cursor:pointer;color:var(--ink2)}
+.cl{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 8px);list-style:none;margin:0;padding:6px;border-radius:22px;background:#fff;box-shadow:0 18px 50px rgba(10,27,33,.18),inset 0 0 0 1px rgba(10,27,33,.06)}
+.cl li{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;cursor:pointer;font-weight:600}
+.cl li small{display:block;font-weight:500;font-size:.78rem;color:var(--ink2)}
+.cl li[aria-selected=true],.cl li:hover{background:rgba(10,27,33,.06)}
+.cl .lg{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 1.15rem var(--fb)}
+.cl .em{cursor:default;color:var(--ink2);font-weight:500}.cl .em:hover{background:none}
 .seg{position:relative;display:inline-flex;flex-wrap:nowrap;background:rgba(10,27,33,.06);border-radius:99px;padding:4px;max-width:100%}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg label{position:relative;z-index:1;padding:10px 14px;border-radius:99px;font-weight:600;font-size:.92rem;cursor:pointer;color:var(--ink2);transition:color .3s;white-space:nowrap}
@@ -368,7 +378,6 @@ dialog[open] .sheet{animation:sh .55s var(--ease) both;transform-origin:var(--ox
 <a class="mark" href="#top" aria-label="Gunit Singh, back to top"><i>GS</i><span>Gunit Singh</span></a>
 <nav class="links" aria-label="Sections"><a href="#configure" data-s="configure">Configure</a><a href="#method" data-s="method">Method</a><a href="#work" data-s="work">Work</a><a href="#story" data-s="story">Story</a><a href="#contact" data-s="contact">Contact</a></nav>
 <div class="nav-r">
-<a id="lensPill" href="#configure" aria-label="Change who this page is cut for"><i></i><span id="lensTxt"></span></a>
 <button id="vibe" type="button" aria-label="Switch track">Drive</button>
 <button id="snd" type="button" aria-pressed="false" aria-label="Play background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Sound</span></button>
 <a class="btn sm dark" href="#contact">Hire me</a>
@@ -417,11 +426,14 @@ dialog[open] .sheet{animation:sh .55s var(--ease) both;transform-origin:var(--ox
 </div></div></div></section>
 
 <section id="configure"><div class="wrap">
-<div class="sec-top hd" id="cfgHd"><h2 class="big" aria-label="Make this page yours."><span class="ln"><span>Make this page</span></span><span class="ln"><span>yours.</span></span></h2><p class="sub">Tell me who’s reading and where you work. I’ll re-cut the page and re-colour it for you.</p></div>
+<div class="sec-top hd" id="cfgHd"><h2 class="big" aria-label="Find your company."><span class="ln"><span>Find your</span></span><span class="ln"><span>company.</span></span></h2><p class="sub">Type two or three letters. I’ll show the work closest to your world, and a view built for you.</p></div>
 <div class="panel">
 <div>
-<div class="fld"><span class="l" id="asL">I’m a</span><div class="seg" role="radiogroup" aria-labelledby="asL" id="seg"><span class="th" id="th"></span></div></div>
-<div class="fld"><label class="l" for="co">I’m from</label><select class="sel" id="co"></select></div>
+<div class="fld"><label class="l" for="cq">I’m from</label>
+<div class="cb" id="cb"><svg class="mg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<input id="cq" type="text" role="combobox" aria-expanded="false" aria-controls="cl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Try “zo”, “sw” or “go”">
+<button type="button" class="cx" id="cx" aria-label="Clear" hidden>×</button>
+<ul class="cl" id="cl" role="listbox" hidden></ul></div></div>
 <p class="hint">Nothing leaves your browser. I only remember your choice on this device.</p>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
@@ -505,12 +517,20 @@ const a=190+r(0)*30,b=150+r(1)*30;
 return `background:radial-gradient(55% 65% at ${r(2)*80}% ${r(3)*70}%,hsl(${a} 75% 84%),transparent),radial-gradient(50% 60% at ${40+r(4)*60}% ${40+r(5)*60}%,hsl(${b} 65% 82%),transparent),linear-gradient(135deg,#EAF3FA,#E2F5EE)`}
 
 /* ---------- build: hero lead, segmented control, select ---------- */
-const seg=$('#seg'),th=$('#th');
-Object.keys(AS).forEach(k=>seg.insertAdjacentHTML('beforeend',`<input type="radio" name="as" id="as-${k}" value="${k}"><label for="as-${k}">${AS[k].l}</label>`));
-$('#co').innerHTML='<option value="">Choose your company</option>'+Object.keys(CO).map(k=>`<option value="${k}">${CO[k].n}</option>`).join('')+'<option value="other">Somewhere else</option>';
-function moveThumb(){const l=seg.querySelector('input:checked+label');if(!l)return;th.style.width=l.offsetWidth+'px';th.style.transform=`translateX(${l.offsetLeft}px)`}
-seg.addEventListener('change',e=>{st.as=e.target.value;apply(true)});
-$('#co').addEventListener('change',e=>{st.co=e.target.value;apply(true)});
+const cq=$('#cq'),cl=$('#cl'),cx=$('#cx');let cAct=-1,cRes=[];
+const badge=k=>{const c=CO[k];return `<span class="lg" style="background:${c.acc};color:${onCol(c.acc)}" aria-hidden="true">${esc(c.n[0])}</span>`};
+function showList(q){q=q.trim().toLowerCase();cRes=Object.keys(CO).filter(k=>!q||CO[k].n.toLowerCase().includes(q)||k.includes(q));
+cl.innerHTML=cRes.length?cRes.map((k,i)=>`<li role="option" id="co-${k}" data-k="${k}" aria-selected="${i==cAct}">${badge(k)}<span>${esc(CO[k].n)}<small>See the ${esc(CO[k].n)} view</small></span></li>`).join(''):`<li class="em">Not on the list? Email me and I’ll cut one for you.</li>`;
+cl.hidden=false;cq.setAttribute('aria-expanded','true')}
+function hideList(){cl.hidden=true;cq.setAttribute('aria-expanded','false');cAct=-1}
+function pick(k){st.co=k;cq.value=CO[k].n;cx.hidden=false;hideList();apply(true)}
+cq.addEventListener('input',()=>{cAct=-1;cx.hidden=!cq.value;if(CO[st.co]&&cq.value!=CO[st.co].n){st.co='';apply(false)}showList(cq.value)});
+cq.addEventListener('focus',()=>{if(!CO[st.co])showList(cq.value)});
+cq.addEventListener('keydown',e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(cl.hidden)showList(cq.value);if(!cRes.length)return;cAct=(cAct+(e.key=='ArrowDown'?1:-1)+cRes.length)%cRes.length;[...cl.children].forEach((li,i)=>li.setAttribute('aria-selected',i==cAct));cq.setAttribute('aria-activedescendant','co-'+cRes[cAct])}
+else if(e.key=='Enter'){e.preventDefault();const k=cRes[cAct>=0?cAct:0];if(k&&!cl.hidden)pick(k)}else if(e.key=='Escape')hideList()});
+cl.addEventListener('mousedown',e=>{const li=e.target.closest('li[data-k]');if(li){e.preventDefault();pick(li.dataset.k)}});
+cx.addEventListener('click',()=>{cq.value='';cx.hidden=true;st.co='';apply(true);cq.focus();showList('')});
+document.addEventListener('click',e=>{if(!e.target.closest('#cb'))hideList()});
 
 /* ---------- manifesto words ---------- */
 const wEl=$('#words');wEl.innerHTML=wEl.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' ');
@@ -575,12 +595,11 @@ const lead=$('#lead'),txt=a.lead;
 if(user&&!reduce){lead.classList.add('x');setTimeout(()=>{lead.textContent=txt;lead.classList.remove('x')},260)}else lead.textContent=txt;
 const ids=c?c.start:a.start,page=c&&c.page?`<a class="btn" href="${c.page}">See the ${c.n} view ${ARROW}</a>`:'',note=st.co=='other'?`<span class="hand">not on the list? email me and I’ll cut one for you</span>`:'';
 $('#out').innerHTML=`<h3>${c?`For ${esc(c.n)}${st.as!='any'?` · ${esc(a.l.toLowerCase())}`:''}`:esc(a.h)}</h3><p>${esc(c?c.why:a.t)}</p><div><div class="k" style="margin-bottom:10px">Start here</div><div class="pills">${ids.map(i=>`<button class="pill" data-id="${i}" type="button">${esc(byId(i).title)}</button>`).join('')}</div></div><div class="row">${page}${note}<button class="lnk" id="share" type="button">Copy a link cut like this</button></div>`;
-$('#as-'+st.as).checked=true;$('#co').value=st.co;moveThumb();
-const lp=$('#lensPill');if(st.as!='any'){lp.classList.add('show');$('#lensTxt').textContent=a.l}else lp.classList.remove('show');
+if(CO[st.co]){cq.value=CO[st.co].n;cx.hidden=false}
 renderRail();
-const q=new URLSearchParams();if(CO[st.co])q.set('for',st.co);if(st.as!='any')q.set('as',st.as);
-try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);localStorage.setItem('gs-lens',JSON.stringify({as:st.as,co:st.co}))}catch(e){}
-if(user)toast(st.as!='any'?`Page re-cut for ${a.l.toLowerCase()}`:'Page reset')}
+const q=new URLSearchParams();if(CO[st.co])q.set('for',st.co);
+try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);localStorage.setItem('gs-lens',JSON.stringify({co:st.co}))}catch(e){}
+if(user&&c)toast(`${c.n} view ready`)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600)}
 $('#out').addEventListener('click',e=>{const s=e.target.closest('#share');if(s){const u=location.href;navigator.clipboard?navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>s.textContent=u):s.textContent=u}});
 
@@ -628,7 +647,7 @@ M.chs=chs.map(c=>abs(c));M.laps=$$('.lap').map(l=>({h:l.offsetHeight}));M.lapsTo
 M.sec={configure:M.cfg.t,method:abs($('#method')).t,work:M.w.t,story:M.story.t,next:M.next.t,contact:M.ct.t};
 M.foot=abs($('#foot'));M.doc=document.documentElement.scrollHeight;
 M.carX=clamp(vw*.1,18,150);M.s1=vw<900?.17:.215;M.finishX=vw-clamp(vw*.04,18,64)-520*M.s1-36;M.s0=M.slot.w/520;
-moveThumb()}
+}
 
 /* ---------- the loop ---------- */
 let ty=scrollY,sy=ty,last=ty,vel=0,wheel=0,t0=performance.now();
@@ -679,7 +698,7 @@ requestAnimationFrame(frame)}
 /* ---------- init ---------- */
 const q=new URLSearchParams(location.search);let sv2={};try{sv2=JSON.parse(localStorage.getItem('gs-lens')||'{}')}catch(e){}
 const qa=q.get('as'),qc=q.get('for');
-st.as=AS[qa]?qa:(!q.has('for')&&AS[sv2.as]?sv2.as:'any');st.co=CO[qc]?qc:(qc=='other'?'other':(!q.has('as')&&CO[sv2.co]?sv2.co:''));
+st.as='any';st.co=CO[qc]?qc:(CO[sv2.co]?sv2.co:'');
 apply(false);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(measure,120)});
 addEventListener('load',()=>{measure()});
