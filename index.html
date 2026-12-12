@@ -489,7 +489,7 @@ dialog[open] .sheet{animation:sh .55s var(--ease) both;transform-origin:var(--ox
 <footer id="foot"><div class="wrap">
 <div class="ft-top"><div class="ft-sig"><span class="hand">thanks for the lap</span><p>Strategy and operations, New Delhi. Open to Founder’s Office and Chief of Staff roles.</p></div>
 <nav aria-label="Footer"><h4>Explore</h4><ul><li><a href="#configure">Configure</a></li><li><a href="#method">Method</a></li><li><a href="#work">Work</a></li><li><a href="#story">Story</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-<div><h4>Elsewhere</h4><ul><li><a id="ftLi" href="#" target="_blank" rel="noopener">LinkedIn</a></li><li><a id="ftEm" href="#">Email</a></li><li><a href="Gunit-Singh-Resume.pdf" download="Gunit-Singh-Resume.pdf">Résumé (PDF)</a></li><li><a href="https://thefigcrew.com" target="_blank" rel="noopener">The Fig Crew</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a id="ftLi" href="#" target="_blank" rel="noopener">LinkedIn</a></li><li><a id="ftEm" href="#">Mail</a></li><li><a href="Gunit-Singh-Resume.pdf" download="Gunit-Singh-Resume.pdf">Résumé (PDF)</a></li><li><a href="https://thefigcrew.com" target="_blank" rel="noopener">The Fig Crew</a></li></ul></div>
 <div><h4>This page, cut for</h4><ul><li><a href="zomato.html">Zomato</a></li><li><a href="swiggy.html">Swiggy</a></li><li><a href="blinkit.html">Blinkit</a></li><li><a href="apple.html">Apple</a></li><li><a href="google.html">Google</a></li><li><a href="ultrahuman.html">Ultrahuman</a></li><li><a href="whoop.html">Whoop</a></li></ul></div></div>
 <div class="ft-word" id="ftw" aria-hidden="true">Gunit Singh</div>
 <div class="ft-bot"><span>© 2026 Gunit Singh · New Delhi · Company pages are tributes, not affiliated with or endorsed by those companies.</span><button id="toTop" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to top</button></div></div></footer>
@@ -618,7 +618,7 @@ dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&!b.classList.contains('gt'))openP(b.dataset.id,e)});
 
 /* ---------- contact ---------- */
-$('#emA').href=`mailto:${S.email}?subject=Hello%20Gunit`;$('#emT').textContent=S.email;$('#liA').href=S.linkedin;$('#ftLi').href=S.linkedin;$('#ftEm').href=`mailto:${S.email}`;$('#ftEm').textContent=S.email;$('#toTop').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+$('#emA').href=`mailto:${S.email}?subject=Hello%20Gunit`;$('#emT').textContent=S.email;$('#liA').href=S.linkedin;$('#ftLi').href=S.linkedin;$('#ftEm').href=`mailto:${S.email}`;$('#toTop').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 const cp=$('#cp');cp.onclick=()=>{const d=()=>{cp.textContent='Copied ✓';setTimeout(()=>cp.textContent='Copy address',1800)};navigator.clipboard?navigator.clipboard.writeText(S.email).then(d,()=>cp.textContent=S.email):cp.textContent=S.email};
 
 /* ---------- sound ---------- */
