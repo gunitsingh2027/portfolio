@@ -15,3 +15,7 @@ gunit.jpg                     portrait for the hero driver card (portrait crop, 
 projects/<id>.jpg             Optional screenshot for a work card. ids: iso, tracker, sops, sow, inkweb, ux, mealgiri, figcrew, luma, wellness, sof, carmod, boat, bbkv, guardian, finlit, froot, tata
 
 Text, outcomes and company lists live in the SITE block at the top of index.html.
+
+Company logos for the search box (optional): save each as images/logos/<name>.png, square, transparent or white background:
+zomato.png  swiggy.png  blinkit.png  apple.png  google.png  ultrahuman.png  whoop.png
+Until a file exists, the search shows a coloured initial instead.

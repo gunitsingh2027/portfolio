@@ -210,7 +210,8 @@ h1 .ln>span{animation:up 1.15s var(--ease) both;animation-delay:calc(var(--i)*.1
 .cl li{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;cursor:pointer;font-weight:600}
 .cl li small{display:block;font-weight:500;font-size:.78rem;color:var(--ink2)}
 .cl li[aria-selected=true],.cl li:hover{background:rgba(10,27,33,.06)}
-.cl .lg{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 1.15rem var(--fb)}
+.cbn{margin:14px 0 0;font-size:1.25rem;line-height:1.2;color:var(--ink2);max-width:30ch}.cbn svg{width:30px;height:22px;vertical-align:-4px;margin-left:4px;transform:scaleX(-1) rotate(-50deg)}
+.cl .lg{position:relative;overflow:hidden;flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 1.15rem var(--fb)}
 .cl .em{cursor:default;color:var(--ink2);font-weight:500}.cl .em:hover{background:none}
 .seg{position:relative;display:inline-flex;flex-wrap:nowrap;background:rgba(10,27,33,.06);border-radius:99px;padding:4px;max-width:100%}
 .seg input{position:absolute;opacity:0;pointer-events:none}
@@ -426,14 +427,15 @@ dialog[open] .sheet{animation:sh .55s var(--ease) both;transform-origin:var(--ox
 </div></div></div></section>
 
 <section id="configure"><div class="wrap">
-<div class="sec-top hd" id="cfgHd"><h2 class="big" aria-label="Find your company."><span class="ln"><span>Find your</span></span><span class="ln"><span>company.</span></span></h2><p class="sub">Type two or three letters. I’ll show the work closest to your world, and a view built for you.</p></div>
+<div class="sec-top hd" id="cfgHd"><h2 class="big" aria-label="Find your company."><span class="ln"><span>Find your</span></span><span class="ln"><span>company.</span></span></h2><p class="sub">Search for the company you’re from. I’ll show the work closest to your world, and a view built for you.</p></div>
 <div class="panel">
 <div>
 <div class="fld"><label class="l" for="cq">I’m from</label>
 <div class="cb" id="cb"><svg class="mg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-<input id="cq" type="text" role="combobox" aria-expanded="false" aria-controls="cl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Try “zo”, “sw” or “go”">
+<input id="cq" type="text" role="combobox" aria-expanded="false" aria-controls="cl" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Type your company’s name">
 <button type="button" class="cx" id="cx" aria-label="Clear" hidden>×</button>
-<ul class="cl" id="cl" role="listbox" hidden></ul></div></div>
+<ul class="cl" id="cl" role="listbox" hidden></ul></div>
+<p class="hand cbn">pick the company you’re hiring for, and I’ll show how my work fits it</p></div>
 <p class="hint">Nothing leaves your browser. I only remember your choice on this device.</p>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
@@ -518,7 +520,7 @@ return `background:radial-gradient(55% 65% at ${r(2)*80}% ${r(3)*70}%,hsl(${a} 7
 
 /* ---------- build: hero lead, segmented control, select ---------- */
 const cq=$('#cq'),cl=$('#cl'),cx=$('#cx');let cAct=-1,cRes=[];
-const badge=k=>{const c=CO[k];return `<span class="lg" style="background:${c.acc};color:${onCol(c.acc)}" aria-hidden="true">${esc(c.n[0])}</span>`};
+const badge=k=>{const c=CO[k];return `<span class="lg" style="background:${c.acc};color:${onCol(c.acc)}" aria-hidden="true">${esc(c.n[0])}<img src="images/logos/${k}.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px;display:none" onload="this.style.display='block'" onerror="this.remove()"></span>`};
 function showList(q){q=q.trim().toLowerCase();cRes=Object.keys(CO).filter(k=>!q||CO[k].n.toLowerCase().includes(q)||k.includes(q));
 cl.innerHTML=cRes.length?cRes.map((k,i)=>`<li role="option" id="co-${k}" data-k="${k}" aria-selected="${i==cAct}">${badge(k)}<span>${esc(CO[k].n)}<small>See the ${esc(CO[k].n)} view</small></span></li>`).join(''):`<li class="em">Not on the list? Email me and I’ll cut one for you.</li>`;
 cl.hidden=false;cq.setAttribute('aria-expanded','true')}
