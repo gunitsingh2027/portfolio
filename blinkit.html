@@ -318,6 +318,7 @@ buildApp();measure();requestAnimationFrame(frame);
 if(/[?&]view=app/.test(location.search))setView('app');
 window.CORE.toast=toast;window.CORE.measure=measure;
 })();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]');if(!a)return;e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}});
 </script>
 <script>(()=>{const {$,$$,clamp,lerp,eo,esc,svgi}=window.CORE;
 const ts=$$('.ai-t');window.scenes.aisle=(p)=>{ts.forEach((t,i)=>{const a=i/ts.length*.7,q=eo(clamp((p-a)/.28));t.style.opacity=q.toFixed(3);t.style.transform=`translate3d(0,${((1-q)*60).toFixed(1)}px,0) scale(${(.92+.08*q).toFixed(3)})`})};

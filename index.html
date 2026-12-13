@@ -629,7 +629,7 @@ dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&!b.classList.contains('gt'))openP(b.dataset.id,e)});
 
 /* ---------- contact ---------- */
-$('#emA').href=`mailto:${S.email}?subject=Hello%20Gunit`;$('#emT').textContent=S.email;$('#liA').href=S.linkedin;$('#ftLi').href=S.linkedin;$('#ftEm').href=`mailto:${S.email}`;$('#toTop').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+$('#emA').href=`mailto:${S.email}?subject=Hello%20Gunit`;$('#emT').textContent=S.email;$('#liA').href=S.linkedin;$('#ftLi').href=S.linkedin;$('#ftEm').href=`mailto:${S.email}`;$('#toTop').onclick=()=>{scrollTo({top:0,behavior:reduce?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]');if(!a)return;e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}});
 const cp=$('#cp');cp.onclick=()=>{const d=()=>{cp.textContent='Copied ✓';setTimeout(()=>cp.textContent='Copy address',1800)};navigator.clipboard?navigator.clipboard.writeText(S.email).then(d,()=>cp.textContent=S.email):cp.textContent=S.email};
 
 /* ---------- sound ---------- */

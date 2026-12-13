@@ -319,6 +319,7 @@ buildApp();measure();requestAnimationFrame(frame);
 if(/[?&]view=app/.test(location.search))setView('app');
 window.CORE.toast=toast;window.CORE.measure=measure;
 })();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#top"]');if(!a)return;e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}});
 </script>
 <script>(()=>{const {$,$$,clamp,lerp,eo,esc,svgi}=window.CORE;
 const IT=[["search", "Strategy", "Diagnoses and growth plans: the boAt challenge, Luma & Leaf and BB Ki Vines.", ["boat", "luma"]], ["gear", "Operations", "About seven years of it, most recently in the Founder\u2019s Office at BluOne India.", ["mealgiri"]], ["growth", "Growth", "The Fig Crew, a growth and go-to-market agency I co-founded.", ["figcrew"]], ["code", "Builds", "A wellness app, a finance-programme site and an AI car concept, built with no-code tools.", ["wellness", "sof", "carmod"]], ["deck", "Cases", "Decks and models from Masters\u2019 Union: FinLit, Froot, The Guardian and Tata Motors.", ["finlit", "froot"]], ["bowl", "Ventures", "Mealgiri, a meal subscription, and The Fig Crew.", ["mealgiri", "figcrew"]]];const row=$('#mrow'),mis=$$('.mi',row),md=$('#md');let cur=-1,x0=0,tx=0,txT=0;
