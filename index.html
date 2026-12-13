@@ -450,7 +450,7 @@ dialog[open] .sheet{animation:sh .55s var(--ease) both;transform-origin:var(--ox
 <button type="button" class="cx" id="cx" aria-label="Clear" hidden>×</button>
 <ul class="cl" id="cl" role="listbox" hidden></ul></div>
 <p class="hand cbn">pick the company you’re hiring for, and I’ll show how my work fits it</p></div>
-<p class="hint">Nothing leaves your browser. I only remember your choice on this device.</p>
+
 </div>
 <div class="out" id="out" aria-live="polite"></div>
 </div></div></section>
@@ -614,11 +614,9 @@ const ids=c?c.start:a.start,page=c&&c.page?`<a class="btn" href="${c.page}">See 
 $('#out').innerHTML=`<h3>${c?`For ${esc(c.n)}${st.as!='any'?` · ${esc(a.l.toLowerCase())}`:''}`:esc(a.h)}</h3><p>${esc(c?c.why:a.t)}</p><div class="row">${page}${note}<button class="lnk" id="share" type="button">Copy link to this view</button></div>`;
 if(CO[st.co]){cq.value=CO[st.co].n;cx.hidden=false}
 renderRail();
-const q=new URLSearchParams();if(CO[st.co])q.set('for',st.co);
-try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);localStorage.setItem('gs-lens',JSON.stringify({co:st.co}))}catch(e){}
 if(user&&c)toast(`${c.n} view ready`)}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600)}
-$('#out').addEventListener('click',e=>{const s=e.target.closest('#share');if(s){const u=location.href;navigator.clipboard?navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>s.textContent=u):s.textContent=u}});
+$('#out').addEventListener('click',e=>{const s=e.target.closest('#share');if(s){const u=location.origin+location.pathname+(CO[st.co]?'?for='+st.co:'');navigator.clipboard?navigator.clipboard.writeText(u).then(()=>toast('Link copied'),()=>s.textContent=u):s.textContent=u}});
 
 /* ---------- case sheet ---------- */
 const dlg=$('#dlg'),sheet=$('#sheet');
@@ -713,9 +711,9 @@ let cur2='';for(const k in M.sec){if(sy>=M.sec[k]-vh*.45)cur2=k}links.forEach(a=
 requestAnimationFrame(frame)}
 
 /* ---------- init ---------- */
-const q=new URLSearchParams(location.search);let sv2={};try{sv2=JSON.parse(localStorage.getItem('gs-lens')||'{}')}catch(e){}
+const q=new URLSearchParams(location.search);try{localStorage.removeItem('gs-lens')}catch(e){}
 const qa=q.get('as'),qc=q.get('for');
-st.as='any';st.co=CO[qc]?qc:(CO[sv2.co]?sv2.co:'');
+st.as='any';st.co=CO[qc]?qc:'';
 apply(false);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(measure,120)});
 addEventListener('load',()=>{measure()});
