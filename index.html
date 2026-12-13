@@ -712,7 +712,7 @@ requestAnimationFrame(frame)}
 
 /* ---------- init ---------- */
 const q=new URLSearchParams(location.search);try{localStorage.removeItem('gs-lens')}catch(e){}
-const qa=q.get('as'),qc=q.get('for');
+const qa=q.get('as'),qc=q.get('for');try{if(location.search)history.replaceState(null,'',location.pathname.replace(/index\.html$/,'')+location.hash)}catch(e){}
 st.as='any';st.co=CO[qc]?qc:'';
 apply(false);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(measure,120)});
