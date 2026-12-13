@@ -655,7 +655,7 @@ M.carX=clamp(vw*.1,18,150);M.s1=vw<900?.17:.215;M.finishX=vw-clamp(vw*.04,18,64)
 
 /* ---------- the loop ---------- */
 let ty=scrollY,sy=ty,last=ty,vel=0,wheel=0,t0=performance.now();
-const car=$('#car'),carS=$('#car .pitch'),road=$('#road'),lane=$('#lane'),bg=$('#bg'),navEl=$('#nav'),spd=$('#spd'),wR=$('#wrR'),wF=$('#wrF'),heroT=$('#heroT'),drvO=$('#drvO'),cue=$('#cue');
+let spdDir=1;const car=$('#car'),carS=$('#car .pitch'),road=$('#road'),lane=$('#lane'),bg=$('#bg'),navEl=$('#nav'),spd=$('#spd'),wR=$('#wrR'),wF=$('#wrF'),heroT=$('#heroT'),drvO=$('#drvO'),cue=$('#cue');
 const links=$$('.links a'),lapEls=$$('.lap'),lapSh=$$('.lap .sh'),bgv=bg;
 let prevBars=-1;
 function frame(now){ty=scrollY;sy=reduce?ty:(Math.abs(ty-sy)<.2?ty:lerp(sy,ty,.15));
@@ -671,7 +671,7 @@ car.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${
 const ro=clamp((e-.55)/.45);road.style.opacity=ro.toFixed(3);road.style.visibility=ro<.02?'hidden':'visible';
 const el2=(now-t0)/1000;let spin=0;if(!reduce){if(el2<2.2)spin=26*(1-eo(clamp((el2-.45)/1.6)))*(el2>.45?1:0);wheel+=dv*.9+spin}
 if(!reduce){const a=-wheel;wR&&wR.setAttribute('transform','rotate('+a.toFixed(1)+')');wF&&wF.setAttribute('transform','rotate('+a.toFixed(1)+')');
-carS.style.transform=`rotate(${clamp(-vel*.22,-4.5,4.5).toFixed(2)}deg)`;spd.style.opacity=clamp((Math.abs(vel)+(el2<1.9?(el2>.45?12:0):0))/26).toFixed(2)}
+carS.style.transform=`rotate(${clamp(-vel*.22,-4.5,4.5).toFixed(2)}deg)`;if(vel<-1.5&&spdDir>0){spdDir=-1;spd.setAttribute('transform','translate(824 0) scale(-1 1)')}else if(vel>1.5&&spdDir<0){spdDir=1;spd.removeAttribute('transform')}spd.style.opacity=clamp((Math.abs(vel)+(el2<1.9?(el2>.45?12:0):0))/26).toFixed(2)}
 lane.style.backgroundPositionX=(-sy*.6).toFixed(1)+'px';
 gts.forEach((g,i)=>{const gx=x+80+(M.sec[g.dataset.sec]-sy)*(vw<900?.2:.3);const vis=gx>-120&&gx<vw+40;g.style.visibility=vis?'visible':'hidden';if(vis){g.style.transform=`translate3d(${gx.toFixed(1)}px,0,0)`;g.classList.toggle('now',Math.abs(gx-(x+80))<56)}});
 /* manifesto */
