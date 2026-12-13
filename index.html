@@ -11,6 +11,12 @@
 <meta property="og:description" content="A stalled certification closed in three months, a founders’ priority system, a seed-funded venture. Open to Founder’s Office and Chief of Staff roles.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A1B21'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%23fff'%3EGS%3C/text%3E%3Crect x='10' y='48' width='44' height='5' rx='2.5' fill='%234EF0DC'/%3E%3C/svg%3E">
+<div id="mp" aria-label="Music player">
+<p class="hand mpn" id="mpn">press play<span class="dk">, it’s my pit-lane playlist</span><svg viewBox="0 0 60 50" aria-hidden="true"><path d="M4 6C30 2 52 14 50 40M50 40l-9-8M50 40l8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+<div class="mpc"><div class="mpa" aria-hidden="true"><b>GS</b><span class="eq"><i></i><i></i><i></i></span></div>
+<div class="mpt"><strong>Pit-lane mix</strong><span id="mpT">Drive</span></div>
+<button id="vibe" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l8 6-8 6zM17 6v12" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+<button id="snd" type="button" aria-pressed="false" aria-label="Play background music"><svg class="ip" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="is" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg><span class="t" hidden></span></button></div></div>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Gunit Singh","jobTitle":"Strategy and Operations","alumniOf":["Masters’ Union","Satyug Darshan Institute of Engineering and Technology"],"address":{"@type":"PostalAddress","addressLocality":"New Delhi","addressCountry":"IN"},"email":"mailto:gunitsingh77@gmail.com","sameAs":["https://www.linkedin.com/in/gunit-singh/"]}</script>
 
 <!-- =====================================================================
@@ -116,14 +122,24 @@ img,svg{display:block}
 .nav-r{display:flex;align-items:center;gap:8px}
 #lensPill{display:none;align-items:center;gap:8px;border-radius:99px;padding:6px 12px 6px 10px;font-size:.82rem;font-weight:600;background:#fff;box-shadow:inset 0 0 0 1.5px var(--acc);max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lensPill.show{display:inline-flex}#lensPill i{width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none}
-#snd{display:flex;align-items:center;gap:8px;border-radius:99px;padding:5px 14px 5px 6px;font-size:.82rem;font-weight:600;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
-.eq{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:24px;height:24px;border-radius:50%;background:var(--ink);padding:6px}
-.eq i{width:2.5px;height:4px;background:#4EF0DC;border-radius:2px}
-#snd.on .eq i{animation:eq .8s ease-in-out infinite}#snd.on .eq i:nth-child(2){animation-delay:-.27s}#snd.on .eq i:nth-child(3){animation-delay:-.53s}
+#mp{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(78px,calc(env(safe-area-inset-bottom) + 70px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.mpc{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:20px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 10px 34px rgba(10,27,33,.18),inset 0 0 0 1px rgba(255,255,255,.7)}
+.mpa{position:relative;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#0A1B21,#124a45);display:grid;place-items:center;color:#4EF0DC;font:800 1rem var(--fd,var(--fb))}
+.mpa .eq{position:absolute;right:4px;bottom:4px;width:14px;height:12px;padding:0;background:none;gap:1.5px}.mpa .eq i{width:2px}
+.mpt{display:flex;flex-direction:column;line-height:1.2;min-width:86px}.mpt strong{font-size:.86rem}.mpt span{font-size:.74rem;color:var(--ink2)}
+#vibe,#snd{display:grid;place-items:center;border:0;cursor:pointer;border-radius:50%;transition:transform .2s}
+#vibe{width:32px;height:32px;background:transparent;color:var(--ink)}#vibe svg{width:18px;height:18px}
+#snd{width:42px;height:42px;background:var(--ink);color:#fff;padding:0}#snd svg{width:20px;height:20px;grid-area:1/1}#snd .is{display:none}#snd.on .is{display:block}#snd.on .ip{display:none}
+#snd:hover,#vibe:hover{transform:scale(1.07)}
+.mpn{margin:0 6px 2px 0;padding:3px 4px 3px 12px;border-radius:14px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:1.2rem;line-height:1.1;color:var(--ink);text-align:right;display:flex;align-items:flex-end;gap:6px;transition:opacity .5s,transform .5s}.mpn svg{width:34px;height:30px;flex:none;transform:translateY(8px) rotate(8deg)}
+#mp.heard .mpn{opacity:0;transform:translateY(6px);pointer-events:none}
+.mpa .eq i{height:3px}#mp.on .mpa .eq i{animation:eq2 .8s ease-in-out infinite}#mp.on .mpa .eq i:nth-child(2){animation-delay:-.27s}#mp.on .mpa .eq i:nth-child(3){animation-delay:-.53s}
+@keyframes eq2{50%{height:12px}}
+.eq{display:flex;align-items:flex-end;justify-content:center;gap:2px}.eq i{width:2.5px;height:4px;background:#4EF0DC;border-radius:2px}
 @keyframes eq{50%{height:12px}}
 #vibe{display:none;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);background:#fff}#vibe.show{display:inline-block}
 @media(max-width:1020px){.links{display:none}.nav-r{margin-left:auto}}
-@media(max-width:560px){#snd .t{display:none}#snd{padding:5px}#vibe{display:none!important}}
+@media(max-width:560px){#mp{bottom:max(74px,calc(env(safe-area-inset-bottom) + 66px))}.mpt{display:none}.mpc{padding:6px;gap:6px;border-radius:18px}.mpa{width:40px;height:40px}.mpn{font-size:1.05rem}.mpn .dk{display:none}}
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;align-items:center;gap:.55em;border-radius:99px;padding:.95em 1.55em;font:600 .98rem/1 var(--fb);background:var(--acc);color:var(--onacc);text-decoration:none;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .3s;box-shadow:0 14px 30px -10px color-mix(in srgb,var(--acc) 65%,transparent)}
 .btn:hover{transform:translateY(-2px) scale(1.025)}.btn:active{transform:scale(.97)}
@@ -380,8 +396,6 @@ dialog[open] .sheet{animation:sh .55s var(--ease) both;transform-origin:var(--ox
 <a class="mark" href="#top" aria-label="Gunit Singh, back to top"><i>GS</i><span>Gunit Singh</span></a>
 <nav class="links" aria-label="Sections"><a href="#configure" data-s="configure">Configure</a><a href="#method" data-s="method">Method</a><a href="#work" data-s="work">Work</a><a href="#story" data-s="story">Story</a><a href="#contact" data-s="contact">Contact</a></nav>
 <div class="nav-r">
-<button id="vibe" type="button" aria-label="Switch track">Drive</button>
-<button id="snd" type="button" aria-pressed="false" aria-label="Play background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Sound</span></button>
 <a class="btn sm dark" href="#contact">Hire me</a>
 </div></div></header>
 
@@ -623,10 +637,10 @@ const cp=$('#cp');cp.onclick=()=>{const d=()=>{cp.textContent='Copied ✓';setTi
 
 /* ---------- sound ---------- */
 const TR={drive:'music/drive.mp3',chill:'music/chill.mp3'};let cur='drive';const au=new Audio(TR[cur]);au.loop=true;au.volume=.45;au.preload='none';
-const snd=$('#snd'),vb=$('#vibe');
-function sset(on){snd.classList.toggle('on',on);snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'Pause background music':'Play background music');$('#snd .t').textContent=on?'Sound on':'Sound';vb.classList.toggle('show',on);vb.textContent=cur=='drive'?'Drive':'Chill'}
+const snd=$('#snd'),vb=$('#vibe'),mp=$('#mp');
+function sset(on){snd.classList.toggle('on',on);mp.classList.toggle('on',on);if(on)mp.classList.add('heard');snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'Pause background music':'Play background music');$('#mpT').textContent=cur=='drive'?'Drive':'Chill'}
 snd.onclick=()=>{if(au.paused){const r=au.play();r&&r.then?r.then(()=>sset(true),()=>{sset(false);toast('Add music/drive.mp3 to hear the soundtrack')}):sset(true)}else{au.pause();sset(false)}};
-vb.onclick=()=>{cur=cur=='drive'?'chill':'drive';au.src=TR[cur];au.play().then(()=>sset(true),()=>sset(false))};
+vb.onclick=()=>{cur=cur=='drive'?'chill':'drive';au.src=TR[cur];$('#mpT').textContent=cur=='drive'?'Drive':'Chill';au.play().then(()=>sset(true),()=>sset(false))};
 
 /* ---------- hero tilt ---------- */
 const drv=$('#drv');
