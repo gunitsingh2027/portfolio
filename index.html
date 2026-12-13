@@ -611,7 +611,7 @@ function apply(user){const a=AS[st.as],c=CO[st.co],root=document.documentElement
 const lead=$('#lead'),txt=a.lead;
 if(user&&!reduce){lead.classList.add('x');setTimeout(()=>{lead.textContent=txt;lead.classList.remove('x')},260)}else lead.textContent=txt;
 const ids=c?c.start:a.start,page=c&&c.page?`<a class="btn" href="${c.page}">See the ${c.n} view ${ARROW}</a>`:'',note=st.co=='other'?`<span class="hand">not on the list? email me and I’ll cut one for you</span>`:'';
-$('#out').innerHTML=`<h3>${c?`For ${esc(c.n)}${st.as!='any'?` · ${esc(a.l.toLowerCase())}`:''}`:esc(a.h)}</h3><p>${esc(c?c.why:a.t)}</p><div><div class="k" style="margin-bottom:10px">Start here</div><div class="pills">${ids.map(i=>`<button class="pill" data-id="${i}" type="button">${esc(byId(i).title)}</button>`).join('')}</div></div><div class="row">${page}${note}<button class="lnk" id="share" type="button">Copy a link cut like this</button></div>`;
+$('#out').innerHTML=`<h3>${c?`For ${esc(c.n)}${st.as!='any'?` · ${esc(a.l.toLowerCase())}`:''}`:esc(a.h)}</h3><p>${esc(c?c.why:a.t)}</p><div class="row">${page}${note}<button class="lnk" id="share" type="button">Copy link to this view</button></div>`;
 if(CO[st.co]){cq.value=CO[st.co].n;cx.hidden=false}
 renderRail();
 const q=new URLSearchParams();if(CO[st.co])q.set('for',st.co);
