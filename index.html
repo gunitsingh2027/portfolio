@@ -369,20 +369,31 @@ footer:before{content:"";position:absolute;left:var(--gut);right:var(--gut);top:
 /* ---------- dialog ---------- */
 dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible;color:var(--ink)}
 dialog::backdrop{background:rgba(6,20,24,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.sheet{width:min(720px,94vw);max-height:90svh;border-radius:38px;background:#fff;overflow:hidden;box-shadow:0 60px 120px -30px rgba(0,0,0,.55);display:flex;flex-direction:column}
-dialog[open] .sheet{animation:sh .55s var(--ease) both;transform-origin:var(--ox,50%) var(--oy,50%)}
-@keyframes sh{from{opacity:0;transform:scale(.84)}}
-.sh-h{position:relative;height:190px;flex:none;display:flex;align-items:flex-end;padding:24px 30px;isolation:isolate;overflow:hidden}
-.sh-h .cv{position:absolute;inset:0;z-index:-2}.sh-h .ico{position:absolute;right:-2%;top:-10%;width:50%;opacity:.16;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;z-index:-1}
-.sh-h h3{font:800 clamp(1.9rem,4vw,2.8rem)/1 var(--fd);letter-spacing:-.05em;max-width:16ch}
+dialog{position:fixed;inset:0;margin:auto;width:max-content;height:max-content;max-width:94vw}
+.sheet{position:relative;width:min(940px,94vw);max-height:90svh;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 70px 130px -30px rgba(0,0,0,.6);display:grid;grid-template-columns:.82fr 1.18fr}
+dialog[open]{perspective:1400px}
+dialog[open] .sheet{animation:tk .75s var(--ease) both;transform-origin:var(--ox,50%) 100%}
+@keyframes tk{from{opacity:0;transform:translateY(70px) rotateX(-22deg) scale(.9)}}
+dialog[open] .sh-h .tn{animation:tn .9s .15s var(--ease) both}@keyframes tn{from{opacity:0;transform:translateX(-30px)}}
+dialog[open] .sh-b>*{animation:up .7s var(--ease) both}dialog[open] .sh-b>*:nth-child(2){animation-delay:.1s}dialog[open] .sh-b>*:nth-child(3){animation-delay:.18s}dialog[open] .sh-b>*:nth-child(4){animation-delay:.26s}dialog[open] .sh-b>*:nth-child(5){animation-delay:.34s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.sh-h{position:relative;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;isolation:isolate;overflow:hidden}
+.sh-h .cv{position:absolute;inset:0;z-index:-2}.sh-h .ico{position:absolute;right:-14%;top:8%;width:78%;opacity:.17;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;z-index:-1}
+.sh-h .tn{position:absolute;left:30px;top:22px;font:800 clamp(4.5rem,9vw,7.5rem)/.9 var(--fd);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.6px rgba(10,27,33,.5)}.sh-h.dark .tn{-webkit-text-stroke-color:rgba(255,255,255,.55)}
+.sh-h .st{font:600 .84rem var(--fb);opacity:.75;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.sh-h .st:before{content:"";width:22px;height:22px;border-radius:5px;background:conic-gradient(currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0) 0 0/11px 11px;box-shadow:inset 0 0 0 1.5px currentColor}
+.sh-h h3{font:800 clamp(1.9rem,3.4vw,2.8rem)/1 var(--fd);letter-spacing:-.05em;max-width:12ch}
 .sh-h.dark{color:#fff}
-.x{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.85);font-size:1.4rem;line-height:1;display:grid;place-items:center;z-index:2;transition:transform .3s var(--ease)}.x:hover{transform:rotate(90deg)}
-.sh-b{padding:26px 30px 32px;overflow:auto}
-.sh-b .ty{font:600 .88rem var(--fb);color:var(--mut)}
-.sh-b p{margin-top:10px;color:var(--ink2);font-size:1.08rem}
-.sh-b dl{display:grid;grid-template-columns:110px 1fr;gap:12px 16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:.97rem}
-.sh-b dt{font-weight:600}.sh-b dd{color:var(--ink2)}
+.perf{position:absolute;top:0;bottom:0;left:41%;width:0;border-left:2px dashed rgba(10,27,33,.18);z-index:1;pointer-events:none}
+.x{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:rgba(10,27,33,.07);font-size:1.4rem;line-height:1;display:grid;place-items:center;z-index:3;transition:transform .3s var(--ease),background .3s}.x:hover{transform:rotate(90deg);background:rgba(10,27,33,.14)}
+.sh-b{padding:34px 36px 34px 40px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.sh-b .ty{font:700 .78rem var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--acc2,#0fa896)}
+.sh-b p{margin-top:12px;color:var(--ink);font-size:1.16rem;line-height:1.45}
+.sh-b dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;margin-top:24px;padding-top:20px;border-top:2px dashed var(--line);font-size:.95rem;align-items:baseline}
+.sh-b dt{font-weight:600;color:var(--mut)}.sh-b dd{color:var(--ink)}
+.sh-b .tg{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.sh-b .tg span{padding:6px 12px;border-radius:99px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font:600 .8rem var(--fb)}
 .sh-b .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+@media(max-width:760px){.sheet{grid-template-columns:1fr;max-height:92svh;overflow:auto;border-radius:26px}.sh-h{min-height:190px;padding:22px}.sh-h .tn{font-size:3.4rem;left:22px;top:14px}.sh-h h3{max-width:none;font-size:1.7rem}.perf{display:none}.x{background:rgba(255,255,255,.9);color:var(--ink)}.sh-b{padding:24px 22px 28px;overflow:visible}}
 #toast{position:fixed;left:50%;bottom:calc(var(--strip) + 16px);z-index:70;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .4s,transform .5s var(--ease);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}.js .hd .ln>span{transform:none}.js .hd .sub{opacity:1}#car .drive{animation:none}.chip i{animation:none}}
@@ -630,8 +641,9 @@ $('#out').addEventListener('click',e=>{const s=e.target.closest('#share');if(s){
 const dlg=$('#dlg'),sheet=$('#sheet');
 function openP(id,ev){const p=byId(id);if(!p)return;const dark=p.flag==2;
 const rows=[['Role',p.role],['Format',p.format],p.team&&['Team',p.team],p.result&&['Outcome',p.result]].filter(Boolean);
-sheet.innerHTML=`<div class="sh-h${dark?' dark':''}"><span class="cv" style="${cover(p.id,dark)}"></span>${svgi(p.icon,'ico')}<button class="x" id="dx" type="button" aria-label="Close">×</button><h3 id="dT">${esc(p.title)}</h3></div><div class="sh-b"><div class="ty">${TY[p.type]}</div><p>${esc(p.summary)}</p><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}<dt>Tags</dt><dd>${p.tags.map(esc).join(' · ')}</dd></dl><div class="row">${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener">Visit ${ARROW}</a>`:''}<a class="btn ${p.link?'ghost':''}" href="mailto:${S.email}?subject=${encodeURIComponent('Details on '+p.title)}">Ask for the details</a></div></div>`;
-const o=ev&&ev.clientX!=null?[ev.clientX,ev.clientY]:[innerWidth/2,innerHeight/2];sheet.style.setProperty('--ox',(o[0]-(innerWidth-Math.min(720,innerWidth*.94))/2)+'px');sheet.style.setProperty('--oy',(o[1]-innerHeight*.1)+'px');
+const n=String(P.indexOf(p)+1).padStart(2,'0');
+sheet.innerHTML=`<div class="sh-h${dark?' dark':''}"><span class="cv" style="${cover(p.id,dark)}"></span>${svgi(p.icon,'ico')}<span class="tn" aria-hidden="true">${n}</span><div class="st">Pit-stop report</div><h3 id="dT">${esc(p.title)}</h3></div><i class="perf" aria-hidden="true"></i><div class="sh-b"><button class="x" id="dx" type="button" aria-label="Close">×</button><div class="ty">${TY[p.type]}</div><p>${esc(p.summary)}</p><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><div class="tg">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><div class="row">${p.link?`<a class="btn" href="${p.link}" target="_blank" rel="noopener">Visit ${ARROW}</a>`:''}<a class="btn ${p.link?'ghost':''}" href="mailto:${S.email}?subject=${encodeURIComponent('Details on '+p.title)}">Ask for the details</a></div></div>`;
+const ox=ev&&ev.clientX!=null?ev.clientX:innerWidth/2;sheet.style.setProperty('--ox',Math.max(10,Math.min(90,ox/innerWidth*100))+'%');
 dlg.showModal();$('#dx').onclick=()=>dlg.close()}
 dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b&&!b.classList.contains('gt'))openP(b.dataset.id,e)});
