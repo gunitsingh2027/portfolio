@@ -325,11 +325,17 @@ html:not(.js) .step{position:static;opacity:1}html:not(.js) #mPin{height:auto}ht
 /* ---------- laps ---------- */
 .laps{padding-bottom:18svh}
 .lap{position:sticky;top:calc(var(--nav) + 18px + var(--i)*28px);min-height:min(56svh,470px);margin-bottom:12svh;border-radius:40px;padding:clamp(26px,4.6vw,64px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:#fff;box-shadow:0 50px 90px -50px rgba(10,27,33,.45),inset 0 0 0 1px var(--line);will-change:transform}
-.lap:nth-child(2){background:#E6F7F1}.lap:nth-child(3){background:var(--ink);color:#fff}
-.lap .lp{position:absolute;left:clamp(26px,4.6vw,64px);top:clamp(24px,4vw,48px);font:600 .9rem var(--fb);color:var(--mut)}.lap:nth-child(3) .lp{color:rgba(255,255,255,.7)}
+.lap.last{background:var(--ink);color:#fff}
+.lap .lp{position:absolute;left:clamp(26px,4.6vw,64px);top:clamp(24px,4vw,48px);font:600 .9rem var(--fb);color:var(--mut)}.lap.last .lp{color:rgba(255,255,255,.7)}
 .lap:before{content:"";position:absolute;left:0;top:0;height:6px;width:var(--w);background:var(--acc);transition:background .8s}
 .lap h3{font:800 clamp(2.1rem,5vw,4.6rem)/.98 var(--fd);letter-spacing:-.055em;max-width:14ch}
-.lap p{margin-top:16px;max-width:46ch;color:var(--ink2);font-size:clamp(1.05rem,1.4vw,1.22rem)}.lap:nth-child(3) p{color:rgba(255,255,255,.8)}
+.lap p{margin-top:16px;max-width:46ch;color:var(--ink2);font-size:clamp(1.05rem,1.4vw,1.22rem)}.lap.last p{color:rgba(255,255,255,.8)}
+.lap.two{background:linear-gradient(180deg,#fff 0%,#E6F7F1 100%);justify-content:flex-end;padding-top:clamp(70px,9vw,110px)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,48px)}
+.lane{display:flex;flex-direction:column}.lane h3{font-size:clamp(1.6rem,3.2vw,2.8rem);max-width:15ch}.lane p{flex:1}
+.pg{height:8px;border-radius:99px;background:rgba(10,27,33,.1);margin-top:22px;overflow:hidden}.pg i{display:block;height:100%;width:var(--p);border-radius:inherit;background:var(--acc);transition:background .8s}
+.lane small{margin-top:10px;font:600 .82rem var(--fb);color:var(--mut)}
+@media(max-width:760px){.lanes{grid-template-columns:1fr;gap:28px}.lane h3{font-size:clamp(1.5rem,7vw,2rem)}.lap.two{min-height:0}}
 .lap .sh{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none;border-radius:inherit}
 /* ---------- contact ---------- */
 .ct{position:relative;background:var(--ink);color:#fff;border-radius:48px;padding:clamp(30px,6.6vw,96px);overflow:hidden;isolation:isolate}
@@ -478,9 +484,11 @@ dialog[open] .sheet{animation:sh .55s var(--ease) both;transform-origin:var(--ox
 <section id="next"><div class="wrap">
 <div class="sec-top hd" id="nHd"><h2 class="big" aria-label="Where this is going."><span class="ln"><span>Where this</span></span><span class="ln"><span>is going.</span></span></h2></div>
 <div class="laps" id="laps">
-<article class="lap" style="--i:0;--w:33%"><span class="lp">Lap 1 · Now</span><h3>Founder’s Office or Chief of Staff</h3><p>The seat next to the person with the hardest problems. I bring a priority system, a habit of finishing and the discipline to write the process down so it outlives me.</p><span class="sh"></span></article>
-<article class="lap" style="--i:1;--w:66%"><span class="lp">Lap 2 · In progress</span><h3>Marketing as my second domain</h3><p>At Masters’ Union I’m adding marketing to strategy and operations, so I can own growth and not just support it. The Fig Crew is where I practise it.</p><span class="sh"></span></article>
-<article class="lap" style="--i:2;--w:100%"><span class="lp">Final lap · Long term</span><h3>Affordable healthcare in India</h3><p>A business that widens access to diagnostics or to chronic care management. I’ve already worked on healthcare operations through BluOne. Everything above is preparation.</p><span class="sh"></span></article>
+<article class="lap two" style="--i:0;--w:50%"><span class="lp">Lap 1 · Now · two domains, one race</span><div class="lanes">
+<div class="lane"><h3>Founder’s Office or Chief of Staff</h3><p>The seat next to the person with the hardest problems. I bring a priority system, a habit of finishing and the discipline to write the process down so it outlives me.</p><div class="pg"><i style="--p:88%"></i></div><small>Strategy and operations · about seven years in</small></div>
+<div class="lane"><h3>Marketing as my second domain</h3><p>At Masters’ Union I’m adding marketing to strategy and operations, so I can own growth and not just support it. The Fig Crew is where I practise it.</p><div class="pg"><i style="--p:42%"></i></div><small>Marketing · in progress</small></div>
+</div><span class="sh"></span></article>
+<article class="lap last" style="--i:1;--w:100%"><span class="lp">Final lap · Long term</span><h3>Affordable healthcare in India</h3><p>A business that widens access to diagnostics or to chronic care management. I’ve already worked on healthcare operations through BluOne. Everything above is preparation.</p><span class="sh"></span></article>
 </div></div></section>
 
 <section id="craft"><div class="wrap"><div class="sec-top hd" id="crHd" style="padding-bottom:clamp(20px,3vw,40px)"><h2 class="big" aria-label="The page is part of the portfolio."><span class="ln"><span>The page is part</span></span><span class="ln"><span>of the portfolio.</span></span></h2><p class="sub">You’re looking at a small product I specified and shipped. Here’s what that shows.</p></div>
