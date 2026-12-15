@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mealgiri · a case study by Gunit Singh</title>
+<meta name="description" content="How Gaurav and I built Mealgiri, a fuss-free meal subscription in Noida, ran it on WhatsApp, reached 160+ meals a day, and why we shut it down.">
+<meta property="og:title" content="Mealgiri · fuss-free meals, the full story">
+<meta property="og:description" content="A meal subscription built from a survey and a WhatsApp number. 160+ meals a day at peak, ₹5 lakh seed, and an honest look at why it closed.">
+<meta property="og:image" content="images/mealgiri/thali.jpg">
+<meta name="theme-color" content="#8E2375">
+<link rel="icon" href="images/mealgiri/logo.png">
+<link rel="preload" href="fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Lexend;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/lexend-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:Caveat;font-style:normal;font-weight:600 700;font-display:swap;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2')}
+:root{
+  --plum:#8E2375;--plum-d:#6A1757;--plum-dd:#4A0F3C;--logo:#840068;
+  --yel:#F6C64B;--org:#EC7A31;--cream:#FFF8EF;--paper:#FFFDF9;
+  --ink:#2A0F24;--ink2:#5E4657;--line:rgba(106,23,87,.14);
+  --wa:#DCF8C6;--wa2:#E7FFDB;--wabg:#EFE7DE;
+  --r:22px;--ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Lexend,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-weight:400;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.hand{font-family:Caveat,cursive;font-weight:700}
+::selection{background:var(--yel);color:var(--plum-dd)}
+
+/* progress + nav */
+.prog{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--yel),var(--org));width:0;z-index:60;border-radius:0 4px 4px 0}
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 8px;background:rgba(255,253,249,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 30px -12px rgba(74,15,60,.25);transition:transform .5s var(--ease),opacity .5s}
+.nav.hide{transform:translate(-50%,-120%);opacity:0}
+.nav img{width:34px;height:34px}
+.nav a{text-decoration:none;font-size:.82rem;font-weight:500;color:var(--ink2);padding:8px 12px;border-radius:99px;transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover,.nav a.on{background:var(--plum);color:#fff}
+.nav .back{background:var(--ink);color:#fff}
+.nav .back:hover{background:var(--plum-dd)}
+@media(max-width:860px){.nav .sec{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}.rv.d5{transition-delay:.4s}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--plum);color:#fff;overflow:hidden;display:flex;align-items:center;padding:120px 0 90px}
+.hero:after{content:"";position:absolute;inset:auto 0 -1px 0;height:120px;background:var(--cream);clip-path:path("M0 60 C 240 0, 480 120, 760 60 S 1240 0, 1600 70 L1600 120 L0 120 Z");}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:2}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--yel);font-weight:600}
+.eyebrow i{width:28px;height:2px;background:var(--org);display:block}
+.wordmark{white-space:nowrap;font-weight:800;font-size:clamp(3.1rem,8.2vw,7.4rem);line-height:.86;letter-spacing:-.045em;margin:18px 0 8px;text-transform:lowercase}
+.wordmark span{display:inline-block;opacity:0;transform:translateY(60%) rotate(6deg);transition:opacity .7s var(--ease),transform .9s var(--ease)}
+.loaded .wordmark span{opacity:1;transform:none}
+.wordmark .g{text-transform:uppercase;letter-spacing:-.02em}
+.tag{font-size:clamp(1.6rem,3.4vw,2.5rem);color:var(--yel);font-weight:500;line-height:1.1}
+.lead{max-width:34em;margin-top:22px;font-size:1.06rem;color:rgba(255,255,255,.86);font-weight:300}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.meta span{font-size:.8rem;border:1px solid rgba(255,255,255,.28);padding:7px 13px;border-radius:99px;color:#fff;background:rgba(255,255,255,.06)}
+.meta b{color:var(--yel);font-weight:600}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:520px;justify-self:end;width:100%}
+.hero-art svg{width:100%;height:100%;overflow:visible}
+.draw{fill:none;stroke:var(--org);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.draw.y{stroke:var(--yel)}
+.plate-pic{position:absolute;width:56%;right:-2%;bottom:6%;border-radius:26px;overflow:hidden;border:6px solid #fff;transform:rotate(7deg) scale(.6);opacity:0;transition:transform 1.2s var(--ease) 1.4s,opacity .8s 1.4s;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.loaded .plate-pic{transform:rotate(7deg);opacity:1}
+.steam{position:absolute;left:30%;top:8%;font-family:Caveat;font-size:1.7rem;color:var(--yel);transform:rotate(-8deg);opacity:0;transition:opacity .8s 2s}
+.loaded .steam{opacity:1}
+.scroll-cue{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:3;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue i{width:2px;height:34px;background:linear-gradient(var(--yel),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-art{justify-self:center;max-width:380px;margin-top:10px}.scroll-cue{display:none}}
+
+/* stats */
+.stats{position:relative;margin-top:-40px;z-index:3}
+.stat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;box-shadow:0 20px 40px -30px rgba(74,15,60,.5);transition:transform .4s var(--ease)}
+.stat:hover{transform:translateY(-6px) rotate(-1deg)}
+.stat b{display:block;font-size:clamp(1.6rem,2.6vw,2.15rem);font-weight:700;color:var(--plum);letter-spacing:-.02em;line-height:1.1}
+.stat span{display:block;font-size:.8rem;color:var(--ink2);margin-top:6px;line-height:1.35}
+.stat:nth-child(2) b{color:var(--org)}.stat:nth-child(4) b{color:var(--org)}.stat:nth-child(6) b{color:var(--org)}
+@media(max-width:980px){.stat-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:110px 0 30px;position:relative}
+.sh{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin-bottom:44px}
+.num{font-size:.85rem;font-weight:700;color:var(--org);border:2px solid var(--org);border-radius:99px;padding:4px 12px;margin-top:10px;white-space:nowrap}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.04;letter-spacing:-.03em;font-weight:700;color:var(--plum-dd)}
+h2 em{font-style:normal;color:var(--plum);background:linear-gradient(transparent 62%,rgba(246,198,75,.6) 62%)}
+.kick{font-size:1.08rem;color:var(--ink2);max-width:40em;margin-top:14px;font-weight:300}
+h3{font-size:1.25rem;font-weight:600;color:var(--plum-dd);letter-spacing:-.01em}
+p{max-width:44em}
+.wave{display:block;width:100%;height:60px;margin:30px 0 0}
+.wave path{fill:none;stroke:var(--org);stroke-width:2.5;stroke-linecap:round}
+
+/* problem */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.pain .ic{width:52px;height:52px;border-radius:16px;background:var(--plum);display:grid;place-items:center;margin-bottom:16px}
+.pain .ic svg{width:28px;height:28px;stroke:var(--yel);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pain p{color:var(--ink2);font-size:.95rem;margin-top:8px}
+@media(max-width:860px){.pains{grid-template-columns:1fr}}
+.cartzone{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cart{border-radius:var(--r);padding:26px;position:relative;overflow:hidden}
+.cart.app{background:#fff;border:1px solid var(--line)}
+.cart.mg{background:var(--plum);color:#fff}
+.cart h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--ink2);margin-bottom:14px}
+.cart.mg h4{color:var(--yel)}
+.ln{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem;opacity:0;transform:translateX(-14px);transition:all .5s var(--ease)}
+.cart.mg .ln{border-color:rgba(255,255,255,.2)}
+.ln.on{opacity:1;transform:none}
+.ln.fee span:last-child{color:#C2410C;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-weight:700;font-size:1.5rem}
+.tot small{font-size:.8rem;font-weight:400;color:var(--ink2)}
+.cart.mg .tot small{color:rgba(255,255,255,.7)}
+.stamp{position:absolute;right:18px;top:18px;font-family:Caveat;font-size:1.5rem;color:var(--yel);transform:rotate(8deg)}
+.note{font-size:.78rem;color:var(--ink2);margin-top:12px}
+.cart.mg .note{color:rgba(255,255,255,.65)}
+.replay{margin-top:14px;background:none;border:1.5px solid var(--plum);color:var(--plum);font:600 .8rem Lexend;padding:8px 14px;border-radius:99px;cursor:pointer}
+.replay:hover{background:var(--plum);color:#fff}
+@media(max-width:760px){.cartzone{grid-template-columns:1fr}}
+
+/* ideation */
+.idea-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.story{background:var(--plum-dd);color:#fff;border-radius:28px;padding:38px;position:relative;overflow:hidden}
+.story:before{content:"\201C";position:absolute;right:26px;top:-30px;font-size:12rem;color:rgba(246,198,75,.18);font-weight:800;line-height:1}
+.story .hand{color:var(--yel);font-size:1.6rem;display:block;margin-bottom:10px}
+.story p{font-size:1.08rem;font-weight:300;color:rgba(255,255,255,.9);margin-bottom:14px}
+.story p:last-child{margin:0}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:54px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.step b{width:54px;height:54px;border-radius:50%;background:var(--yel);color:var(--plum-dd);display:grid;place-items:center;font-size:1.2rem;font-weight:700}
+.step p{font-size:.92rem;color:var(--ink2);margin-top:4px}
+.isnot{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col{border-radius:var(--r);padding:24px}
+.col.is{background:#fff;border:2px solid var(--plum)}
+.col.not{background:transparent;border:2px dashed rgba(106,23,87,.35)}
+.col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px;color:var(--plum)}
+.col.not h4{color:var(--ink2)}
+.col li{list-style:none;padding:8px 0 8px 30px;position:relative;font-size:.95rem;border-bottom:1px solid var(--line)}
+.col li:last-child{border:0}
+.col.is li:before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:50%;background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F6C64B' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.col.not li{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--org);text-decoration-thickness:2px}
+.col.not li:before{content:"×";position:absolute;left:3px;top:4px;color:var(--org);font-weight:700;font-size:1.1rem}
+@media(max-width:900px){.idea-grid,.isnot{grid-template-columns:1fr}}
+
+/* product */
+.menu{background:var(--plum);border-radius:28px;color:#fff;padding:30px;overflow:hidden;position:relative}
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.days button{font:600 .82rem Lexend;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:9px 15px;border-radius:99px;cursor:pointer;transition:all .25s}
+.days button.on,.days button:hover{background:var(--yel);color:var(--plum-dd);border-color:var(--yel)}
+.tray{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto auto;gap:10px}
+.cell{background:rgba(255,255,255,.08);border:1.5px solid rgba(246,198,75,.45);border-radius:16px;padding:14px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.cell small{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--yel)}
+.cell b{font-weight:600;font-size:1.02rem;line-height:1.2;text-transform:capitalize;transition:opacity .3s,transform .4s var(--ease)}
+.cell b.swap{opacity:0;transform:translateY(8px)}
+.c-dal{grid-column:span 2}.c-sabzi{grid-column:span 2}.c-raita{grid-column:span 2}.c-roti{grid-column:span 3}.c-rice{grid-column:span 2}.c-salad{grid-column:span 1}
+.combo{margin-top:16px;font-size:.88rem;color:rgba(255,255,255,.8)}
+.combo b{color:var(--yel);font-weight:600}
+@media(max-width:700px){.tray{grid-template-columns:repeat(2,1fr)}.c-dal,.c-sabzi,.c-raita,.c-roti,.c-rice,.c-salad{grid-column:span 1}}
+.plans-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:50px 0 18px}
+.switch{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px}
+.switch button{font:600 .82rem Lexend;border:0;background:none;padding:9px 16px;border-radius:99px;cursor:pointer;color:var(--ink2)}
+.switch button.on{background:var(--plum);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:#fff;border:2px solid var(--yel);border-radius:24px;padding:26px;text-align:center;position:relative;transition:transform .4s var(--ease)}
+.plan:hover{transform:translateY(-6px)}
+.plan h3{font-size:1.7rem;color:var(--plum);font-weight:600;text-transform:lowercase}
+.plan .q{color:var(--org);font-size:1.05rem;margin-top:8px}
+.plan .q b,.plan .v b{font-weight:700}
+.plan .v{color:var(--org);margin-top:6px;font-size:.95rem}
+.plan .p{font-size:2.2rem;font-weight:700;color:var(--plum-dd);margin-top:14px;letter-spacing:-.02em}
+.plan .pm{font-size:.82rem;color:var(--ink2)}
+.plan .flash{position:absolute;inset:0;border-radius:22px;background:var(--yel);opacity:0;pointer-events:none}
+.plan.pulse .flash{animation:fl .7s}
+@keyframes fl{0%{opacity:.5}100%{opacity:0}}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+.extras{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.extras span{background:var(--paper);border:1px dashed var(--plum);border-radius:99px;padding:8px 14px;font-size:.85rem}
+.extras b{color:var(--plum)}
+.pics{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:40px;align-items:start}
+.pics figure{border-radius:var(--r);overflow:hidden;position:relative;background:#eee}
+.pics img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.pics figure:hover img{transform:scale(1.04)}
+figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,253,249,.92);color:var(--ink);font-size:.8rem;padding:7px 12px;border-radius:99px;font-weight:500}
+@media(max-width:760px){.pics{grid-template-columns:1fr}}
+
+/* execution: phone */
+.ex-grid{display:grid;grid-template-columns:380px 1fr;gap:46px;align-items:start}
+.phone{position:sticky;top:90px;width:100%;max-width:360px;margin:0 auto;border-radius:44px;background:#1b1b1d;padding:12px;box-shadow:0 40px 80px -30px rgba(74,15,60,.55)}
+.screen{border-radius:34px;overflow:hidden;background:var(--wabg);height:640px;display:flex;flex-direction:column}
+.wa-top{background:#075E54;color:#fff;padding:16px 14px 12px;display:flex;align-items:center;gap:10px}
+.wa-top img{width:36px;height:36px;border-radius:50%;background:#fff}
+.wa-top b{font-size:.92rem;font-weight:600;display:block}
+.wa-top small{font-size:.72rem;opacity:.8}
+.chat{flex:1;padding:14px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.bub{max-width:84%;padding:8px 11px 18px;border-radius:12px;font-size:.84rem;line-height:1.4;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);opacity:0;transform:translateY(10px) scale(.97);transition:opacity .45s,transform .45s var(--ease);white-space:pre-line}
+.bub.show{opacity:1;transform:none}
+.bub.me{align-self:flex-end;background:var(--wa2);border-top-right-radius:3px}
+.bub.them{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.bub .t{position:absolute;right:9px;bottom:4px;font-size:.64rem;color:#8a8a8a}
+.bub strong{font-weight:600}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 14px;display:none;gap:4px}
+.typing.on{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9a9a9a;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.clock{font-size:.7rem;text-align:center;align-self:center;background:#E1F2FB;color:#456;padding:4px 10px;border-radius:8px;opacity:0;transition:opacity .4s}
+.clock.show{opacity:1}
+.ex-side{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card p{color:var(--ink2);font-size:.95rem;margin-top:8px}
+.labels{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.lb{font-size:.72rem;font-weight:700;letter-spacing:.05em;padding:6px 10px;border-radius:6px;color:#fff;text-transform:uppercase;cursor:default;transition:transform .25s}
+.lb:hover{transform:translateY(-3px) rotate(-2deg)}
+.lb.thali{background:#A7856E}.lb.combo{background:#EE6F5B}.lb.td{background:#E5B13E}.lb.act{background:#5DBE6A}.lb.inact{background:#C19BD4}.lb.exp{background:#26323A}
+.lbdesc{font-size:.85rem;color:var(--ink2);margin-top:12px;min-height:2.6em}
+.day{position:relative;margin-top:16px;padding-left:22px}
+.day:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--yel),var(--org))}
+.day div{position:relative;padding:7px 0;font-size:.9rem;color:var(--ink2)}
+.day div:before{content:"";position:absolute;left:-21px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--org)}
+.day b{color:var(--plum-dd);font-weight:600;display:inline-block;min-width:74px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.who{border-radius:18px;padding:18px;background:#fff;border:1px solid var(--line)}
+.who h4{font-size:1rem;color:var(--plum)}
+.who small{display:block;color:var(--org);font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.who p{font-size:.86rem;margin-top:6px}
+@media(max-width:980px){.ex-grid{grid-template-columns:1fr}.phone{position:relative;top:0}}
+@media(max-width:520px){.duo{grid-template-columns:1fr}.screen{height:560px}}
+
+/* kitchen journey */
+.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:10px;position:relative}
+.jstep{padding:28px 26px;position:relative;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);margin-right:-1px}
+.jstep:nth-child(2){background:var(--plum);color:#fff;transform:translateY(-14px);border:0;z-index:2;box-shadow:0 30px 50px -30px rgba(74,15,60,.7)}
+.jstep:nth-child(2) p{color:rgba(255,255,255,.85)}
+.jstep:nth-child(2) h3{color:#fff}
+.jstep:nth-child(3){border-style:dashed}
+.jstep small{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--org)}
+.jstep:nth-child(2) small{color:var(--yel)}
+.jstep h3{margin:8px 0}
+.jstep p{font-size:.92rem;color:var(--ink2)}
+.jstep .pill{display:inline-block;margin-top:14px;font-size:.78rem;padding:6px 12px;border-radius:99px;background:rgba(236,122,49,.12);color:#B4531A;font-weight:600}
+.jstep:nth-child(2) .pill{background:var(--yel);color:var(--plum-dd)}
+@media(max-width:860px){.journey{grid-template-columns:1fr;gap:12px}.jstep:nth-child(2){transform:none}}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.win{border-radius:var(--r);padding:22px;background:#fff;border:1px solid var(--line);display:flex;gap:16px;align-items:center}
+.win b{font-size:2rem;font-weight:700;color:var(--org);letter-spacing:-.02em;white-space:nowrap}
+.win span{font-size:.88rem;color:var(--ink2);line-height:1.35}
+@media(max-width:860px){.wins{grid-template-columns:1fr}}
+
+/* map */
+.map{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;margin-top:22px;overflow:hidden}
+.map svg{width:100%;height:auto}
+.legend{display:flex;gap:18px;font-size:.8rem;color:var(--ink2);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+
+/* beyond */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px}
+.tile{border-radius:var(--r);overflow:hidden;position:relative;background:var(--paper);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile.photo{padding:0;border:0}
+.tile.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tile.photo:hover img{transform:scale(1.05)}
+.tile.photo .cap{position:relative;z-index:2;margin:14px;background:rgba(255,253,249,.94);border-radius:16px;padding:12px 14px}
+.tile .big{font-size:2.3rem;font-weight:700;color:var(--plum);letter-spacing:-.03em;line-height:1}
+.tile h4{font-size:1rem;font-weight:600;color:var(--plum-dd);margin-top:6px}
+.tile p{font-size:.84rem;color:var(--ink2);margin-top:4px;line-height:1.4}
+.tile.dark{background:var(--plum-dd);border:0}
+.tile.dark .big{color:var(--yel)}.tile.dark h4{color:#fff}.tile.dark p{color:rgba(255,255,255,.75)}
+.tile.yel{background:var(--yel);border:0}
+.tile.yel .big{color:var(--plum-dd)}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.bento{grid-template-columns:1fr;grid-auto-rows:auto}.tile{min-height:170px}.tile.photo{min-height:260px}.w2,.h2{grid-column:auto;grid-row:auto}}
+
+/* listening */
+.fb-grid{columns:3 300px;column-gap:16px}
+.fb{break-inside:avoid;margin-bottom:16px;background:var(--wabg);border-radius:var(--r);padding:16px;position:relative}
+.fb .who2{font-size:.72rem;color:var(--ink2);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.fb .who2 i{width:22px;height:22px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.7rem}
+.msg{background:#fff;border-radius:12px;border-top-left-radius:3px;padding:9px 12px;font-size:.9rem;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.fix{margin-top:10px;background:var(--plum);color:#fff;border-radius:12px;padding:10px 12px;font-size:.85rem;line-height:1.4}
+.fix b{color:var(--yel);font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
+.fix.hold{background:#fff;color:var(--ink);border:1.5px dashed var(--org)}
+.fix.hold b{color:var(--org)}
+.praise{overflow:hidden;margin-top:34px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ptrack{display:flex;gap:12px;width:max-content;animation:mq 46s linear infinite}
+.praise:hover .ptrack{animation-play-state:paused}
+.ptrack span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-size:.92rem;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* brand */
+.brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.post{aspect-ratio:1/1;border-radius:var(--r);background:var(--plum);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;transition:transform .5s var(--ease)}
+.post:hover{transform:rotate(-1.5deg) scale(1.02)}
+.post .y{color:var(--yel)}.post .o{color:var(--org)}
+.post .big{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:600;line-height:1.05;letter-spacing:-.02em}
+.post .wm{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;margin-top:14px}
+.post .wm u{text-decoration:none;text-transform:uppercase}
+.post svg{position:absolute;left:0;bottom:12%;width:100%;height:40%}
+.post .meta2{position:absolute;left:18px;top:14px;font-size:.7rem;opacity:.7}
+.names{font-size:clamp(1.05rem,2vw,1.4rem);font-weight:600;line-height:1.2;text-align:center}
+.names span{display:block}
+.stickers{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin:40px 0 10px}
+.stk{position:relative;width:210px;height:120px;border-radius:12px;overflow:hidden;box-shadow:0 14px 28px -14px rgba(74,15,60,.45);transition:transform .4s var(--ease);background:var(--yel)}
+.stk:nth-child(odd){transform:rotate(-4deg)}.stk:nth-child(even){transform:rotate(3deg)}
+.stk:hover{transform:rotate(0) scale(1.08)}
+.stk:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--plum);clip-path:path("M0 30 C 50 0, 120 40, 210 10 L210 60 L0 60 Z")}
+.stk .hand{position:absolute;left:14px;top:10px;right:12px;font-size:1.55rem;line-height:1;color:#D63B2F;z-index:2}
+.stk .stw{position:absolute;right:12px;bottom:10px;z-index:3;color:#fff;font-weight:800;font-size:.85rem;letter-spacing:-.02em}
+.stk .stw small{display:block;font-weight:400;font-size:.55rem;letter-spacing:0;text-align:right;color:var(--yel)}
+.photo-row{display:grid;grid-template-columns:1fr 1fr .62fr;gap:16px;margin-top:30px}
+.photo-row figure{border-radius:var(--r);overflow:hidden;position:relative}
+.photo-row img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.photo-row figure:last-child img{aspect-ratio:auto}
+@media(max-width:860px){.brand-grid{grid-template-columns:1fr 1fr}.photo-row{grid-template-columns:1fr 1fr}.photo-row figure:last-child{grid-column:span 2}.photo-row figure:last-child img{aspect-ratio:16/10}}
+@media(max-width:520px){.brand-grid{grid-template-columns:1fr}}
+.assets{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+.assets figure{border-radius:var(--r);overflow:hidden;position:relative}
+@media(max-width:760px){.assets{grid-template-columns:1fr}}
+
+/* shutdown */
+.dark-sec{background:var(--plum-dd);color:#fff;margin-top:110px;padding:110px 0;position:relative;overflow:hidden}
+.dark-sec h2{color:#fff}
+.dark-sec h2 em{color:var(--yel);background:none}
+.dark-sec .kick{color:rgba(255,255,255,.8)}
+.dark-sec .num{color:var(--yel);border-color:var(--yel)}
+.econ{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center}
+.bar-wrap{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:30px}
+.bar-label{display:flex;justify-content:space-between;font-size:.85rem;color:rgba(255,255,255,.75);margin-bottom:10px}
+.bar{height:74px;border-radius:18px;background:rgba(255,255,255,.08);display:flex;overflow:hidden}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;width:0;transition:width 1.6s var(--ease);white-space:nowrap;overflow:hidden}
+.seg.cost{background:var(--org);color:#fff}
+.seg.left{background:var(--yel);color:var(--plum-dd)}
+.bar-wrap p{font-size:.92rem;color:rgba(255,255,255,.78);margin-top:16px}
+.burn{display:flex;flex-direction:column;gap:12px}
+.burn div{border-radius:20px;padding:20px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.burn b{font-size:1.8rem;font-weight:700;color:var(--yel);display:block;letter-spacing:-.02em}
+.burn span{font-size:.88rem;color:rgba(255,255,255,.78)}
+.close-line{margin-top:40px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.close-line .tl{flex:1;min-width:260px;display:flex;justify-content:space-between;position:relative;padding-top:26px}
+.close-line .tl:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--yel),var(--org),rgba(255,255,255,.25))}
+.close-line .tl div{font-size:.78rem;color:rgba(255,255,255,.8);position:relative;text-align:center;max-width:120px}
+.close-line .tl div:before{content:"";position:absolute;top:-23px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--plum-dd);border:3px solid var(--yel)}
+.close-line .tl div:last-child:before{border-color:rgba(255,255,255,.5)}
+.close-line .tl b{display:block;color:#fff;font-weight:600}
+@media(max-width:860px){.econ{grid-template-columns:1fr}.close-line .tl{flex-wrap:wrap;gap:22px}}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.lesson{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
+.lesson .n{font-size:4.4rem;font-weight:800;color:rgba(142,35,117,.1);position:absolute;right:18px;top:-6px;line-height:1}
+.lesson p{color:var(--ink2);font-size:.95rem;margin-top:8px}
+@media(max-width:760px){.lessons{grid-template-columns:1fr}}
+
+/* footer */
+.foot{margin-top:110px;background:var(--plum);color:#fff;padding:80px 0 40px;position:relative;overflow:hidden}
+.foot h2{color:#fff}
+.foot .kick{color:rgba(255,255,255,.8)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 .95rem Lexend;padding:14px 22px;border-radius:99px;text-decoration:none;transition:transform .3s var(--ease),background .3s}
+.btn:hover{transform:translateY(-3px)}
+.btn.y{background:var(--yel);color:var(--plum-dd)}
+.btn.o{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn.o:hover{background:rgba(255,255,255,.1)}
+.fine{margin-top:60px;font-size:.78rem;color:rgba(255,255,255,.6);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.15);padding-top:20px}
+.foot .bigmark{position:absolute;right:-2vw;bottom:-4vw;font-size:22vw;font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.05);line-height:.8;pointer-events:none;text-transform:lowercase}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.wordmark span,.plate-pic,.steam{opacity:1!important;transform:none!important}.bub,.ln,.clock{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<nav class="nav" id="nav" aria-label="Case study sections">
+  <img src="images/mealgiri/logo.png" alt="Mealgiri logo">
+  <a class="sec" href="#problem">Problem</a>
+  <a class="sec" href="#idea">Idea</a>
+  <a class="sec" href="#product">Product</a>
+  <a class="sec" href="#execution">Execution</a>
+  <a class="sec" href="#listening">Feedback</a>
+  <a class="sec" href="#shutdown">Shutdown</a>
+  <a class="back" href="index.html">← gunitsingh.com</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><i></i>Case study · Venture · Sep 2021 to May 2022</div>
+      <h1 class="wordmark" aria-label="mealgiri"><span>m</span><span>e</span><span>a</span><span>l</span><span class="g">G</span><span class="g">I</span><span class="g">R</span><span class="g">I</span></h1>
+      <div class="tag">fuss-free meals</div>
+      <p class="lead">Gaurav and I started a meal subscription in Noida with a survey, a WhatsApp number and a partner kitchen. It grew to 160+ meals a day, then ran out of money before we could build the kitchen it needed. This page covers the whole story, the good parts and the hard ones.</p>
+      <div class="meta">
+        <span>Role <b>Partner &amp; co-founder</b></span>
+        <span>Company <b>Morosis Ventures</b></span>
+        <span>Backed by <b>BluOne Group</b></span>
+        <span>Where <b>Noida, Sectors 135 &amp; 168</b></span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 500 500">
+        <path class="draw" d="M-60 360 C 40 300, 90 420, 170 380 S 300 250, 380 300 S 520 420, 600 330"/>
+        <g transform="rotate(-14 230 200)">
+          <rect class="draw y" x="70" y="70" width="320" height="230" rx="34"/>
+          <rect class="draw" x="92" y="92" width="80" height="64" rx="16"/>
+          <rect class="draw" x="186" y="92" width="80" height="64" rx="16"/>
+          <rect class="draw" x="280" y="92" width="88" height="64" rx="16"/>
+          <rect class="draw" x="92" y="170" width="160" height="110" rx="18"/>
+          <rect class="draw" x="266" y="170" width="102" height="110" rx="18"/>
+          <path class="draw" d="M110 250 C 130 190, 210 190, 232 250"/>
+          <path class="draw" d="M118 232 C 140 200, 200 200, 222 236"/>
+          <circle class="draw" cx="118" cy="120" r="5"/><circle class="draw" cx="140" cy="112" r="4"/><circle class="draw" cx="150" cy="132" r="4"/>
+          <path class="draw" d="M206 128 c 10 -18 30 -18 40 0"/><path class="draw" d="M302 112 c 14 0 24 10 24 20 c 0 10 -16 14 -24 6"/>
+          <path class="draw" d="M286 200 l 8 8 M 306 196 l 6 10 M 330 204 l 8 6 M 296 230 l 10 6 M 320 236 l 8 8 M 344 226 l 6 10 M 300 258 l 8 6 M 330 262 l 6 8"/>
+        </g>
+        <circle class="draw" cx="420" cy="140" r="52"/>
+        <path class="draw y" d="M392 140 c 10 -14 24 -14 30 0 s 22 14 30 0"/>
+      </svg>
+      <div class="plate-pic"><img src="images/mealgiri/thali.jpg" alt="A Mealgiri thali: dal, sabzi, raita, chapatis and rice in a five-compartment tray"></div>
+      <div class="steam">ghar jaisa, hot &amp; fresh!</div>
+    </div>
+  </div>
+  <div class="scroll-cue">scroll<i></i></div>
+</header>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap stat-grid">
+    <div class="stat rv"><b data-n="5" data-pre="₹" data-suf=" lakh">₹5 lakh</b><span>seed from BluOne’s leadership after we proved demand</span></div>
+    <div class="stat rv d1"><b data-n="160" data-suf="+">160+</b><span>meals a day at our peak</span></div>
+    <div class="stat rv d2"><b data-n="1.5" data-d="1" data-pre="₹" data-suf=" lakh">₹1.5 lakh</b><span>a month in sales to companies</span></div>
+    <div class="stat rv d3"><b data-n="70" data-suf="+">70+</b><span>repeat customers across two hubs</span></div>
+    <div class="stat rv d4"><b data-n="3">3</b><span>companies served meals and events</span></div>
+    <div class="stat rv d5"><b data-n="9" data-suf=" months">9 months</b><span>from first meal to last</span></div>
+  </div>
+</div>
+
+<!-- 01 PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">01</span><div><h2>Lunch shouldn’t be <em>a decision.</em></h2><p class="kick">We watched our friends and colleagues scroll a food app every afternoon. Most of them ended up ordering the same thing, paying more than they expected and eating something heavier than they wanted.</p></div></div>
+    <div class="pains">
+      <div class="pain rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></div><h3>Too many choices</h3><p>Hundreds of restaurants, the same twenty minutes of scrolling every day. Picking lunch had become a chore.</p></div>
+      <div class="pain rv d1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></div><h3>Heavy, not fresh</h3><p>Dishes swimming in oil and ingredients that weren’t always fresh. That’s fine once a week, but nobody can eat it every day.</p></div>
+      <div class="pain rv d2"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.4L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/><path d="M13 9v3M11.5 10.5h3"/></svg></div><h3>The cart keeps growing</h3><p>The menu shows one price. Taxes, packaging, delivery and platform fees add the rest at checkout.</p></div>
+    </div>
+    <div class="cartzone rv" id="cartzone">
+      <div class="cart app">
+        <h4>A typical app order</h4>
+        <div class="ln"><span>Dal makhani + 2 roti</span><span>₹180</span></div>
+        <div class="ln fee"><span>Taxes</span><span>+ ₹9</span></div>
+        <div class="ln fee"><span>Packaging charges</span><span>+ ₹20</span></div>
+        <div class="ln fee"><span>Delivery fee</span><span>+ ₹35</span></div>
+        <div class="ln fee"><span>Platform &amp; small-cart fees</span><span>+ ₹15</span></div>
+        <div class="tot"><span>You pay</span><span id="appTot">₹180</span></div>
+        <p class="note">Illustrative numbers, but the experience every customer described to us.</p>
+        <button class="replay" id="replay" type="button">Replay the cart</button>
+      </div>
+      <div class="cart mg">
+        <span class="stamp">no surprises</span>
+        <h4>A Mealgiri thali</h4>
+        <div class="ln"><span>Dal, sabzi, raita, chapatis, rice, salad</span><span>✓</span></div>
+        <div class="ln"><span>Delivered to your tower, lunch or dinner</span><span>✓</span></div>
+        <div class="ln"><span>Menu sent to you every day on WhatsApp</span><span>✓</span></div>
+        <div class="ln"><span>Taxes, packaging, delivery</span><span>included</span></div>
+        <div class="tot"><span>Per meal</span><span>₹110 <small>on giga bite</small></span></div>
+        <p class="note">₹3,300 for 30 thalis or combos. One price, decided once.</p>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 C 150 0, 300 60, 450 30 S 750 0, 900 30 S 1100 60, 1200 25"/></svg>
+  </div>
+</section>
+
+<!-- 02 IDEA -->
+<section id="idea">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">02</span><div><h2>We took away the choice, <em>on purpose.</em></h2><p class="kick">Our idea was a fixed menu that changes every day, sold as a subscription. You stop deciding what to eat and just say yes to lunch.</p></div></div>
+    <div class="idea-grid">
+      <div class="story rv">
+        <span class="hand">the mealgiri story</span>
+        <p>We didn’t start with a kitchen. We started with a complaint we kept hearing at work and at home: <i>“roz kya khaun?”</i> What’s for lunch today?</p>
+        <p>The people around us didn’t want a hundred options. They wanted one good, home-style meal, hot, on time and at an honest price. So we promised exactly that and nothing more: a fixed menu each day, sent on WhatsApp and delivered to your tower.</p>
+        <p>The name came from the attitude. Mealgiri meant taking care of the meal so you didn’t have to think about it. Our tagline said the same thing in three words: <b>fuss-free meals.</b></p>
+      </div>
+      <div class="steps">
+        <div class="step rv d1"><b>1</b><div><h3>Asked first</h3><p>We ran a survey on what people ate, what they paid and what bothered them about ordering in.</p></div></div>
+        <div class="step rv d2"><b>2</b><div><h3>Tested the plate</h3><p>We ran tasting rounds to fix the thali format, portion sizes and price before we sold a single plan.</p></div></div>
+        <div class="step rv d3"><b>3</b><div><h3>Started next door</h3><p>Our first customers lived in the society next to our operations. Deliveries were short, feedback came the same day and word of mouth did the rest.</p></div></div>
+        <div class="step rv d4"><b>4</b><div><h3>Earned the seed</h3><p>Once repeat orders showed people wanted this, BluOne’s leadership put in ₹5 lakh.</p></div></div>
+      </div>
+    </div>
+    <div class="isnot">
+      <div class="col is rv"><h4>Who we are</h4><ul><li>A subscription for fixed-menu meals</li><li>A hub-and-spoke model that grows one society at a time</li><li>A business that puts design and empathy first</li><li>Home-style food at an honest, all-in price</li></ul></div>
+      <div class="col not rv d1"><h4>Who we are not</h4><ul><li>An any-time, any-meal delivery app</li><li>A cloud kitchen with a 200-item menu</li><li>A tiffin service with no brand</li><li>Another restaurant on a delivery app</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PRODUCT -->
+<section id="product">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">03</span><div><h2>One tray. Six days. <em>Three plans.</em></h2><p class="kick">Every day had one thali and a few combos. The whole week’s menu fit on a single card, and the card went into the customer’s WhatsApp each morning.</p></div></div>
+    <div class="menu rv">
+      <div class="days" id="days" role="tablist" aria-label="Day of the week"></div>
+      <div class="tray" aria-live="polite">
+        <div class="cell c-dal"><small>dal</small><b id="m-dal"></b></div>
+        <div class="cell c-sabzi"><small>sabzi</small><b id="m-sabzi"></b></div>
+        <div class="cell c-raita"><small>raita</small><b>Raita</b></div>
+        <div class="cell c-roti"><small>chapatis</small><b>Fresh chapatis</b></div>
+        <div class="cell c-rice"><small>rice</small><b>Steamed rice</b></div>
+        <div class="cell c-salad"><small>salad</small><b>Salad</b></div>
+      </div>
+      <p class="combo">Or pick a <b>combo</b>: rajma, chhole or dal makhni with rice, salad and chutney. Lunch arrived 1:00 to 2:30 pm, dinner 8:00 to 9:30 pm.</p>
+    </div>
+
+    <div class="plans-head rv">
+      <div><h3 style="font-size:1.6rem">Plans, and how they changed</h3><p class="kick" style="margin-top:6px">We launched with smaller packs and adjusted them as we learned how people actually ordered.</p></div>
+      <div class="switch" role="tablist" aria-label="Pricing version"><button class="on" data-v="2" type="button">Final pricing</button><button data-v="1" type="button">Launch pricing</button></div>
+    </div>
+    <div class="plans" id="plans"></div>
+    <div class="extras rv">
+      <span>Later on the WhatsApp catalog: <b>Mega Bite 2.0</b>, 20 meals for ₹2,300</span>
+      <span><b>Bite (Non-Veg)</b>, 2 meals for ₹340</span>
+      <span>One-time trial: <b>1 meal for ₹120</b></span>
+    </div>
+    <div class="pics">
+      <figure class="rv"><img src="images/mealgiri/menu-card.jpg" alt="Mealgiri weekly thali and combo menu card in plum and yellow" loading="lazy"><figcaption>The weekly menu card we sent on WhatsApp</figcaption></figure>
+      <figure class="rv d1"><img src="images/mealgiri/flyer.jpg" alt="Mealgiri flyer with bite, mega bite and giga bite plans and a WhatsApp QR code" loading="lazy"><figcaption>Flyer for society notice boards</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 EXECUTION -->
+<section id="execution">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">04</span><div><h2>We ran the whole company <em>on WhatsApp.</em></h2><p class="kick">We had no app and no dashboard. Orders, payments, menus, delivery updates and support all happened on a WhatsApp Business number, which kept costs close to zero and put us right in our customers’ chat lists.</p></div></div>
+    <div class="ex-grid">
+      <div class="phone rv" aria-label="Recreated WhatsApp order flow">
+        <div class="screen">
+          <div class="wa-top"><img src="images/mealgiri/logo.png" alt=""><div><b>mealgiri</b><small>business account</small></div></div>
+          <div class="chat" id="chat"><div class="typing" id="typing"><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+      <div class="ex-side">
+        <div class="card rv">
+          <h3>Labels became our CRM</h3>
+          <p>Each customer chat carried colour labels, so one look at the chat list told us who was due a meal, who had a live plan and who needed a nudge to renew. Tap a label to see what it meant.</p>
+          <div class="labels" id="labels">
+            <span class="lb thali" data-d="Ordered today’s thali.">Thali</span>
+            <span class="lb combo" data-d="Ordered a combo instead of the thali.">Combo</span>
+            <span class="lb td" data-d="In today’s delivery run. Cleared once the meal reached the counter.">To deliver!</span>
+            <span class="lb act" data-d="Has meals left on a live plan.">Active</span>
+            <span class="lb inact" data-d="Hasn’t ordered in a while. Gets the “we miss you” message.">Inactive</span>
+            <span class="lb exp" data-d="Plan ran out or expired. Time to renew.">Expired</span>
+          </div>
+          <p class="lbdesc" id="lbdesc">Hover or tap a label.</p>
+        </div>
+        <div class="card rv">
+          <h3>A day at Mealgiri</h3>
+          <div class="day">
+            <div><b>~10:30</b> “Place your Lunch order now!” goes to every active customer, with the day’s thali and combos.</div>
+            <div><b>11:30</b> Lunch meals ready for pickup. Orders confirmed with “meals left” on the plan.</div>
+            <div><b>1:00</b> Delivery run to the tower counters. “Hey! Your meal has arrived.”</div>
+            <div><b>3–4 pm</b> Dinner orders close and go to the kitchen.</div>
+            <div><b>8:00</b> Dinner run, then a feedback ask: “Did you enjoy the food?”</div>
+          </div>
+        </div>
+        <div class="card rv">
+          <h3>Small tools, used well</h3>
+          <p>Razorpay payment links for each plan. A WhatsApp catalog listing every plan. A pinned “Mealgiri Templates” group holding every message we sent often. Broadcast lists for daily menus. QR codes on flyers that opened a chat with us.</p>
+        </div>
+        <div class="card rv">
+          <h3>Two founders, split down the middle</h3>
+          <div class="duo">
+            <div class="who"><small>Gaurav</small><h4>Operations</h4><p>Kitchen, vendors, procurement and coordination with company clients.</p></div>
+            <div class="who"><small>Me</small><h4>Everything after the kitchen</h4><p>Delivery, bringing customers on board, marketing, customer support and the WhatsApp system that tied it all together.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:80px" class="rv"><h3 style="font-size:1.6rem">The kitchen problem, in three moves</h3><p class="kick" style="margin-top:6px">The food was only as reliable as the kitchen behind it, so we changed kitchens twice in nine months.</p></div>
+    <div class="journey" style="margin-top:26px">
+      <div class="jstep rv"><small>Move 1</small><h3>A partner restaurant</h3><p>It let us start fast with no equipment to buy. But when the restaurant was busy with its own orders, ours were the ones that waited.</p><span class="pill">Fast start, unreliable at peak</span></div>
+      <div class="jstep rv d1"><small>Move 2</small><h3>Our own home kitchen</h3><p>We moved cooking in-house in a small home kitchen and got our own FSSAI license. Quality and timing were finally under our control, at about ₹90 a meal.</p><span class="pill">Control, at ₹90 a meal</span></div>
+      <div class="jstep rv d2"><small>Move 3 · planned</small><h3>A cloud kitchen</h3><p>The next step was a proper kitchen to bring the cost per meal down and serve more societies. That needed capital we didn’t have.</p><span class="pill">Never opened</span></div>
+    </div>
+    <div class="wins">
+      <div class="win rv"><b>2×</b><span>revenue growth over the life of the business</span></div>
+      <div class="win rv d1"><b>+25–30%</b><span>more on-time deliveries once we controlled the kitchen</span></div>
+      <div class="win rv d2"><b>160+</b><span>meals a day at peak, across subscriptions and company orders</span></div>
+    </div>
+
+    <div class="map rv">
+      <h3>Growing one society at a time</h3>
+      <p class="kick" style="margin-top:4px;font-size:.95rem">Each phase had one goal before we moved on: orders running smoothly for a full week of repeats.</p>
+      <svg viewBox="0 0 900 260" role="img" aria-label="Rollout map: Sector 168 societies live, ABC Towers in Sector 135 live, Sectors 137 and 143 planned">
+        <path id="route" d="M60 190 C 160 120, 230 210, 320 150 S 480 60, 560 120 S 720 220, 840 110" fill="none" stroke="#EC7A31" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 9"/>
+        <g font-family="Lexend" font-size="13">
+          <circle cx="60" cy="190" r="14" fill="#8E2375"/><text x="60" y="230" text-anchor="middle" fill="#2A0F24" font-weight="600">Golden Palm</text><text x="60" y="246" text-anchor="middle" fill="#5E4657" font-size="11">Sector 168 · first hub</text>
+          <circle cx="200" cy="170" r="10" fill="#8E2375"/><text x="200" y="140" text-anchor="middle" fill="#2A0F24" font-weight="600">Nearby societies</text><text x="200" y="124" text-anchor="middle" fill="#5E4657" font-size="11">Sector 168</text>
+          <circle cx="420" cy="104" r="14" fill="#8E2375"/><text x="420" y="74" text-anchor="middle" fill="#2A0F24" font-weight="600">ABC Towers</text><text x="420" y="58" text-anchor="middle" fill="#5E4657" font-size="11">Sector 135 · offices</text>
+          <circle cx="620" cy="160" r="10" fill="#fff" stroke="#EC7A31" stroke-width="3"/><text x="620" y="200" text-anchor="middle" fill="#2A0F24" font-weight="600">Sector 137</text><text x="620" y="216" text-anchor="middle" fill="#5E4657" font-size="11">planned</text>
+          <circle cx="840" cy="110" r="10" fill="#fff" stroke="#EC7A31" stroke-width="3"/><text x="840" y="80" text-anchor="middle" fill="#2A0F24" font-weight="600">Sector 143</text><text x="840" y="64" text-anchor="middle" fill="#5E4657" font-size="11">planned</text>
+        </g>
+        <circle r="8" fill="#F6C64B" stroke="#6A1757" stroke-width="2"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+      </svg>
+      <div class="legend"><span><i style="background:#8E2375"></i>Live</span><span><i style="background:#fff;border:3px solid #EC7A31"></i>Planned next</span><span><i style="background:#F6C64B"></i>A delivery run</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 BEYOND -->
+<section id="beyond">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">05</span><div><h2>Companies kept asking. <em>We kept saying yes.</em></h2><p class="kick">Once offices tasted the food, they asked for more than daily thalis. Those company orders paid most of the bills and made up the ₹1.5 lakh a month. Client names are left out on purpose.</p></div></div>
+    <div class="bento">
+      <div class="tile photo w2 h2 rv"><img src="images/mealgiri/diwali-buffet.jpg" alt="Buffet counter set up for a corporate Diwali lunch" loading="lazy"><div class="cap"><div class="big">200+</div><h4>A corporate Diwali lunch</h4><p>We planned and ran a full buffet for more than 200 employees of a corporate client.</p></div></div>
+      <div class="tile dark rv d1"><div class="big">210</div><h4>Festive gift hampers</h4><p>Chocolate boxes for one client’s whole team, sourced and delivered.</p></div>
+      <div class="tile rv d2"><div class="big">Daily</div><h4>An office cafeteria</h4><p>We ran a company cafeteria every working day, handling stock, staff and daily sales.</p></div>
+      <div class="tile photo w2 rv"><img src="images/mealgiri/snack-boxes.jpg" alt="Rows of white Mealgiri snack boxes with sandwiches, samosas, muffins and juice" loading="lazy" style="object-position:center 30%"><div class="cap"><h4>Snack boxes for new-joiner inductions</h4></div></div>
+      <div class="tile yel rv"><div class="big">À la carte</div><h4>Office lunches on request</h4><p>Team lunches, interview days and project celebrations.</p></div>
+      <div class="tile rv d1"><div class="big">₹15K</div><h4>Custom diet plans</h4><p>A monthly high-protein plan covering breakfast, lunch and dinner, built for one customer.</p></div>
+      <div class="tile dark w2 rv d2"><div class="big">Events</div><h4>A book launch, end to end</h4><p>Vendors, venue layout, streaming support and coordination on the day, run by the same small team that delivered the thalis.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 LISTENING -->
+<section id="listening">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">06</span><div><h2>Every complaint was a <em>free product review.</em></h2><p class="kick">Because everything ran on WhatsApp, every complaint landed in the same chat as the order. We replied the same day and wrote down what we changed. Names and flat numbers are removed.</p></div></div>
+    <div class="fb-grid">
+      <div class="fb rv"><div class="who2"><i>R</i>Resident · Sector 168</div><div class="msg">Please keep in mind for spoon, every alternate day there is missing</div><div class="fix"><b>What changed</b>We started packing every bag against a checklist: spoon, tissue and the right container.</div></div>
+      <div class="fb rv d1"><div class="who2"><i>R</i>Resident · Sector 168</div><div class="msg">Sir salad kamjor ho rahi hai thodi usko thodi power do 😅</div><div class="fix"><b>What changed</b>We moved salad to a bigger box with carrot, beetroot, cucumber, onion and tomato. “Full power aaj se.”</div></div>
+      <div class="fb rv d2"><div class="who2"><i>D</i>Office customer</div><div class="msg">Soya Chaap was very good today. Oil leak is a constant problem – the tissue and spoon become oily and unusable.</div><div class="fix hold"><b>Still open</b>We were testing better-sealed containers when we closed. Packaging was our longest-running fix.</div></div>
+      <div class="fb rv"><div class="who2"><i>A</i>Subscriber</div><div class="msg">Taste of food is really good. Just one suggestion: kindly cut the sandwich into 4 pieces… and if any day we can add some wheat veggie roll?</div><div class="fix"><b>What changed</b>His breakfast now had wheat rolls on alternate days, and sandwiches cut into four.</div></div>
+      <div class="fb rv d1"><div class="who2"><i>V</i>Resident · Sector 168</div><div class="msg">Food was delicious. However missed two things, raita and some sweets.</div><div class="fix"><b>What we explained</b>Most customers skipped raita in winter, so it became seasonal. Sweets became an add-on.</div></div>
+      <div class="fb rv d2"><div class="who2"><i>N</i>Resident · Sector 168</div><div class="msg">Hi, I am not satisfied with the quantity. 2 rotis is not sufficient…</div><div class="fix hold"><b>Where we held the line</b>We didn’t add free rotis at the same price. A premium meal at a low price only worked if portions stayed fixed. It was a hard reply to send.</div></div>
+      <div class="fb rv"><div class="who2"><i>N</i>Resident · Sector 168</div><div class="msg">Sir very good chicken. Bohot achi preparation thi. Yeh gravy ka kuch naam socha hai aapne?</div><div class="fix"><b>What changed</b>The customer named it himself: <i>“Diet wali chicken curry.”</i> One spoon of ghee and two of curd, measured every time.</div></div>
+      <div class="fb rv d1"><div class="who2"><i>J</i>Subscriber</div><div class="msg">I had ordered Dal Tadka but received Dal Makhani. I was specific on it as I don’t like Dal Makhani.</div><div class="fix"><b>What we learned</b>Last-minute orders broke the kitchen’s plan. We set firmer order cut-offs so every order could be made right.</div></div>
+      <div class="fb rv d2"><div class="who2"><i>S</i>Resident · Sector 168</div><div class="msg">We found the food as per our taste.. So planning regular order. Will it be possible to send the meal without rice and with 2 extra rotis?</div><div class="fix"><b>What we did</b>We took it to the kitchen before saying yes. Custom orders were the hardest thing to run on a fixed menu.</div></div>
+    </div>
+    <div class="praise" aria-label="What customers said">
+      <div class="ptrack">
+        <span>“Food was amazing ✨”</span><span>“Keema was too good 👍”</span><span>“Dal was really good.. total satisfying meal it was.”</span><span>“Taste was really good tho 👍”</span><span>“Definitely gonna re order”</span><span>“Food is good quality and hygienic.”</span><span>“Food was very tasty 😋”</span><span>“Hey the food was really good!”</span><span>“Aaj badiya tha 💪”</span><span>“Overall good food 👍”</span>
+        <span>“Food was amazing ✨”</span><span>“Keema was too good 👍”</span><span>“Dal was really good.. total satisfying meal it was.”</span><span>“Taste was really good tho 👍”</span><span>“Definitely gonna re order”</span><span>“Food is good quality and hygienic.”</span><span>“Food was very tasty 😋”</span><span>“Hey the food was really good!”</span><span>“Aaj badiya tha 💪”</span><span>“Overall good food 👍”</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 BRAND -->
+<section id="brand">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">07</span><div><h2>A brand that talked like <em>a friend from the next tower.</em></h2><p class="kick">Plum, yellow and orange, all-lowercase type and Hinglish jokes. We wanted Mealgiri to sound like a person, so the posts, stickers and WhatsApp replies all used the same voice.</p></div></div>
+    <div class="brand-grid">
+      <div class="post rv"><span class="meta2">@meal.giri · launch</span><div class="big y">introducing<br>fuss-free meals</div><div class="wm">by meal<u>giri</u></div><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path class="draw" d="M0 60 C 60 20, 110 100, 170 60 S 260 10, 300 40"/></svg></div>
+      <div class="post rv d1"><span class="meta2">@meal.giri · Halloween</span><div class="big y">bhoot se daro,<br>bhook se nahi</div><div class="wm">meal<u>giri</u> karo</div><div class="big o" style="font-size:1.3rem;margin-top:18px;text-transform:uppercase">happy halloween</div></div>
+      <div class="post rv d2"><span class="meta2">@meal.giri · local love</span><div class="names"><span class="wm" style="margin:0 0 10px">meal<u>giri</u> <span class="y" style="display:inline;font-weight:500">is now</span></span><span>META<span class="o" style="display:inline">KSHI’s</span></span><span>META<span class="o" style="display:inline">LI’s</span></span><span><span class="o" style="display:inline">SHA</span>META’s</span><span>META<span class="o" style="display:inline">NSHU’s</span></span><span class="y" style="font-weight:500;font-size:.9em;margin-top:8px">favourite meal service provider</span></div></div>
+    </div>
+    <div class="stickers" aria-label="Sticker lines used on every meal">
+      <div class="stk rv"><span class="hand">Eat at first sight</span><span class="stw">mealGIRI<small>fuss-free meals</small></span></div>
+      <div class="stk rv d1"><span class="hand">Pet ke fire ka extinguisher</span><span class="stw">mealGIRI<small>fuss-free meals</small></span></div>
+      <div class="stk rv d2"><span class="hand" style="color:#3A9B6B">agli baar kab mealoge?</span><span class="stw">mealGIRI<small>fuss-free meals</small></span></div>
+      <div class="stk rv d3"><span class="hand">It’s hot inside 🔥</span><span class="stw">mealGIRI<small>fuss-free meals</small></span></div>
+      <div class="stk rv d4"><span class="hand">Bhook mitao package</span><span class="stw">mealGIRI<small>fuss-free meals</small></span></div>
+    </div>
+    <p class="kick rv" style="text-align:center;margin:14px auto 0;font-size:.95rem">Each meal went out with a different sticker line, so customers found a small joke on their lunch every day.</p>
+    <div class="photo-row">
+      <figure class="rv"><img src="images/mealgiri/desk-thalis.jpg" alt="Two Mealgiri thalis with sticker labels next to a laptop covered in stickers" loading="lazy"><figcaption>“Pet ki 🔥 bujha lo!”</figcaption></figure>
+      <figure class="rv d1"><img src="images/mealgiri/desk-dal-rice.jpg" alt="A Mealgiri dal-rice combo on a work desk next to a laptop and earbuds" loading="lazy"><figcaption>“Mealgiri goes well with every work desk.”</figcaption></figure>
+      <figure class="rv d2"><img src="images/mealgiri/tray-stickers.jpg" alt="A sealed Mealgiri thali tray with branded sticker labels" loading="lazy"><figcaption>Sealed, stickered, delivered</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 08 SHUTDOWN -->
+<section class="dark-sec" id="shutdown">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">08</span><div><h2>Why we closed: <em>₹20 a meal</em> couldn’t pay for a team.</h2><p class="kick">Customers liked the food and kept ordering. The numbers behind each meal were the problem.</p></div></div>
+    <div class="econ">
+      <div class="bar-wrap rv" id="econ">
+        <div class="bar-label"><span>What a giga bite customer paid per meal</span><b style="color:#fff">₹110</b></div>
+        <div class="bar"><div class="seg cost" data-w="81.8">₹90 to make it</div><div class="seg left" data-w="18.2">₹20 left</div></div>
+        <p>That ₹20 had to cover delivery, packaging, marketing and two people’s salaries. The only way to make the business work was to bring the ₹90 down, and that meant our own cloud kitchen, with equipment, rent and staff we couldn’t afford.</p>
+      </div>
+      <div class="burn">
+        <div class="rv d1"><b>~₹2 lakh</b><span>net loss in the first six months</span></div>
+        <div class="rv d2"><b>Over half</b><span>of all costs were salaries, not food</span></div>
+        <div class="rv d3"><b>₹0</b><span>left for the cloud kitchen once the seed was spent, and no next round</span></div>
+      </div>
+    </div>
+    <div class="close-line rv">
+      <div class="tl">
+        <div><b>Aug 2021</b>Setup begins</div>
+        <div><b>Sep–Oct 2021</b>First orders, then subscriptions</div>
+        <div><b>Nov 2021</b>Peak month, festive orders</div>
+        <div><b>Then</b>Own kitchen &amp; FSSAI</div>
+        <div><b>May 2022</b>We shut it down</div>
+      </div>
+    </div>
+    <p class="rv" style="margin-top:34px;color:rgba(255,255,255,.85);font-size:1.05rem;max-width:46em">We closed in May 2022. In June I went back to BluOne, bringing everything Mealgiri had taught me about running a business day to day.</p>
+  </div>
+</section>
+
+<!-- 09 LESSONS -->
+<section id="lessons">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">09</span><div><h2>What I’d do <em>differently.</em></h2><p class="kick">Nine months of running Mealgiri taught me more about operations than any classroom has.</p></div></div>
+    <div class="lessons">
+      <div class="lesson rv"><span class="n">1</span><h3>Own the bottleneck before you scale demand</h3><p>A partner kitchen’s busiest hour was always our worst hour. I’d sort out kitchen capacity, or the money to build it, before running another marketing push.</p></div>
+      <div class="lesson rv d1"><span class="n">2</span><h3>Build the price up from the full cost</h3><p>At ₹110 a meal and ₹90 to make it, the margin was thin from day one. Today I’d price up from the full cost of a meal, team included, before launching a single plan.</p></div>
+      <div class="lesson rv d2"><span class="n">3</span><h3>Every “yes” pulls focus from something else</h3><p>Events, gifting and the cafeteria kept money coming in, and they also pulled our small team away from the subscription we set out to build.</p></div>
+      <div class="lesson rv d3"><span class="n">4</span><h3>WhatsApp gets you to 100 customers, not 1,000</h3><p>Labels, templates and broadcast lists were perfect for testing the idea. Growing much bigger would have needed real software behind it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="eyebrow"><i></i>Thanks for reading</div>
+    <h2 style="margin-top:14px">Want the longer version?</h2>
+    <p class="kick">I’m happy to walk you through the full numbers, the WhatsApp setup or what I’d build differently today.</p>
+    <div class="cta">
+      <a class="btn y" href="mailto:gunitsingh77@gmail.com?subject=About%20Mealgiri">Email me →</a>
+      <a class="btn o" href="https://www.linkedin.com/in/gunit-singh/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn o" href="index.html">Back to all work</a>
+    </div>
+    <div class="fine"><span>Gunit Singh · New Delhi</span><span>Mealgiri is closed. Customer names, client names and personal contact details are removed from this page.</span></div>
+  </div>
+  <div class="bigmark" aria-hidden="true">mealgiri</div>
+</footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* hero: draw lines */
+$$('.hero-art .draw').forEach((p,i)=>{try{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=reduce?0:L;p.style.transition=`stroke-dashoffset ${1.6+Math.min(L/900,1)}s cubic-bezier(.4,.2,.2,1) ${.25+i*.06}s`}catch(e){}});
+$$('.wordmark span').forEach((s,i)=>s.style.transitionDelay=(i*.06)+'s');
+requestAnimationFrame(()=>setTimeout(()=>{document.body.classList.add('loaded');$$('.hero-art .draw').forEach(p=>p.style.strokeDashoffset=0)},60));
+
+/* progress + nav */
+const prog=$('#prog'),nav=$('#nav');let lastY=0;
+const secs=['problem','idea','product','execution','listening','shutdown'].map(id=>document.getElementById(id));
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(y/h*100)+'%';nav.classList.toggle('hide',y>lastY&&y>400);lastY=y;
+  let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});$$('.nav .sec').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+
+/* reveal + count */
+const fmt=(n,d)=>d?n.toFixed(d):Math.round(n).toLocaleString('en-IN');
+function count(el){const n=+el.dataset.n,d=+(el.dataset.d||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(reduce){el.textContent=pre+fmt(n,d)+suf;return}const t0=performance.now(),D=1400;(function f(t){const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);el.textContent=pre+fmt(n*e,d)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(count);if(t.id==='cartzone')runCart();if(t.id==='econ')runEcon();io.unobserve(t)}),{threshold:.18,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* cart */
+let cartT=[];
+function runCart(){cartT.forEach(clearTimeout);cartT=[];const app=$$('.cart.app .ln'),mg=$$('.cart.mg .ln'),tot=$('#appTot');const vals=[180,9,20,35,15];let sum=0;app.forEach(l=>l.classList.remove('on'));mg.forEach(l=>l.classList.remove('on'));tot.textContent='₹0';
+  app.forEach((l,i)=>cartT.push(setTimeout(()=>{l.classList.add('on');sum+=vals[i];tot.textContent='₹'+sum},reduce?0:300+i*650)));
+  mg.forEach((l,i)=>cartT.push(setTimeout(()=>l.classList.add('on'),reduce?0:500+i*350)))}
+$('#replay').onclick=runCart;
+
+/* menu */
+const MENU={Mon:['dal tadka','mixed veg'],Tue:['dal makhni','aloo gobhi'],Wed:['rajma','masala bhindi'],Thu:['chhole','jeera aloo'],Fri:['dal makhni','paneer butter masala'],Sat:['yellow dal','soya chaap masala']};
+const days=$('#days');Object.keys(MENU).forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d;b.setAttribute('role','tab');b.onclick=()=>setDay(d,true);days.appendChild(b)});
+let dayTimer;function setDay(d,user){$$('#days button').forEach(b=>{const on=b.textContent===d;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});['dal','sabzi'].forEach((k,i)=>{const el=$('#m-'+k);el.classList.add('swap');setTimeout(()=>{el.textContent=MENU[d][i];el.classList.remove('swap')},reduce?0:220)});if(user)clearInterval(dayTimer)}
+setDay('Mon');let di=0;if(!reduce)dayTimer=setInterval(()=>{di=(di+1)%6;setDay(Object.keys(MENU)[di])},2600);
+
+/* plans */
+const PL={2:[['bite',2,5,240,null],['mega bite',15,20,1700,'₹1,800 · 5% off'],['giga bite',30,35,3300,'₹3,600 · 8% off']],1:[['bite',2,5,240,null],['mega bite',10,15,1140,null],['giga bite',25,30,2700,null]]};
+function plans(v){$('#plans').innerHTML=PL[v].map(([n,m,d,p,o])=>`<div class="plan pulse"><i class="flash"></i><h3>${n}</h3><div class="q"><b>${m}</b> thalis or combos</div><div class="v">validity: <b>${d} days</b></div><div class="p">₹${p.toLocaleString('en-IN')}</div><div class="pm">${o?o+' · ':''}₹${Math.round(p/m)} a meal</div></div>`).join('')}
+plans(2);$$('.switch button').forEach(b=>b.onclick=()=>{$$('.switch button').forEach(x=>x.classList.toggle('on',x===b));plans(b.dataset.v)});
+
+/* labels */
+$$('.lb').forEach(l=>{const show=()=>{$('#lbdesc').textContent=l.textContent+': '+l.dataset.d};l.addEventListener('mouseenter',show);l.addEventListener('click',show);l.tabIndex=0;l.addEventListener('focus',show)});
+
+/* econ */
+function runEcon(){$$('.seg').forEach(s=>s.style.width=s.dataset.w+'%')}
+
+/* chat */
+const SCRIPT=[
+ ['clock','10:32'],
+ ['me','<strong>Place your Lunch order now!</strong>\nFor our Thali today, we are serving: <strong>Kadai Paneer, Aloo Mutter, Chapatis, Rice and Salad.</strong>\nOR you can select a <strong>Combo</strong>.','10:32'],
+ ['them','Yes. 2 thalis please','10:41'],
+ ['me','🎉 Your order is confirmed for <strong>2 Thalis</strong>.\nYour meals will be delivered between 1–2:30 pm.\nUpdated subscription details:\nMeals left: <strong>7 Meals</strong>','10:43'],
+ ['clock','13:43'],
+ ['me','🍱 Hey! Your meal has arrived. Please collect it from the Ground floor counter.','13:43'],
+ ['them','Received thanks','14:02'],
+ ['me','Bon Appétit! 🥘','14:05'],
+ ['them','Food was amazing ✨','14:14'],
+ ['me','We are glad to hear that! 🤩\nKeep ordering! Mealgiri 🎉','14:19']
+];
+const chat=$('#chat'),typing=$('#typing');let started=false;
+function playChat(){if(started)return;started=true;let t=0;const step=i=>{if(i>=SCRIPT.length){setTimeout(()=>{chat.querySelectorAll('.bub,.clock').forEach(n=>n.remove());started=false;playChat()},5200);return}
+  const [w,txt,tm]=SCRIPT[i];if(w==='them'&&!reduce){typing.classList.add('on');chat.appendChild(typing)}
+  setTimeout(()=>{typing.classList.remove('on');let n;if(w==='clock'){n=document.createElement('div');n.className='clock';n.textContent='Today · '+txt}else{n=document.createElement('div');n.className='bub '+w;n.innerHTML=txt+`<span class="t">${tm}${w==='me'?' ✓✓':''}</span>`}
+    chat.insertBefore(n,typing);requestAnimationFrame(()=>n.classList.add('show'));
+    while(chat.scrollHeight>chat.clientHeight+4&&chat.firstElementChild!==typing){chat.firstElementChild.remove()}
+    setTimeout(()=>step(i+1),reduce?0:(w==='clock'?700:1500))},reduce?0:(w==='them'?1100:350))};step(0)}
+const pio=new IntersectionObserver(es=>{if(es[0].isIntersecting){playChat();pio.disconnect()}},{threshold:.3});pio.observe($('.phone'));
+})();
+</script>
+</body>
+</html>
