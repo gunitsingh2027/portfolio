@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Comic World · a case study by Gunit Singh</title>
+<meta name="description" content="Comic World turns a real story into a comic you can read. A case study on the product, the numbers and the marketing push, from a Masters’ Union project.">
+<meta property="og:title" content="Comic World · your story, as a comic">
+<meta property="og:description" content="You talk, it writes and draws the comic with the same faces on every page. The product, the real numbers and what we learned marketing it.">
+<meta property="og:image" content="images/comicworld/comic-cover.jpg">
+<meta name="theme-color" content="#FACC15">
+<link rel="icon" href="images/comicworld/badge.png">
+<link rel="preload" href="fonts/bangers-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bangers;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/bangers-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:"Comic Neue";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/comic-neue-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:"Comic Neue";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/comic-neue-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:"Comic Neue";font-style:italic;font-weight:700;font-display:swap;src:url(fonts/comic-neue-latin-700-italic.woff2) format('woff2')}
+:root{--paper:#FFFAF0;--ink:#111;--pop:#FACC15;--zap:#EF4444;--night:#0B0B0B;--g7:#404040;--g5:#737373;--fd:Bangers,Impact,"Arial Narrow",sans-serif;--fb:"Comic Neue","Comic Sans MS",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:400 1.1rem/1.55 var(--fb);color:var(--ink);background:var(--paper);background-image:radial-gradient(rgba(17,17,17,.07) 1px,transparent 1.3px);background-size:14px 14px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+b,strong{font-weight:700}
+.wrap{width:min(1152px,100% - 40px);margin:0 auto}
+h1,h2,h3,h4,.fd{font-family:var(--fd);font-weight:400;letter-spacing:.03em;line-height:1.02}
+::selection{background:var(--pop)}
+.box{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.zap{color:var(--zap)}
+.pop-bg{background:var(--pop)}
+:focus-visible{outline:3px solid var(--zap);outline-offset:3px}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:var(--pop);border-bottom:3px solid var(--ink)}
+.hd .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.hd .lg{width:46px;height:46px;flex:none;transition:transform .3s var(--ease)}
+.hd .lg:hover{transform:rotate(-8deg) scale(1.08)}
+.hd nav{display:flex;gap:4px;margin-left:auto;align-items:center;overflow-x:auto;scrollbar-width:none}
+.hd nav::-webkit-scrollbar{display:none}
+.hd nav a{font-weight:700;font-size:.95rem;text-decoration:none;padding:6px 11px;border-radius:99px;white-space:nowrap;border:2px solid transparent}
+.hd nav a:hover,.hd nav a.on{border-color:var(--ink);background:#fff}
+.hd nav a.back{border:2px solid var(--ink);background:#fff;margin-left:6px}
+.prog{position:fixed;top:64px;left:0;height:5px;background:var(--zap);width:0;z-index:49;border-right:3px solid var(--ink)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font:400 1.6rem/1 var(--fd);letter-spacing:.04em;color:#fff;background:var(--zap);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:12px 22px 10px;text-decoration:none;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.w{background:#fff;color:var(--ink)}
+.btn.y{background:var(--pop);color:var(--ink)}
+.pill{display:inline-block;border:2px solid var(--ink);border-radius:99px;background:#fff;padding:4px 14px;font-weight:700;font-size:.95rem}
+/* sections */
+section{padding:clamp(56px,8vw,96px) 0;position:relative}
+.sh{display:flex;gap:18px;align-items:flex-start;margin-bottom:34px;max-width:860px}
+.num{flex:none;width:64px;height:64px;display:grid;place-items:center;background:var(--pop);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:400 2rem/1 var(--fd);transform:rotate(-4deg)}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.kick{margin-top:12px;font-size:1.15rem;color:var(--g7);max-width:720px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px) rotate(var(--r,0deg));transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+/* hero */
+.hero{padding:clamp(40px,6vw,72px) 0 clamp(50px,7vw,90px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;font-weight:700;font-size:.95rem;background:#fff;border:2px solid var(--ink);padding:4px 12px;margin-bottom:18px}
+.hero h1{font-size:clamp(3rem,8.4vw,6.4rem)}
+.hero h1 .l{display:block;overflow:hidden}
+.hero h1 .l>span{display:inline-block;transform:translateY(105%);transition:transform .7s var(--ease)}
+body.go .hero h1 .l>span{transform:none}
+.hero h1 .l:nth-child(2)>span{transition-delay:.1s}.hero h1 .l:nth-child(3)>span{transition-delay:.2s}
+.lead{margin-top:22px;font-size:1.3rem;max-width:560px}
+.hero .cta{margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:1rem;color:var(--g7)}
+.meta b{display:block;color:var(--ink);font-size:1.05rem}
+.art{position:relative;justify-self:center;width:min(380px,82vw)}
+.art .cv{transform:rotate(3deg);transition:transform .4s var(--ease)}
+.art .cv:hover{transform:rotate(0) scale(1.02)}
+.art .cv img{width:100%;border:0}
+.art .sfx{position:absolute;right:-46px;bottom:-30px;width:140px;transform:rotate(12deg);animation:bob 3s ease-in-out infinite}
+.art .bal{position:absolute;left:-56px;bottom:34px;max-width:230px;background:#fff;border:3px solid var(--ink);border-radius:50%;padding:20px 24px;text-align:center;font-weight:700;font-size:1.02rem;line-height:1.25;transform:rotate(-5deg)}
+.art .bal:after{content:"";position:absolute;right:26px;bottom:-22px;width:26px;height:26px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(40deg) skew(10deg,10deg)}
+@keyframes bob{50%{transform:rotate(8deg) scale(1.06)}}
+/* stats */
+.stats{padding:0 0 clamp(40px,6vw,70px)}
+.stat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.stat{padding:16px 14px 14px;background:#fff}
+.stat b{display:block;font:400 clamp(2rem,3.6vw,2.8rem)/1 var(--fd);letter-spacing:.03em}
+.stat:nth-child(odd) b{color:var(--zap)}
+.stat span{display:block;margin-top:6px;font-size:.95rem;line-height:1.25;color:var(--g7)}
+/* problem */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pan{padding:0;background:#fff}
+.pan .cap{background:var(--pop);border-bottom:3px solid var(--ink);padding:8px 16px;font:400 1.35rem/1 var(--fd);letter-spacing:.04em}
+.pan .in-b{padding:16px 18px 20px}
+.pan h3{font-size:1.7rem;margin-bottom:8px}
+.pan .em{font-size:2.6rem;display:block;margin-bottom:6px}
+.who{margin-top:34px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.who .box{padding:14px 20px;background:var(--pop)}
+/* flow */
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.steps button{font:700 1rem var(--fb);border:2px solid var(--ink);border-radius:99px;background:#fff;padding:8px 16px;cursor:pointer;transition:background .2s,transform .15s}
+.steps button:hover{transform:translateY(-2px)}
+.steps button.on{background:var(--pop);box-shadow:3px 3px 0 var(--ink)}
+.steps button.done{background:#fff}
+.stage{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:stretch}
+.frame{background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.frame .bar{display:flex;gap:6px;padding:9px 12px;border-bottom:3px solid var(--ink);background:var(--pop);align-items:center}
+.frame .bar i{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.frame .bar span{margin-left:10px;font-weight:700;font-size:.85rem}
+.frame .vp{height:340px;overflow:hidden;position:relative;transition:height .45s var(--ease);background:#fff}
+.frame .vp img{position:absolute;inset:0;width:100%;height:auto;opacity:0;transform:scale(1.03);transition:opacity .5s,transform .8s var(--ease)}
+.frame .vp img.on{opacity:1;transform:none}
+.say{padding:22px 24px;background:#fff;display:flex;flex-direction:column;justify-content:center;position:relative}
+.say .st{font:400 1rem var(--fd);letter-spacing:.08em;color:var(--zap);margin-bottom:6px}
+.say h3{font-size:2.2rem;margin-bottom:10px}
+.say p{font-size:1.1rem}
+.say .tip{margin-top:14px;border:2px dashed var(--ink);padding:10px 12px;font-size:.98rem;background:var(--paper)}
+.face{margin-top:44px}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px}
+.five .box{padding:14px 14px 16px;font-size:.98rem;line-height:1.35}
+.five .box b.n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--zap);color:#fff;border:2px solid var(--ink);font:400 1.2rem var(--fd);margin-bottom:8px}
+/* product */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.shots{display:grid;grid-template-columns:.8fr 1fr;gap:22px;align-items:start}
+.shots figure{background:#fff}
+.shots figcaption,.gal figcaption{font-size:.92rem;padding:8px 12px;border-top:3px solid var(--ink);background:var(--paper);color:var(--g7)}
+.shots img{width:100%}
+.price{padding:20px 22px;background:var(--pop)}
+.price .row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:2px dashed rgba(17,17,17,.4)}
+.price .row.t{border:0;font:400 1.9rem/1.2 var(--fd);letter-spacing:.04em;padding-top:10px}
+.gal{display:flex;gap:22px;overflow-x:auto;padding:6px 6px 26px;scroll-snap-type:x mandatory}
+.gal figure{flex:none;width:min(300px,72vw);scroll-snap-align:start;background:#fff}
+.gal figure:nth-child(odd){transform:rotate(-1.2deg)}.gal figure:nth-child(even){transform:rotate(1.2deg)}
+.cost{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+.cost .box{padding:14px 16px;background:#fff;font-size:.98rem;line-height:1.3}
+.cost b.big{display:block;font:400 2rem/1 var(--fd);letter-spacing:.03em;color:var(--zap);margin-bottom:4px}
+/* numbers */
+.night{background:var(--night);color:#fff;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px);background-size:14px 14px}
+.night .kick{color:#cfcfcf}
+.night .box{box-shadow:5px 5px 0 var(--pop);border-color:#fff}
+.tally{display:grid;gap:14px;margin-top:6px}
+.trow{display:grid;grid-template-columns:230px 1fr 60px;gap:14px;align-items:center}
+.trow .bar{height:34px;border:3px solid #fff;background:transparent;position:relative}
+.trow .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--pop);width:0;transition:width 1.2s var(--ease)}
+.trow.red .bar i{background:var(--zap)}
+.trow b{font:400 2rem/1 var(--fd);text-align:right}
+.trow span{font-size:1rem}
+.callout{margin-top:26px;background:var(--pop);color:var(--ink);padding:16px 20px;border:3px solid #fff;box-shadow:5px 5px 0 var(--zap);font-weight:700;max-width:760px}
+.calc{margin-top:46px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:stretch}
+.calc .l{padding:24px;background:#fff;color:var(--ink)}
+.calc .tagb{display:inline-block;background:var(--zap);color:#fff;font:400 1.05rem var(--fd);letter-spacing:.08em;padding:4px 10px 2px;border:2px solid var(--ink);transform:rotate(-2deg);margin-bottom:10px}
+.calc h3{font-size:2rem;margin-bottom:8px}
+.calc input[type=range]{width:100%;accent-color:var(--zap);margin:16px 0 6px;height:28px}
+.calc .big{font:400 clamp(2.6rem,6vw,4rem)/1 var(--fd);color:var(--zap);letter-spacing:.03em}
+.calc .parts{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:1rem;color:var(--g7)}
+.calc .r{padding:22px 24px;background:var(--pop);color:var(--ink);display:flex;flex-direction:column;justify-content:center}
+.calc .r p+p{margin-top:10px}
+/* marketing */
+.mk{display:grid;grid-template-columns:.7fr 1.3fr;gap:44px;align-items:start}
+.phone{background:#fff;padding:12px;border-radius:0;position:relative;max-width:340px;justify-self:center}
+.phone img{width:100%;border:3px solid var(--ink)}
+.note{position:absolute;font-weight:700;font-style:italic;font-size:.95rem;background:var(--pop);border:2px solid var(--ink);padding:5px 10px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-3deg);line-height:1.15;max-width:150px}
+.mks{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mks .box{padding:16px 18px}
+.mks b.big{display:block;font:400 2.5rem/1 var(--fd);color:var(--zap);letter-spacing:.03em}
+.mks p{font-size:1rem;line-height:1.35;color:var(--g7)}
+.posts{margin-top:22px}
+.posts h3{font-size:1.8rem;margin-bottom:10px}
+.pl{display:grid;gap:8px;font-size:1.02rem}
+.pl div{display:flex;gap:10px;align-items:baseline;border-bottom:2px dashed rgba(17,17,17,.25);padding-bottom:6px}
+.pl b{flex:none;width:130px;color:var(--zap)}
+/* plan */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.tl .box{padding:0;background:#fff}
+.tl .dt{background:var(--pop);border-bottom:3px solid var(--ink);padding:8px 14px;font:400 1.6rem/1 var(--fd);letter-spacing:.04em;display:flex;justify-content:space-between;align-items:baseline}
+.tl .dt small{font:700 .8rem var(--fb);letter-spacing:0}
+.tl .bd{padding:14px 16px 18px;font-size:.98rem;line-height:1.35}
+.tl ul{list-style:none;margin:6px 0 10px}
+.tl li{padding-left:18px;position:relative;margin-bottom:4px}
+.tl li:before{content:"▸";position:absolute;left:0;color:var(--zap)}
+.tl .tg{border-top:2px dashed var(--ink);padding-top:8px;font-weight:700}
+.tgt{margin-top:18px;font-size:.95rem;color:var(--g7)}
+/* lessons */
+.les{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.les .box{padding:20px 22px;background:#fff}
+.les h3{font-size:1.8rem;margin-bottom:8px}
+.les .n{font:400 3rem/1 var(--fd);color:var(--zap);-webkit-text-stroke:2px var(--ink);display:block;margin-bottom:4px}
+/* footer */
+.foot{background:var(--night);color:#fff;padding:clamp(60px,8vw,100px) 0 36px;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px);background-size:14px 14px;border-top:3px solid var(--ink)}
+.foot h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+.foot h2 span{color:var(--pop)}
+.foot p{max-width:620px;margin-top:14px;font-size:1.15rem;color:#e6e6e6}
+.foot .cta{margin-top:26px;display:flex;gap:16px;flex-wrap:wrap}
+.foot .btn{border-color:#fff;box-shadow:5px 5px 0 var(--pop)}
+.foot .btn:hover{box-shadow:7px 7px 0 var(--pop)}
+.fine{margin-top:48px;display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;font-size:.9rem;color:#bdbdbd;border-top:2px solid #333;padding-top:16px}
+@media(max-width:980px){.hero-grid,.stage,.two,.mk,.calc{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(3,1fr)}.five{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:1fr 1fr}.cost{grid-template-columns:1fr 1fr}.art{margin-top:20px}}
+@media(max-width:700px){.three,.les,.mks,.shots,.tl{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.trow{grid-template-columns:1fr 50px}.trow .bar{grid-column:1/-1;order:3}.art .bal{left:-8px}.art .sfx{right:-8px;bottom:-24px;width:100px}.hd nav a:not(.back){display:none}.sh{flex-direction:column;gap:10px}.five{grid-template-columns:1fr}.cost{grid-template-columns:1fr}.pl b{width:100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .l>span{transform:none}.frame .vp img{transition:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="hd">
+  <div class="wrap">
+    <a href="#top" aria-label="Back to top"><img class="lg" src="images/comicworld/badge.png" alt="Comic World logo"></a>
+    <nav aria-label="Case study sections">
+      <a href="#problem">Problem</a><a href="#idea">Idea</a><a href="#product">Product</a><a href="#numbers">Numbers</a><a href="#marketing">Marketing</a><a href="#next">What’s next</a>
+      <a class="back" href="/">← gunitsingh.com</a>
+    </nav>
+  </div>
+</header>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Case study · Masters’ Union project · Oct to Dec 2026</div>
+      <h1 aria-label="Everyone has a story worth a comic."><span class="l"><span>Everyone has</span></span><span class="l"><span>a story worth</span></span><span class="l"><span class="zap">a comic.</span></span></h1>
+      <p class="lead">Comic World is a website where you talk, and it writes and draws your story as a comic, with the same faces on every page. This page covers how it works, what the real numbers say, and what I learned trying to get people to use it.</p>
+      <div class="cta"><a class="btn" href="https://comicworld.me/" target="_blank" rel="noopener">Read real ones ↗</a><a class="btn w" href="#idea">How it works</a></div>
+      <div class="meta">
+        <span>Team<b>Gunit Singh and Gurman Deep Singh</b></span>
+        <span>My part<b>Marketing and growth</b></span>
+        <span>Audience<b>Gifters and storytellers, 25 to 40</b></span>
+      </div>
+    </div>
+    <div class="art">
+      <div class="cv box rv" style="--r:3deg"><img src="images/comicworld/comic-cover.jpg" alt="A finished Comic World cover: Cars, Delhi and Midnight, two cars drifting on a night road"></div>
+      <svg class="sfx" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,2 72,28 100,14 92,44 118,52 94,70 108,98 76,92 66,118 54,94 24,110 32,78 4,66 30,52 14,24 44,34" fill="#FACC15" stroke="#111" stroke-width="4" stroke-linejoin="round"/><text x="60" y="68" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#EF4444" stroke="#111" stroke-width="1.5" paint-order="stroke">POW!</text></svg>
+      <div class="bal">Tell it out loud. We’ll draw it.</div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap stat-grid">
+    <div class="stat box rv"><b data-n="18">18</b><span>comics on the Explore wall, including our own samples</span></div>
+    <div class="stat box rv d1"><b data-n="9">9</b><span>friends made a comic in our trial</span></div>
+    <div class="stat box rv d2"><b data-n="5">5</b><span>comics finished by trial users</span></div>
+    <div class="stat box rv d3"><b data-n="30" data-suf=" min">30 min</b><span>from first word to finished comic</span></div>
+    <div class="stat box rv d4"><b data-n="14">14</b><span>art styles to pick from</span></div>
+    <div class="stat box rv d5"><b>₹450</b><span>for a 12-page comic, GST included</span></div>
+  </div>
+</div>
+<p class="wrap" style="font-size:.9rem;color:var(--g7);margin:-26px auto 0;padding-bottom:10px">Numbers are from our live database on 6 November 2026, unless a line says otherwise.</p>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">01</span><div><h2>A comic gift shouldn’t take <span class="zap">three weeks.</span></h2><p class="kick">Everyone knows someone whose story deserves a comic: a wedding, a hostel, a first job, a long drive. Until now, getting one made meant a slow, costly detour.</p></div></div>
+    <div class="three">
+      <div class="pan box rv"><div class="cap">Option 1</div><div class="in-b"><h3>Hire an illustrator</h3><p>Etsy or Fiverr artists do lovely work. It costs a lot and takes weeks, so it only happens for big occasions.</p></div></div>
+      <div class="pan box rv d1"><div class="cap">Option 2</div><div class="in-b"><h3>Ask a chatbot</h3><p>You get one page at a time, and the faces keep changing. By page three, your best friend looks like a stranger.</p></div></div>
+      <div class="pan box rv d2"><div class="cap">Option 3</div><div class="in-b"><h3>Make a photo book</h3><p>Pretty, and a nice keepsake. But it’s a pile of photos, not a story with a beginning, a twist and an ending.</p></div></div>
+    </div>
+    <div class="who rv"><div class="box"><b>Who it’s for:</b> anyone gifting a partner or family member (mostly 25 to 40), or telling their own story.</div></div>
+  </div>
+</section>
+
+<section id="idea" style="background:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">02</span><div><h2>You just <span class="zap">talk.</span></h2><p class="kick">Five steps, from a chat to a finished comic. Click through them below. These are real screens from the live site.</p></div></div>
+    <div class="steps" id="steps" role="tablist" aria-label="Steps"></div>
+    <div class="stage">
+      <div class="frame box"><div class="bar"><i></i><i></i><i></i><span id="fr-t">comicworld.me</span></div><div class="vp" id="vp"></div></div>
+      <div class="say box" id="say"></div>
+    </div>
+    <div class="face">
+      <h3 class="rv" style="font-size:2.4rem">Same face, <span class="zap">every panel.</span></h3>
+      <p class="kick rv">This was the hard part. Most tools redraw your face on every page. Ours locks it in, like this:</p>
+      <div class="five">
+        <div class="box rv"><b class="n">1</b><br>Each character gets one design sheet. You approve it.</div>
+        <div class="box rv d1"><b class="n">2</b><br>That sheet goes into every panel they appear in.</div>
+        <div class="box rv d2"><b class="n">3</b><br>The face stays fixed. Clothes change with the scene.</div>
+        <div class="box rv d3"><b class="n">4</b><br>Each age, and objects like a car, get a sheet too.</div>
+        <div class="box rv d4"><b class="n">5</b><br>A second model checks every picture and redraws any that drift.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="product">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">03</span><div><h2>What you get, <span class="zap">and what it costs.</span></h2><p class="kick">A real comic you can read, share and download. Here is one we made, and how checkout works.</p></div></div>
+    <div class="gal rv" aria-label="Pages from Cars, Delhi and Midnight, a finished comic">
+      <figure class="box"><img src="images/comicworld/comic-cover.jpg" alt="Comic cover" loading="lazy"><figcaption>The cover. Its title is lettered by our own code, so it stays sharp and editable.</figcaption></figure>
+      <figure class="box"><img src="images/comicworld/comic-p4.jpg" alt="A comic page with two cars revving at a red light" loading="lazy"><figcaption>Page 4. Balloons and sound effects are lettered in code, never baked into the picture.</figcaption></figure>
+      <figure class="box"><img src="images/comicworld/comic-p8.jpg" alt="A comic page with a car spinning in a ring of smoke" loading="lazy"><figcaption>Page 8. Same driver, same car, new scene.</figcaption></figure>
+      <figure class="box"><img src="images/comicworld/comic-p11.jpg" alt="A comic page showing a car on an empty road at sunset" loading="lazy"><figcaption>Page 11. The quiet ending.</figcaption></figure>
+      <figure class="box"><img src="images/comicworld/comic-end.jpg" alt="The back cover: The End, with a share line and the comicworld.me link" loading="lazy"><figcaption>The back cover links to us, so every comic can bring in a new reader.</figcaption></figure>
+    </div>
+    <div class="two" style="margin-top:34px">
+      <div class="shots rv">
+        <figure class="box"><a href="images/comicworld/flow-checkout.jpg" target="_blank" rel="noopener"><img src="images/comicworld/flow-checkout.jpg" alt="Checkout summary: Comic, 12 pages, 381.79 rupees plus 68.72 GST, total 450.52" loading="lazy"></a><figcaption>Checkout, in rupees. Tap to enlarge.</figcaption></figure>
+        <figure class="box"><a href="images/comicworld/flow-pay-success.jpg" target="_blank" rel="noopener"><img src="images/comicworld/flow-pay-success.jpg" alt="Payment successful screen showing a total of zero rupees after a full discount" loading="lazy"></a><figcaption>Our end-to-end test, with a full-discount code.</figcaption></figure>
+      </div>
+      <div class="rv d1">
+        <div class="price box"><b style="font:400 1.5rem var(--fd);letter-spacing:.04em">Comic · 12 pages</b>
+          <div class="row"><span>Price</span><span>₹381.79</span></div><div class="row"><span>GST</span><span>₹68.72</span></div><div class="row t"><span>Total</span><span>₹450.52</span></div></div>
+        <p style="margin-top:16px"><b>Honest status:</b> checkout is live and tested, but we have had <b>0 real payments</b> so far. The ₹0 receipt is our own test. You see your characters and your storyboard before you pay.</p>
+      </div>
+    </div>
+    <h3 class="rv" style="font-size:2.2rem;margin:50px 0 10px">Costs stay low, on purpose.</h3>
+    <div class="cost">
+      <div class="box rv"><b class="big">$2.95</b>for a 12-page comic, checks included</div>
+      <div class="box rv d1"><b class="big">$2.60</b>our actual cost per comic in testing, so we price at cost</div>
+      <div class="box rv d2"><b class="big">Free edits</b>our own code letters the pages, so changes cost nothing</div>
+      <div class="box rv d3"><b class="big">$50 / day</b>site-wide spending cap, plus a cap on every comic</div>
+    </div>
+    <p style="margin-top:14px;color:var(--g7)">The cheapest model that does each job well does it, and nothing expensive is drawn before you pay.</p>
+  </div>
+</section>
+
+<section id="numbers" class="night">
+  <div class="wrap">
+    <div class="sh rv"><span class="num" style="color:var(--ink)">04</span><div><h2>The real numbers, <span style="color:var(--pop)">including the bad ones.</span></h2><p class="kick">Where we stood on 6 November 2026, straight from the live database. The trial was small and friendly, so read it as a first look, not a verdict.</p></div></div>
+    <div class="tally" id="tally">
+      <div class="trow"><span>Comics on Explore</span><div class="bar"><i data-w="100"></i></div><b>18</b></div>
+      <div class="trow"><span>Friends who made a comic</span><div class="bar"><i data-w="50"></i></div><b>9</b></div>
+      <div class="trow"><span>Comics started</span><div class="bar"><i data-w="61"></i></div><b>11</b></div>
+      <div class="trow red"><span>Interviews started, then dropped</span><div class="bar"><i data-w="44"></i></div><b>8</b></div>
+      <div class="trow"><span>Comics finished</span><div class="bar"><i data-w="28"></i></div><b>5</b></div>
+      <div class="trow red"><span>Real payments</span><div class="bar"><i data-w="0"></i></div><b>0</b></div>
+    </div>
+    <div class="callout rv">The leak is early. Most people who reach the storyboard finish. But 8 people started the interview and stopped, so that’s the first thing we fix.</div>
+
+    <div class="calc">
+      <div class="l box rv">
+        <span class="tagb">ILLUSTRATIVE · NOT REAL SALES</span>
+        <h3>What ₹5,000 of orders would look like</h3>
+        <p>We have no paid orders yet. To get a feel for the size of the first goal, drag the slider to see what a handful of paying customers adds up to at today’s price.</p>
+        <input id="cn" type="range" min="0" max="15" value="11" aria-label="Number of paying customers">
+        <div><span class="big" id="cg">₹4,956</span> <span id="cc" style="font-weight:700">from 11 customers</span></div>
+        <div class="parts"><span>Before GST: <b id="cp">₹4,200</b></span><span>GST: <b id="ct">₹756</b></span><span>Our drawing cost: <b id="cd">$28.60</b></span></div>
+      </div>
+      <div class="r box rv d1">
+        <p><b>Why ₹5,000?</b> It is a round number for a first small win: about eleven comics at ₹450.52 each.</p>
+        <p><b>What it shows:</b> at our cost of $2.60 a comic, even a few paid orders cover the drawing bill. The hard part is getting people to the checkout, not the cost of each comic.</p>
+        <p style="font-size:.95rem">A what-if, built from the real checkout price and our real cost. It is not revenue we earned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="marketing">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">05</span><div><h2>Getting people <span class="zap">to show up.</span></h2><p class="kick">A product nobody finds doesn’t exist. This was my part: an Instagram account, a batch of search posts and a plan for the weeks after.</p></div></div>
+    <div class="mk">
+      <div class="phone box rv">
+        <img src="images/comicworld/instagram.jpg" alt="The Comic World Instagram profile: 5 posts, 35 followers, and a grid of comic posts" loading="lazy">
+        <span class="note" style="right:-18px;top:150px">35 followers, from 418 views</span>
+        <span class="note" style="left:-20px;bottom:96px;transform:rotate(3deg)">posts built from real comics</span>
+      </div>
+      <div>
+        <div class="mks">
+          <div class="box rv"><b class="big">418</b><p>Instagram views, which brought us 35 followers</p></div>
+          <div class="box rv d1"><b class="big">22 of 107</b><p>site visits came from Instagram, our top traffic source</p></div>
+          <div class="box rv d2"><b class="big">483</b><p>Google impressions from 18 search posts, giving 15 clicks (14 Oct to 3 Nov)</p></div>
+          <div class="box rv d3"><b class="big">0</b><p>other sites linking to us so far</p></div>
+        </div>
+        <div class="posts rv">
+          <h3>What we posted</h3>
+          <div class="pl">
+            <div><b>Sports story</b><span>A basketball player, one big dunk, one line: aim high, never miss.</span></div>
+            <div><b>Festival</b><span>A Diwali comic. Who ate all the laddoos?</span></div>
+            <div><b>Character</b><span>A chai-maker, close up, with a cafe dream.</span></div>
+            <div><b>Cars</b><span>The garage after midnight, from our own sample comic.</span></div>
+            <div><b>Meme</b><span>POV: your friend’s one story, take #47. </span></div>
+          </div>
+        </div>
+        <div class="callout rv" style="background:var(--pop);border-color:var(--ink);box-shadow:5px 5px 0 var(--ink);margin-top:22px">On 18 December the profile shows 5 posts, 35 followers and 21 views in the last 30 days. The plan below puts three reels a week at the centre.</div>
+        <p style="margin-top:16px"><b>One thing we fixed:</b> session recordings showed taps felt slow on phones, so we sped them up before pushing traffic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="next" style="background:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+  <div class="wrap">
+    <div class="sh rv"><span class="num">06</span><div><h2>The plan <span class="zap">to 31 December.</span></h2><p class="kick">Written on 6 November. Every “Target” below is a projection we set, not a result.</p></div></div>
+    <div class="tl">
+      <div class="box rv"><div class="dt">15 NOV</div><div class="bd"><ul><li>Google sign-in for everyone</li><li>Watch the 8 drop-offs</li><li>Storyboard pages load in under 3 seconds</li></ul><b>Marketing</b><ul><li>Product Hunt and BetaList launch</li><li>17 free directory listings</li><li>DM 20 micro-influencers</li></ul><div class="tg">Goal: first real payment</div></div></div>
+      <div class="box rv d1"><div class="dt">30 NOV</div><div class="bd"><ul><li>Show a finished cover before paying</li><li>Email nudge to finish a half-made comic</li></ul><b>Marketing</b><ul><li>3 reels a week</li><li>3 influencer collabs live</li><li>5 wedding photographers on referral</li></ul><div class="tg">Target: 50 creators · 20 completed · 10 paid</div></div></div>
+      <div class="box rv d2"><div class="dt">15 DEC</div><div class="bd"><ul><li>Instagram carousel export</li><li>Gift-ready share link</li><li>Gift voucher, buy one for someone</li><li>Printed copy, couriered to your door</li></ul><b>Marketing</b><ul><li>Christmas reels and gift-search posts</li><li>5 influencer gift posts</li></ul><div class="tg">Target: 100 creators · 40 completed · 25 paid</div></div></div>
+      <div class="box rv d3"><div class="dt">31 DEC</div><div class="bd"><ul><li>Referral: share it, earn free redraws</li><li>“My 2026 as a comic” template</li></ul><b>Marketing</b><ul><li>Double down on the best channel</li><li>New Year “my 2026” reels</li></ul><div class="tg">Target: 150 creators · 60 completed · 40 paid · 15% repeat</div></div></div>
+    </div>
+    <p class="tgt">Next up for gifting season: posts for searches like “comic gift for my partner”, and a share loop where every back cover links to us, so we can count those visits.</p>
+
+    <h3 class="rv" style="font-size:2.4rem;margin:56px 0 18px">What I’d take from this</h3>
+    <div class="les">
+      <div class="box rv"><span class="n">1</span><h3>Fix the leak before pouring in more</h3><p>Eight people quit the interview. Sending more visitors to a leaky first step just wastes them. I’d fix that first.</p></div>
+      <div class="box rv d1"><span class="n">2</span><h3>Show the payoff early</h3><p>Seeing your own cover is the moment it feels real. Showing a finished cover before checkout is the biggest idea on our plan.</p></div>
+      <div class="box rv d2"><span class="n">3</span><h3>Posting once isn’t a channel</h3><p>Five good posts earned 35 followers. A steady rhythm, with every comic carrying its own share link, is what keeps that going.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>Everyone has a story <span>worth drawing.</span></h2>
+    <p>Want the longer version? I’m happy to walk through the funnel, the Instagram numbers or how I’d run the next 30 days.</p>
+    <div class="cta">
+      <a class="btn y" href="mailto:gunitsingh77@gmail.com?subject=About%20Comic%20World">Email me →</a>
+      <a class="btn" href="https://comicworld.me/" target="_blank" rel="noopener">Try comicworld.me ↗</a>
+      <a class="btn w" href="/">Back to all work</a>
+    </div>
+    <div class="fine"><span>Gunit Singh · New Delhi</span><span>Figures are from 6 November 2026 unless noted. The ₹5,000 view is an illustration, not sales. Targets are projections.</span></div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('go'),60));
+
+/* progress + nav */
+const prog=$('#prog');const ids=['problem','idea','product','numbers','marketing','next'];const secs=ids.map(i=>document.getElementById(i));
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/h*100)+'%';let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});$$('.hd nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+
+/* reveal + count + bars */
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+function count(el){const n=+el.dataset.n,suf=el.dataset.suf||'';if(reduce){el.textContent=fmt(n)+suf;return}const t0=performance.now(),D=1200;(function f(t){const k=Math.min((t-t0)/D,1),e=1-Math.pow(1-k,3);el.textContent=fmt(n*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');t.querySelectorAll('[data-n]').forEach(count);if(t.dataset.n)count(t);io.unobserve(t)}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#tally i').forEach(i=>i.style.width=i.dataset.w+'%');bio.disconnect()}}),{threshold:.3});
+bio.observe($('#tally'));
+
+/* flow stepper */
+const ST=[
+ {n:'Your story',img:'flow-1-story.jpg',t:'Tell me your story',p:'Talk like you’re telling a friend, or upload a CV or a story you’ve written. It asks about the good bits.',tip:'🎙 Tap the mic and talk. Typing works too.',u:'comicworld.me/make'},
+ {n:'Style',img:'flow-2-style.jpg',t:'Pick a style',p:'Fourteen ways to tell it, from Manga to Noir to vintage Indian comics. It suggests one that fits your story.',tip:'🎨 Prestige, Chaos, Pop, Ink, Manga, Clear Line, Bold Graphic and more.',u:'comicworld.me/make'},
+ {n:'Characters',img:'flow-3-cast.jpg',t:'Meet your cast',p:'Everyone in the story gets a design sheet, and so do the important things, like a car. Approve a face once and it stays put.',tip:'🧑‍🎨 Change a look now, before a single page is drawn.',u:'comicworld.me/make'},
+ {n:'Storyboard',img:'flow-4-storyboard.jpg',t:'Your comic, before the ink',p:'Every page and panel is written out in words. Change anything: it’s all free until you approve.',tip:'✏️ Nothing gets drawn until you approve the storyboard.',u:'comicworld.me/make'},
+ {n:'Your comic',img:'flow-5-result.jpg',t:'Read it, share it, download it',p:'A cover, eleven story pages and a back cover. Download it as a PDF, or share the link.',tip:'⬇ Every back cover links to Comic World.',u:'comicworld.me/comic'}
+];
+const stepsEl=$('#steps'),vp=$('#vp'),say=$('#say'),frt=$('#fr-t');let cur=0,auto=!reduce,timer;
+ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+' · '+s.n;b.setAttribute('role','tab');b.onclick=()=>{auto=false;clearInterval(timer);show(i)};stepsEl.appendChild(b);const im=new Image();im.src='images/comicworld/'+s.img;im.alt='Screenshot: '+s.t;im.onload=()=>{if(vp.children[cur]===im)fit()};vp.appendChild(im)});
+function fit(){const im=vp.children[cur];if(!im||!im.naturalWidth)return;vp.style.height=Math.min(im.naturalHeight/im.naturalWidth*vp.clientWidth,560)+'px'}
+function show(i){cur=i;$$('#steps button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.classList.toggle('done',k<i);b.setAttribute('aria-selected',k===i)});$$('#vp img').forEach((im,k)=>im.classList.toggle('on',k===i));const s=ST[i];frt.textContent=s.u;say.innerHTML='<div class="st">STEP '+(i+1)+' OF 5</div><h3>'+s.t+'</h3><p>'+s.p+'</p><div class="tip">'+s.tip+'</div>';fit()}
+show(0);addEventListener('resize',fit);
+const stageIO=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(timer);if(e.isIntersecting&&auto)timer=setInterval(()=>show((cur+1)%ST.length),4200)}),{threshold:.4});stageIO.observe($('.stage'));
+
+/* calculator */
+const cn=$('#cn');function calc(){const n=+cn.value,g=n*450.52,b=n*381.79,t=n*68.72;$('#cg').textContent='₹'+fmt(g);$('#cc').textContent='from '+n+(n===1?' customer':' customers');$('#cp').textContent='₹'+fmt(b);$('#ct').textContent='₹'+fmt(t);$('#cd').textContent='$'+(n*2.6).toFixed(2)}
+cn.addEventListener('input',calc);calc();
+})();
+</script>
+</body>
+</html>
