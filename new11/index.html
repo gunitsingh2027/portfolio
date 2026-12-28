@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>Chat with Gunit Singh</title><meta name="description" content="A portfolio you can talk to: ask Gunit Singh about his results, cases and what he'd do in his first 90 days.">
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--me:#0a84ff;--bub:#eceef2;--ink:#16181d;--mut:#7b8290;--bg:#f4f1ec;--ac:#ff6a3d}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{font:400 16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);background-image:radial-gradient(60vw 40vw at 10% 0,#ffe3d2,transparent),radial-gradient(50vw 40vw at 100% 100%,#d7e6ff,transparent);overflow:hidden}
+a{color:inherit}img{display:block;max-width:100%}
+.app{height:100dvh;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:22px;padding:22px}
+.prof{background:#fff;border-radius:26px;padding:26px;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(30,30,60,.08);overflow:auto}
+.prof .av{width:130px;height:130px;border-radius:50%;background:linear-gradient(160deg,#ffd9e8,#cfe6ff);overflow:hidden;margin:0 auto 14px;position:relative;box-shadow:0 0 0 5px #fff,0 0 0 7px #e7e9ee}.prof .av img{width:100%;height:100%;object-fit:cover;object-position:top}
+.prof .av:after{content:"";position:absolute;right:8px;bottom:8px;width:20px;height:20px;border-radius:50%;background:#2fd47a;border:3px solid #fff}
+.prof h1{font-size:25px;letter-spacing:-.03em;text-align:center;line-height:1.1}.prof .rl{text-align:center;color:var(--mut);font-size:14px;margin:4px 0 16px}
+.prof .st{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:16px}.prof .st span{background:#f1f3f6;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:600}
+.prof .st span.g{background:#e1f8ea;color:#12804a}
+.prof a.b{display:block;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:600;margin-top:8px;transition:transform .15s}.prof a.b:hover{transform:translateY(-2px)}.prof a.p{background:var(--ink);color:#fff}.prof a.o{box-shadow:inset 0 0 0 1.5px #d6d9e0}
+.prof .ft{margin-top:auto;padding-top:16px;color:var(--mut);font-size:12px;text-align:center}
+.chat{background:rgba(255,255,255,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:26px;box-shadow:0 10px 40px rgba(30,30,60,.08);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.ch{padding:14px 20px;border-bottom:1px solid #eceef2;display:flex;align-items:center;gap:12px}.ch .mini{width:38px;height:38px;border-radius:50%;overflow:hidden;background:#ffd9e8}.ch .mini img{width:100%;height:100%;object-fit:cover;object-position:top}.ch b{display:block;font-size:15px;line-height:1.1}.ch small{color:#12804a;font-size:12px}
+.ch .rs{margin-left:auto;border:0;background:#f1f3f6;border-radius:99px;padding:7px 14px;font:600 12px Inter;cursor:pointer}.ch .rs:hover{background:#e6e9ee}
+.msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.m{max-width:78%;padding:10px 15px;border-radius:20px;line-height:1.45;animation:pop .35s cubic-bezier(.2,1.3,.4,1);transform-origin:var(--o,0 100%);word-wrap:break-word}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(10px)}}
+.m.g{background:var(--bub);align-self:flex-start;border-bottom-left-radius:6px}.m.u{background:var(--me);color:#fff;align-self:flex-end;border-bottom-right-radius:6px;--o:100% 100%}
+.m.w{max-width:100%;background:none;padding:0;align-self:stretch}
+.tm{font-size:11px;color:var(--mut);align-self:center;margin:8px 0}.rd{font-size:11px;color:var(--mut);align-self:flex-end;margin-top:-2px}
+.typ{display:flex;gap:4px;padding:14px 16px}.typ i{width:8px;height:8px;border-radius:50%;background:#9aa1ad;animation:tp 1.2s infinite}.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}@keyframes tp{30%{transform:translateY(-6px);background:#555}}
+.cards{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}.cards>*{flex:0 0 min(270px,78%);scroll-snap-align:start}
+.card{background:#fff;border:1px solid #e7e9ee;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(30,30,60,.05);animation:pop .4s}
+.card .im{height:110px;background-size:cover;background-position:center}.card .tx{padding:13px 15px 15px}.card small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}.card h4{font-size:17px;letter-spacing:-.02em;line-height:1.15;margin:3px 0 6px}.card p{font-size:13.5px;color:#4a5160;line-height:1.4}.card .r{margin-top:8px;background:#f3f6ff;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;color:#17356b}.card a{display:inline-block;margin-top:8px;font-weight:600;font-size:13px;color:var(--me);text-decoration:none}
+.stat{padding:18px;text-align:left}.stat b{display:block;font-size:46px;letter-spacing:-.05em;line-height:1}.stat p{margin-top:6px}.stat small{color:var(--mut)}
+.cta{background:linear-gradient(135deg,#16181d,#2b2f45);color:#fff;border-radius:18px;padding:18px;max-width:340px}.cta h4{font-size:19px;letter-spacing:-.02em}.cta p{color:#c5cad8;font-size:14px;margin:4px 0 12px}.cta a{display:block;text-align:center;padding:11px;border-radius:11px;background:#fff;color:#111;font-weight:700;text-decoration:none;margin-top:7px}.cta a.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff6}
+.sug{padding:10px 16px 6px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-top:1px solid #eceef2}.sug::-webkit-scrollbar{display:none}
+.sug button{flex:0 0 auto;border:1.5px solid var(--me);color:var(--me);background:#fff;border-radius:99px;padding:8px 14px;font:600 13.5px Inter;cursor:pointer;white-space:nowrap;transition:.2s;animation:pop .4s}.sug button:hover{background:var(--me);color:#fff;transform:translateY(-2px)}
+.inp{display:flex;gap:8px;padding:8px 16px 16px}.inp input{flex:1;border:1.5px solid #e0e3ea;border-radius:99px;padding:11px 18px;font:inherit;outline:none;background:#fff}.inp input:focus{border-color:var(--me)}.inp button{width:44px;height:44px;border:0;border-radius:50%;background:var(--me);color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:820px){body{overflow:hidden}.app{grid-template-columns:1fr;padding:0;gap:0}.prof{display:none}.chat{border-radius:0;box-shadow:none}.m{max-width:88%}.ch .mini{display:block}}
+@media(min-width:821px){.ch .rs.mob{display:none}}
+@media(prefers-reduced-motion:reduce){.m,.card,.sug button{animation:none}.typ i{animation:none}}
+</style></head><body>
+<div class="app">
+<aside class="prof"><div class="av"><img src="/images/gunit.jpg" alt="Gunit Singh"></div><h1>Gunit Singh</h1><div class="rl">Strategy &amp; Operations · New Delhi</div><div class="st"><span class="g">● Open to Chief of Staff roles</span><span>7 yrs experience</span><span>MBA ’27</span></div>
+<a class="b p" id="m1" href="#">Email Gunit</a><a class="b o" id="li" href="#">LinkedIn</a><a class="b o" href="/Gunit-Singh-Resume.pdf">Résumé (PDF)</a><a class="b o" href="/mealgiri">Mealgiri case study</a><a class="b o" href="/comicworld">Comic World case study</a>
+<div class="ft">This chat is scripted, with answers I wrote myself. For anything else, email me.<br><a href="/">Classic site</a></div></aside>
+<section class="chat"><div class="ch"><div class="mini"><img src="/images/gunit.jpg" alt=""></div><div><b>Gunit Singh</b><small>● online, usually replies in a day</small></div><button class="rs" id="rs">↺ Restart</button></div>
+<div class="msgs" id="msgs" aria-live="polite"></div><div class="sug" id="sug"></div>
+<form class="inp" id="f"><input id="in" placeholder="Ask about results, cases, the MBA…" autocomplete="off" aria-label="Type a question"><button aria-label="Send">➤</button></form></section></div>
+<script src="/shared/data.js"></script><script src="/shared/content.js"></script>
+<script>
+var G=window.GS,$=G.$,esc=G.esc,M=$("#msgs"),S=$("#sug"),busy=false,used={};
+$("#m1").href="mailto:"+G.email;$("#li").href=G.linkedin;
+function now(){var d=new Date();return d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}
+function scroll(){M.scrollTop=M.scrollHeight}
+function add(cls,html){var d=document.createElement("div");d.className="m "+cls;d.innerHTML=html;M.appendChild(d);scroll();return d}
+function typing(ms){return new Promise(function(r){var t=add("g",'<div class="typ"><i></i><i></i><i></i></div>');t.style.padding="0";setTimeout(function(){t.remove();r()},G.reduce?0:ms)})}
+function say(h,ms){return typing(ms||700).then(function(){add("g",h)})}
+function wide(h,ms){return typing(ms||800).then(function(){add("w",h);setTimeout(scroll,60)})}
+var Q={
+ intro:{q:"Who are you?",a:function(){return say(G.bio[0]).then(function(){return say("In short: <b>seven years of strategy &amp; operations, mostly beside founders</b>, now doing an MBA at Masters’ Union.")})}},
+ nums:{q:"Show me your numbers",a:function(){return say("Sure. These are all real, from BluOne India and my first venture:").then(function(){return wide('<div class="cards">'+G.facts.map(function(f){return'<div class="card stat"><small>'+f.w+'</small><b>'+(f.p||"")+f.n+f.s+'</b><p>'+f.l+'</p></div>'}).join("")+'</div>')})}},
+ cases:{q:"Walk me through your cases",a:function(){return say("Four stories. Swipe through, tap for the full case where there is one:").then(function(){return wide('<div class="cards">'+G.cases.map(function(c){return'<div class="card">'+(c.img?'<div class="im" style="background-image:url('+c.img+')"></div>':'<div class="im" style="background:linear-gradient(135deg,#dff6e8,#d8e4ff);display:grid;place-items:center;font:800 54px Inter;letter-spacing:-.06em;color:#17356b">'+c.big+'</div>')+'<div class="tx"><small>'+c.k+'</small><h4>'+c.t+'</h4><p><b>Problem:</b> '+c.s+'</p><p style="margin-top:4px"><b>Move:</b> '+c.d+'</p><div class="r">'+c.r+'</div>'+(c.link?'<a href="'+c.link+'">Open the full case →</a>':"")+'</div></div>'}).join("")+'</div>',1000)})}},
+ story:{q:"Show me your journey",a:function(){return say("Ten chapters from school to now. Here’s the photo album:").then(function(){return wide('<div class="cards">'+G.story.map(function(s){return'<div class="card"><div class="im" style="background-image:url(/images/'+s.img+')"></div><div class="tx"><small>'+s.yr+'</small><h4>'+s.t+'</h4><p>'+s.txt.split(". ").slice(0,2).join(". ")+'.</p></div></div>'}).join("")+'</div>',1000)})}},
+ plan:{q:"What would your first 90 days look like?",a:function(){return say("A rough sketch. I’d adapt it after a day inside your company:").then(function(){return wide('<div class="cards">'+G.plan.map(function(p){return'<div class="card"><div class="tx"><small>'+p[0]+'</small><h4>'+p[1]+'</h4><p>'+p[2]+'</p></div></div>'}).join("")+'</div>')})}},
+ contact:{q:"How do I reach you?",a:function(){return say("Easiest is email. A 20 minute call is enough to find out if it’s a fit.").then(function(){return wide('<div class="cta"><h4>Let’s talk</h4><p>Chief of Staff or Founder’s Office roles, from mid-2027. Earlier for projects.</p><a href="mailto:'+G.email+'">Email Gunit</a><a class="o" href="'+G.linkedin+'">LinkedIn</a><a class="o" href="/Gunit-Singh-Resume.pdf">Résumé</a></div>')})}}
+};
+G.chat.forEach(function(c,i){Q["c"+i]={q:c[0],a:function(){return say(c[1],900)}}});
+var order=["nums","cases","c0","c3","story","plan","c4","contact"],extra=Object.keys(Q);
+function sugg(){var left=order.filter(function(k){return!used[k]}).slice(0,4);if(!left.length)left=["contact"];S.innerHTML=left.map(function(k){return'<button data-k="'+k+'">'+Q[k].q+'</button>'}).join("")}
+function ask(k,txt){if(busy)return;busy=true;used[k]=1;S.innerHTML="";add("u",esc(txt||Q[k].q));var rd=document.createElement("div");rd.className="rd";rd.textContent="Delivered";M.appendChild(rd);
+ Q[k].a().then(function(){if(k!=="contact"){return say(["Want to see something else?","Anything else you’d like to know?","Happy to go deeper on any of this."][Math.random()*3|0],500)}}).then(function(){busy=false;sugg()})}
+S.addEventListener("click",function(e){var b=e.target.closest("button");if(b)ask(b.dataset.k)});
+var kw={nums:/number|result|metric|stat|impact|kpi/,cases:/case|project|work|portfolio|built|example/,story:/journey|story|photo|background|history|career|school/,plan:/90|plan|first|start|onboard/,contact:/contact|email|reach|hire|call|talk|phone|linkedin/,c0:/do|role|skill|what are you/,c1:/best|one result|proud/,c2:/venture|startup|mealgiri|fig|found/,c3:/wrong|fail|mistake|weak|comic/,c4:/mba|masters|why|study|school/,c5:/next|goal|looking/,intro:/who|about|yourself|intro|hello|hi\b/};
+$("#f").addEventListener("submit",function(e){e.preventDefault();var t=$("#in").value.trim();if(!t||busy)return;$("#in").value="";var l=t.toLowerCase(),hit=null;Object.keys(kw).some(function(k){if(kw[k].test(l)){hit=k;return true}});
+ if(hit){ask(hit,t)}else{busy=true;add("u",esc(t));S.innerHTML="";say("Good question, but I only have scripted answers here. Email me and I’ll reply properly:").then(function(){return wide('<div class="cta"><h4>Ask me directly</h4><a href="mailto:'+G.email+'?subject='+encodeURIComponent(t.slice(0,80))+'">Email your question</a></div>')}).then(function(){busy=false;sugg()})}});
+function start(){M.innerHTML="";used={};busy=true;S.innerHTML="";var t=document.createElement("div");t.className="tm";t.textContent="Today "+now();M.appendChild(t);
+ say("Hi! 👋 I’m Gunit.",600).then(function(){return say("I’m looking for a <b>Chief of Staff</b> seat, and this is my portfolio as a chat. Tap a question or type your own.",1000)}).then(function(){busy=false;sugg()})}
+$("#rs").onclick=start;start();
+</script></body></html>

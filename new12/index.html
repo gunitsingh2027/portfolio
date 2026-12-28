@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Gunit Singh · Quest: Chief of Staff</title><meta name="description" content="A retro arcade portfolio. Play through Gunit Singh's career, beat four boss fights and hire the player.">
+<style>
+@font-face{font-family:PS;src:url(/fonts/press-start-2p-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:VT;src:url(/fonts/vt323-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--sky:#5c94fc;--ink:#12121f;--y:#ffd23f;--r:#ff4d4d;--g:#4dff88;--b:#4db8ff;--p:#ff7ad9;--card:#fff8e4}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:24px/1.15 VT,monospace;color:var(--ink);background:var(--sky);overflow-x:hidden;image-rendering:pixelated}
+a{color:inherit}img{display:block;max-width:100%}
+.ps{font-family:PS,monospace;line-height:1.5}
+#sky{position:fixed;inset:0;z-index:-2;background:linear-gradient(#5c94fc,#a9d0ff)}
+#stars{position:fixed;inset:0;z-index:-1;opacity:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:90px 90px,140px 140px;background-position:0 0,40px 60px}
+.cloud{position:fixed;z-index:-1;width:120px;height:36px;background:#fff;box-shadow:24px -18px 0 0 #fff,60px -10px 0 0 #fff,-6px 12px 0 -4px #fff;opacity:.9;animation:cl linear infinite}
+@keyframes cl{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.hud{position:fixed;top:0;left:0;right:0;z-index:60;background:#0d0d1a;color:#fff;font:10px PS;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:4px solid #000;flex-wrap:wrap}
+.hud .xp{flex:1;min-width:100px;max-width:300px;height:14px;background:#333;border:2px solid #fff;position:relative}.hud .xp i{position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--g) 0 8px,#2bd16a 8px 10px)}
+.hud span b{color:var(--y)}.hud a{text-decoration:none;color:var(--y)}
+@media(max-width:600px){.hud{font-size:8px}.hud .nv{display:none}}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 0 clamp(18px,8vw,110px)}
+.box{background:var(--card);border:4px solid #000;box-shadow:6px 6px 0 #000;padding:18px;position:relative}
+.box h2,.box h3{font:12px/1.5 PS}
+.ttl{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 18px 40px}
+.ttl h1{font:clamp(24px,6.4vw,64px)/1.2 PS;color:var(--y);text-shadow:4px 4px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000;letter-spacing:.03em}
+.ttl h1 small{display:block;color:#fff;font-size:.3em;margin-bottom:14px;letter-spacing:.2em}
+.ttl p{font-size:28px;margin:22px auto;max-width:560px;background:#000a;color:#fff;padding:8px 14px}
+.start{font:14px PS;background:var(--r);color:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:16px 26px;text-decoration:none;display:inline-block;animation:bl 1s steps(2) infinite;cursor:pointer}.start:hover{background:var(--y);color:#000;animation:none}@keyframes bl{50%{opacity:.35}}
+.hero-sp{display:block;margin:0 auto 8px;image-rendering:pixelated;animation:bob 1s steps(2) infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.cr{font:9px PS;color:#fff;margin-top:26px;text-shadow:2px 2px #000}
+section.lv{padding:70px 0 20px}
+.lab{font:12px PS;color:#fff;text-shadow:3px 3px #000;margin-bottom:16px;display:inline-block;background:#000;padding:8px 12px;border:3px solid #fff}
+.pl{display:grid;grid-template-columns:140px 1fr;gap:18px}.pl img{border:4px solid #000;width:140px;height:170px;object-fit:cover;object-position:top;image-rendering:auto}.pl p{margin-bottom:8px;font-size:25px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips span{font:9px PS;background:var(--b);border:3px solid #000;padding:6px 8px}
+@media(max-width:560px){.pl{grid-template-columns:1fr}.pl img{width:110px;height:130px}}
+.sb{background:#0d0d1a;color:#fff;border:4px solid #fff;box-shadow:6px 6px 0 #000;padding:16px}
+.sb .row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:2px dashed #444}.sb .row b{font:clamp(12px,2.6vw,20px) PS;color:var(--y);text-align:right;white-space:nowrap}.sb .row i{font:10px PS;color:var(--g);font-style:normal}.sb .row span{font-size:24px;line-height:1.05}
+.stage{margin-bottom:22px;display:grid;grid-template-columns:200px 1fr;gap:0;opacity:0;transform:translateX(-30px);transition:.5s steps(6)}.stage.in{opacity:1;transform:none}
+.stage .shot{border:4px solid #000;border-right:0;background:#000;position:relative;overflow:hidden}.stage .shot img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(1.2);image-rendering:auto}.stage .shot:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);pointer-events:none}
+.stage .tx{background:var(--card);border:4px solid #000;box-shadow:6px 6px 0 #000;padding:14px 16px}.stage small{font:9px PS;color:#a33}.stage h3{font:12px/1.5 PS;margin:6px 0}.stage p{font-size:23px;line-height:1.1}
+@media(max-width:600px){.stage{grid-template-columns:1fr}.stage .shot{border-right:4px solid #000;border-bottom:0;height:140px}}
+.boss{margin-bottom:26px;opacity:0;transform:translateY(24px);transition:.5s steps(5)}.boss.in{opacity:1;transform:none}
+.boss .nm{display:flex;justify-content:space-between;gap:10px;font:11px PS;flex-wrap:wrap}.boss .hp{height:20px;border:4px solid #000;background:#400;margin:10px 0;position:relative}.boss .hp i{position:absolute;inset:0;width:100%;background:repeating-linear-gradient(90deg,var(--r) 0 10px,#c22 10px 12px);transition:width 2.2s steps(14) .5s}.boss.in .hp i{width:0}
+.boss .st{font-size:23px;line-height:1.1;margin-bottom:6px}.boss .st b{font:9px PS;color:#a33;margin-right:6px}
+.boss .ko{font:12px/1.6 PS;color:#fff;background:#0d0d1a;border:3px solid var(--g);padding:10px 12px;margin-top:10px;opacity:0;transition:opacity .1s 2.8s}.boss.in .ko{opacity:1}.boss .ko b{color:var(--g)}
+.boss .ko span{display:block;font:24px VT;color:#fff;margin-top:6px}
+.boss a.go{display:inline-block;margin-top:10px;font:10px PS;background:var(--y);border:3px solid #000;padding:8px 10px;text-decoration:none;box-shadow:3px 3px 0 #000}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:10px}.side div{background:var(--card);border:3px solid #000;padding:8px 10px;font-size:22px;line-height:1.05}.side b{font:9px PS;display:block;color:#a33;margin-bottom:4px}.side a{text-decoration:underline}
+@media(max-width:600px){.side{grid-template-columns:1fr}}
+.cont{text-align:center;padding:90px 18px 40px}.cont h2{font:clamp(22px,5vw,46px)/1.3 PS;color:#fff;text-shadow:4px 4px 0 #000}.cont .cd{font:70px PS;color:var(--y);text-shadow:4px 4px #000;margin:20px 0}.cont p{font-size:28px;color:#fff;text-shadow:2px 2px #000;margin-bottom:20px}
+.cont .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.cont .start{animation:none}.cont .start.alt{background:var(--b);color:#000}
+.sp{position:fixed;left:clamp(6px,2vw,40px);top:50%;z-index:40;pointer-events:none;image-rendering:pixelated}
+.coin{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--y);border:3px solid #000;box-shadow:inset -4px -4px 0 #d9a600;cursor:pointer;animation:spin 1.2s steps(6) infinite;z-index:30}
+@keyframes spin{50%{transform:scaleX(.3)}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);z-index:100;background:#000;color:var(--y);font:10px PS;padding:12px 16px;border:3px solid var(--y);transition:.3s steps(4);max-width:92vw;text-align:center;line-height:1.6}.toast.on{transform:translateX(-50%)}
+.floor{height:48px;background:repeating-linear-gradient(90deg,#c84c0c 0 46px,#000 46px 48px),#c84c0c;border-top:6px solid #5bb12f;margin-top:40px}
+@media(max-width:700px){.wrap{padding-left:60px}.sp{left:2px}}
+@media(prefers-reduced-motion:reduce){.cloud,.start,.hero-sp,.coin{animation:none}.stage,.boss{opacity:1;transform:none;transition:none}.boss.in .hp i,.boss .hp i{transition:none}.boss .ko{opacity:1}}
+</style></head><body>
+<div id="sky"></div><div id="stars"></div>
+<div class="hud"><span>PLAYER 1: <b>GUNIT</b></span><div class="xp" title="Progress"><i id="xp"></i></div><span class="nv"><a href="#p1">PROFILE</a> · <a href="#sb">SCORE</a> · <a href="#world">WORLD</a> · <a href="#boss">BOSSES</a></span><span>🪙 <b id="coins">0</b>/5</span></div>
+<canvas class="sp" id="sp" aria-hidden="true"></canvas>
+<header class="ttl"><div><canvas id="big" class="hero-sp" aria-label="Pixel art of Gunit"></canvas><h1><small>★ A STRATEGY &amp; OPS QUEST ★</small>GUNIT SINGH</h1><p>Seven years of turning founders’ priorities into finished work. Now looking for a Chief of Staff seat.</p><a class="start" href="#p1">▶ PRESS START</a><div class="cr">© 2026 G.SINGH · 1 PLAYER · NEW DELHI</div></div></header>
+<main class="wrap">
+<section class="lv" id="p1"><div class="lab">PLAYER 1</div><div class="box"><div class="pl"><img src="/images/gunit.jpg" alt="Gunit Singh"><div id="bio"></div></div><div class="chips"><span>CLASS: STRATEGY &amp; OPS</span><span>LVL 7 (YEARS)</span><span>GUILD: BLUONE → MASTERS’ UNION</span><span>HOME: NEW DELHI</span></div></div></section>
+<section class="lv" id="sb"><div class="lab">HIGH SCORES</div><div class="sb" id="sbd"></div></section>
+<section class="lv" id="world"><div class="lab">WORLD 1: THE BACKSTORY</div><div id="stages"></div></section>
+<section class="lv" id="boss"><div class="lab">BOSS FIGHTS</div><div id="bosses"></div></section>
+<section class="lv"><div class="lab">SIDE QUESTS</div><div class="side" id="side"></div></section>
+</main>
+<section class="cont"><h2>CONTINUE?</h2><div class="cd" id="cd">10</div><p>Hire the player. Add a life to your founder’s office.</p><div class="btns"><a class="start" id="mail" href="#">▶ INSERT COIN (EMAIL)</a><a class="start alt" id="li" href="#">LINKEDIN</a><a class="start alt" href="/Gunit-Singh-Resume.pdf">RÉSUMÉ</a></div></section>
+<div class="floor"></div><div style="background:#000;color:#fff;font:9px PS;text-align:center;padding:12px"><a href="/">CLASSIC SITE</a> · PIXELS HAND-PLACED, NO SPRITES WERE HARMED</div>
+<div class="toast" id="toast"></div>
+<script src="/shared/data.js"></script><script src="/shared/content.js"></script>
+<script>
+var G=window.GS,$=G.$;$("#mail").href="mailto:"+G.email+"?subject="+encodeURIComponent("Player 1 is hired?");$("#li").href=G.linkedin;
+/* sprite */
+var pal={T:"#24407f",S:"#e0a06a",B:"#1c1c24",G:"#111",K:"#3d4a6b",W:"#fff",P:"#2b2f45",F:"#111"};
+var spr=["....TTTTTT....","...TTTTTTTT...","..TTTTTTTTTT..","..TTTTTTTTTT..","..TSSSSSSSST..","..SGGSSSSGGS..","..SSSSSSSSSS..","..BSSSSSSSSB..","..BBSSSSSSBB..","...BBBBBBBB...","....KWWWWK....","..KKKWWWWKKK..",".SKKKKWWKKKKS.",".SKKKKWWKKKKS.","..KKKKKKKKKK..","...KKKKKKKK...","....PPPPPP....","....PPPPPP....","....PP..PP....","....PP..PP....","...FFF..FFF..."];
+var spr2=spr.slice(0,16).concat(["....PPPPPP....","...PP....PP...","..PP......PP..","..FF......FF.."]);
+function draw(cv,rows,px){var h=rows.length,w=rows[0].length;cv.width=w*px;cv.height=h*px;var c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);rows.forEach(function(r,y){for(var x=0;x<w;x++){var k=r[x];if(pal[k]){c.fillStyle=pal[k];c.fillRect(x*px,y*px,px,px)}}})}
+draw($("#big"),spr,9);var sp=$("#sp");draw(sp,spr,4);var fr=0;
+$("#bio").innerHTML=G.bio.map(function(p){return"<p>"+p+"</p>"}).join("");
+$("#sbd").innerHTML=G.facts.map(function(f,i){return'<div class="row"><i>'+(i+1)+'ST</i><span>'+f.l+'</span><b>'+(f.p||"")+'<span style="font:inherit;color:inherit" data-to="'+f.n+'">0</span>'+f.s.replace(" months"," MO").replace("+ hrs","H+")+'</b></div>'}).join("");
+$("#stages").innerHTML=G.story.map(function(s,i){return'<article class="stage"><div class="shot"><img src="/images/'+s.img+'" alt="" loading="lazy"></div><div class="tx"><small>STAGE 1-'+(i+1)+' · '+s.yr.toUpperCase()+'</small><h3>'+s.t.toUpperCase()+'</h3><p>'+s.txt+'</p></div></article>'}).join("");
+var bn=["THE OVERLOADED FOUNDER","THE 18-MONTH AUDIT","THE EMPTY KITCHEN","THE SILENT INSTAGRAM"],order=[1,0,2,3];
+$("#bosses").innerHTML=order.map(function(k,j){var c=G.cases[k];return'<article class="boss box"><div class="nm"><span>BOSS '+(j+1)+': '+bn[k]+'</span><span>'+c.k.split(" · ")[0].toUpperCase()+'</span></div><div class="hp"><i></i></div><div class="st"><b>PROBLEM</b>'+c.s+'</div><div class="st"><b>MOVE</b>'+c.d+'</div><div class="ko"><b>'+(k==3?"LESSONS UNLOCKED:":"K.O.!")+'</b> '+c.big+'<span>'+c.r+'</span></div>'+(c.link?'<a class="go" href="'+c.link+'">FULL REPLAY →</a>':"")+'</article>'}).join("");
+$("#side").innerHTML=G.projects.filter(function(p){return["iso","tracker","mealgiri","comicworld"].indexOf(p.id)<0}).map(function(p){var h=p.link?(/^http|^\//.test(p.link)?p.link:"/"+p.link):"";return'<div><b>'+p.type.toUpperCase()+'</b>'+(h?'<a href="'+h+'">'+p.title+'</a>':p.title)+'</div>'}).join("");
+G.io(".stage","in");G.io(".boss","in");G.countOnView(".sb [data-to]");
+/* clouds */
+for(var i=0;i<5;i++){var c=document.createElement("div");c.className="cloud";c.style.top=(8+i*14)+"%";c.style.animationDuration=(60+i*25)+"s";c.style.animationDelay="-"+(i*18)+"s";c.style.transform="scale("+(.6+i*.2)+")";document.body.appendChild(c)}
+/* scroll: xp, sky, sprite */
+function lerp(a,b,t){return Math.round(a+(b-a)*t)}function hex(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function mix(a,b,t){var A=hex(a),B=hex(b);return"rgb("+lerp(A[0],B[0],t)+","+lerp(A[1],B[1],t)+","+lerp(A[2],B[2],t)+")"}
+var last=0,dir=1,walkT;
+function sc(){var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);$("#xp").style.width=p*100+"%";
+ var t=Math.min(1,p*1.25),a=t<.5?mix("#5c94fc","#ff9a5c",t*2):mix("#ff9a5c","#0f1230",(t-.5)*2),b=t<.5?mix("#a9d0ff","#ffd29c",t*2):mix("#ffd29c","#2a2f6b",(t-.5)*2);
+ $("#sky").style.background="linear-gradient("+a+","+b+")";$("#stars").style.opacity=Math.max(0,(t-.55)*2.2);
+ sp.style.top=(40+Math.sin(p*30)*3)+"%";fr^=1;draw(sp,fr?spr:spr2,4);clearTimeout(walkT);walkT=setTimeout(function(){draw(sp,spr,4)},140)}
+addEventListener("scroll",sc,{passive:true});sc();
+/* coins */
+var got=0,toast=$("#toast");function tt(m){toast.textContent=m;toast.classList.add("on");setTimeout(function(){toast.classList.remove("on")},2600)}
+var spots=[["#sb",70,12],["#world",85,40],["#boss",60,6],["#p1",90,10],[".side",75,30]];
+spots.forEach(function(s,i){var el=$(s[0]);if(!el)return;el.style.position="relative";var c=document.createElement("div");c.className="coin";c.style.right=s[1]+"px";c.style.top=s[2]+"px";c.setAttribute("role","button");c.setAttribute("aria-label","coin");el.appendChild(c);c.onclick=function(){c.remove();got++;$("#coins").textContent=got;tt(got<5?"+1 COIN!":"★ ALL COINS! BONUS: I ALWAYS FOLLOW UP. ★")}});
+addEventListener("keydown",function(e){if(e.key===" "&&e.target==document.body){e.preventDefault();sp.style.transition="transform .2s";sp.style.transform="translateY(-60px)";setTimeout(function(){sp.style.transform=""},220)}});
+/* countdown */
+var cd=$("#cd"),n=10,run=false;if("IntersectionObserver" in window)new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!run){run=true;var t=setInterval(function(){n--;cd.textContent=n;if(n<=0){clearInterval(t);cd.textContent="YES!"}},G.reduce?10:700)}},{threshold:.6}).observe(cd);
+</script></body></html>
