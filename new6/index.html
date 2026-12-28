@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The Founder’s Office Gazette · Gunit Singh</title><meta name="description" content="A newspaper-style portfolio for Gunit Singh: strategy and operations, seven years, Chief of Staff next.">
+<style>
+@font-face{font-family:PF;src:url(/fonts/playfair-display-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:PF;src:url(/fonts/playfair-display-latin-wght-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:NR;src:url(/fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:NR;src:url(/fonts/newsreader-latin-wght-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:Mono;src:url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--paper:#EFE7D5;--ink:#151311;--red:#B3261E;--mut:#6b6458;--rule:#151311}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d8cfba;color:var(--ink);font:400 18px/1.55 NR,Georgia,serif;overflow-x:hidden}
+.sheet{max-width:1240px;margin:0 auto;background:var(--paper);padding:22px clamp(14px,3vw,44px) 40px;box-shadow:0 0 60px rgba(0,0,0,.25);position:relative;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1.5px);background-size:5px 5px}
+a{color:inherit}img{display:block;max-width:100%}
+.mono{font:12px Mono,monospace;letter-spacing:.08em;text-transform:uppercase}
+.prog{position:fixed;top:0;left:0;height:4px;background:var(--red);z-index:99;width:0}
+.meta{display:flex;justify-content:space-between;border-block:1px solid var(--rule);padding:4px 0;gap:10px;flex-wrap:wrap}
+.mast{text-align:center;padding:14px 0 6px;border-bottom:4px double var(--rule)}
+.mast h1{font:900 clamp(42px,9.4vw,128px)/.95 PF,serif;letter-spacing:-.02em}
+.mast h1 span{display:inline-block;opacity:0;transform:translateY(.4em);animation:up .7s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.mast p{font-style:italic;margin-top:2px;color:var(--mut)}
+.nav{display:flex;justify-content:center;gap:clamp(12px,3vw,34px);border-bottom:1px solid var(--rule);padding:6px 0;flex-wrap:wrap;position:sticky;top:0;background:var(--paper);z-index:20}
+.nav a{text-decoration:none;font:700 13px Mono,monospace;letter-spacing:.1em;text-transform:uppercase}.nav a:hover{color:var(--red)}
+.tick{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;margin:0 -2px;padding:5px 0}.tick div{display:inline-block;animation:mq 40s linear infinite}.tick span{margin:0 22px}.tick b{color:#ffcf6b}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lead{display:grid;grid-template-columns:2fr 1fr;gap:26px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.lead h2{font:900 clamp(38px,6vw,84px)/.98 PF,serif;letter-spacing:-.03em}
+.lead h2 em{color:var(--red)}
+.byline{margin:12px 0;color:var(--mut)}
+.cols{columns:2;column-gap:28px;column-rule:1px solid rgba(0,0,0,.25);text-align:justify;hyphens:auto}
+.cols p{margin-bottom:12px}.cols p:first-child:first-letter{font:900 4.6em/.82 PF,serif;float:left;padding:6px 10px 0 0;color:var(--red)}
+.photo{position:relative;border:1px solid var(--rule);padding:6px;background:#fff8}
+.photo img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;transition:filter .6s;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.photo:hover img{filter:none}
+.photo figcaption{font-size:13px;font-style:italic;padding:6px 2px 0}
+.stamp{position:absolute;right:-8px;top:24px;transform:rotate(12deg);border:4px solid var(--red);color:var(--red);font:900 26px PF,serif;letter-spacing:.1em;padding:2px 12px;background:rgba(239,231,213,.85);animation:stamp .6s .9s both cubic-bezier(.3,1.8,.5,1)}
+@keyframes stamp{from{transform:scale(3) rotate(30deg);opacity:0}to{transform:rotate(12deg);opacity:1}}
+@media(max-width:860px){.lead{grid-template-columns:1fr}.cols{columns:1}}
+.sec{margin-top:30px}.sec>h3{font:900 clamp(24px,3.2vw,40px)/1 PF,serif;border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 0;margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline}
+.sec>h3 small{font:12px Mono,monospace;letter-spacing:.1em;color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--rule)}
+.nums div{padding:14px 10px;border-right:1px solid var(--rule);text-align:center}.nums div:last-child{border:0}
+.nums b{display:block;font:900 clamp(34px,4.2vw,58px)/1 PF,serif}.nums p{font-size:13px;line-height:1.25;margin-top:4px}.nums small{color:var(--red);font:11px Mono,monospace;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:900px){.nums{grid-template-columns:repeat(2,1fr)}.nums div{border-bottom:1px solid var(--rule)}}
+.arts{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+.art{padding:18px 22px 22px 0;border-bottom:1px solid var(--rule)}.art:nth-child(2n){padding:18px 0 22px 22px;border-left:1px solid var(--rule)}
+.art .k{color:var(--red);font:700 12px Mono,monospace;letter-spacing:.1em;text-transform:uppercase}
+.art h4{font:900 clamp(26px,3vw,38px)/1.02 PF,serif;margin:6px 0 8px;letter-spacing:-.02em}
+.art p{margin-bottom:8px;font-size:17px}.art .res{background:var(--ink);color:var(--paper);padding:8px 12px;font-weight:600;margin-top:8px}
+.art img{margin:8px 0;filter:grayscale(.8) contrast(1.1);transition:filter .5s;max-height:190px;width:100%;object-fit:cover}.art:hover img{filter:none}
+.art a.more{font:700 12px Mono,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+@media(max-width:800px){.arts{grid-template-columns:1fr}.art,.art:nth-child(2n){padding:16px 0;border-left:0}}
+.brief{columns:3;column-gap:24px;column-rule:1px solid rgba(0,0,0,.25)}.brief div{break-inside:avoid;margin-bottom:14px;padding-bottom:10px;border-bottom:1px dotted var(--ink)}.brief b{font:900 17px PF,serif;display:block;line-height:1.15}.brief small{color:var(--red);font:11px Mono,monospace;text-transform:uppercase;letter-spacing:.1em}.brief p{font-size:15px;line-height:1.35}
+@media(max-width:900px){.brief{columns:2}}@media(max-width:560px){.brief{columns:1}}
+.arch{display:grid;gap:0}.ar{display:grid;grid-template-columns:150px 120px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.35);align-items:start;opacity:0;transform:translateY(16px);transition:.7s}
+.ar.in{opacity:1;transform:none}.ar img{width:120px;height:80px;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .4s}.ar:hover img{filter:none}
+.ar .y{font:700 13px Mono,monospace;letter-spacing:.06em;color:var(--red);text-transform:uppercase}.ar h4{font:900 22px/1.05 PF,serif;margin-bottom:4px}.ar p{font-size:15.5px;line-height:1.45}
+@media(max-width:700px){.ar{grid-template-columns:100px 1fr}.ar .y{grid-column:1/-1}.ar img{width:100px;height:70px}}
+.cls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cl{border:3px double var(--ink);padding:16px;text-align:center}.cl h4{font:900 24px PF,serif;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:8px}.cl p{font-size:16px;margin-bottom:8px}
+.cl a.b{display:inline-block;background:var(--ink);color:var(--paper);padding:7px 18px;text-decoration:none;font:700 13px Mono,monospace;letter-spacing:.1em;text-transform:uppercase;transition:.2s}.cl a.b:hover{background:var(--red);transform:rotate(-2deg) scale(1.05)}
+.cl.hot{background:var(--ink);color:var(--paper)}.cl.hot h4{border-color:var(--paper)}.cl.hot a.b{background:var(--paper);color:var(--ink)}
+@media(max-width:800px){.cls{grid-template-columns:1fr}}
+.ft{margin-top:28px;border-top:4px double var(--ink);padding-top:8px;text-align:center;color:var(--mut)}
+</style></head><body><div class="prog" id="prog"></div>
+<div class="sheet">
+<div class="meta mono"><span>Vol. VII · No. 1</span><span id="date">New Delhi</span><span>Price: one conversation</span></div>
+<header class="mast"><h1 id="mh">The Founder’s Office Gazette</h1><p>“All the news that’s fit to be finished” · Est. 2019 by Gunit Singh</p></header>
+<nav class="nav"><a href="#front">Front page</a><a href="#nums">By the numbers</a><a href="#missions">Missions</a><a href="#brief">In brief</a><a href="#archive">Archive</a><a href="#classifieds">Classifieds</a></nav>
+<div class="tick mono"><div id="tick"></div></div>
+<section id="front" class="lead"><div>
+ <div class="mono" style="color:var(--red)">Exclusive · Strategy &amp; Operations</div>
+ <h2 id="hl">Operator who closed a stalled ISO audit in 3 months <em>seeks Chief of Staff seat</em></h2>
+ <p class="byline mono">By Gunit Singh · 7 years at BluOne India · MBA ’27, Masters’ Union</p>
+ <div class="cols" id="bio"></div>
+</div><figure class="photo"><div class="stamp">HIRE!</div><img src="/images/gunit.jpg" alt="Gunit Singh portrait" width="800" height="1000"><figcaption>Gunit Singh, New Delhi. Hover the photo for colour; hover the numbers for the facts.</figcaption></figure></section>
+<section class="sec" id="nums"><h3>By the numbers <small>VERIFIED AT BLUONE &amp; MEALGIRI</small></h3><div class="nums" id="nm"></div></section>
+<section class="sec" id="missions"><h3>Missions <small>FOUR STORIES, REPORTED IN FULL</small></h3><div class="arts" id="arts"></div></section>
+<section class="sec" id="brief"><h3>In brief <small>MORE FROM THE DESK</small></h3><div class="brief" id="br"></div></section>
+<section class="sec" id="archive"><h3>From the archive <small>2013 TO NOW</small></h3><div class="arch" id="arch"></div></section>
+<section class="sec" id="classifieds"><h3>Classifieds <small>HELP WANTED, OFFERED</small></h3><div class="cls">
+ <div class="cl"><h4>Offered</h4><p>One strategy and operations manager. Seven years’ experience. Excellent with priority lists, audits, and awkward follow-ups.</p><a class="b" href="/Gunit-Singh-Resume.pdf">Read the résumé</a></div>
+ <div class="cl hot"><h4>Wanted</h4><p>Founders with too many priorities and too few hours. Apply within. Reply by email; a 20 minute call is enough to start.</p><a class="b" id="mail" href="#">Write to Gunit</a></div>
+ <div class="cl"><h4>Notices</h4><p>Also on LinkedIn, and the classic site is still open for business.</p><a class="b" id="li" href="#">LinkedIn</a> <a class="b" href="/">Classic site</a></div></div></section>
+<div class="ft mono">© 2026 Gunit Singh · Printed in New Delhi on 100% recycled pixels · Edition 6 of 10</div>
+</div>
+<script src="/shared/data.js"></script><script src="/shared/content.js"></script>
+<script>
+var G=window.GS,$=G.$;
+$("#mail").href="mailto:"+G.email+"?subject="+encodeURIComponent("Saw your Gazette");$("#li").href=G.linkedin;
+var ci=0;$("#mh").innerHTML=$("#mh").textContent.split(" ").map(function(w){return'<span style="display:inline-block;white-space:nowrap;opacity:1;transform:none;animation:none">'+w.split("").map(function(c){return'<span style="animation-delay:'+(ci++*35)+'ms">'+c+"</span>"}).join("")+"</span>"}).join(" ");
+$("#date").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · New Delhi";
+$("#bio").innerHTML=G.bio.map(function(p){return"<p>"+p+"</p>"}).join("");
+var tk=["PRIORITIES CLOSED ON TIME <b>95%+</b>","FOUNDER HOURS RECOVERED <b>10+/WK</b>","ISO 27001 &amp; 9001 <b>CLOSED IN 3 MO</b>","CLIENT COMMITMENTS ON TIME <b>$2M+</b>","MEALS SERVED DAILY <b>160+</b>","REPORTING TIME <b>2 WKS → 3 DAYS</b>","AUDIT NON-CONFORMITIES <b>0</b>"];var tt=tk.map(function(t){return"<span>"+t+"</span>"}).join("");$("#tick").innerHTML=tt+tt;
+$("#nm").innerHTML=G.facts.map(function(f){return'<div><small>'+f.w+'</small><b>'+(f.p||"")+'<span data-to="'+f.n+'">0</span>'+f.s.replace(" months","mo").replace("+ hrs","h+")+'</b><p>'+f.l+'</p></div>'}).join("");
+var heads=["Founders get 10+ hours a week back as one tracker takes over","Certification stuck 18 months closes in a single quarter","From a ₹5 lakh seed to 160+ meals a day","Comic site’s first numbers: 0 orders, 18 comics, honest lessons"];
+$("#arts").innerHTML=G.cases.map(function(c,i){return'<article class="art"><div class="k">'+c.k+'</div><h4>'+heads[i]+'</h4><p><b>The problem.</b> '+c.s+'</p><p><b>What happened.</b> '+c.d+'</p>'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':"")+'<div class="res">'+c.r+'</div>'+(c.link?'<p style="margin-top:8px"><a class="more" href="'+c.link+'">Continued: the full case →</a></p>':"")+'</article>'}).join("");
+$("#br").innerHTML=G.projects.filter(function(p){return["iso","tracker","mealgiri","comicworld"].indexOf(p.id)<0}).map(function(p){var h=p.link?(/^http|^\//.test(p.link)?p.link:"/"+p.link):"";return'<div><small>'+p.type+'</small><b>'+(h?'<a href="'+h+'">':'')+p.title+(h?'</a>':'')+'</b><p>'+(p.result||p.summary)+'</p></div>'}).join("");
+$("#arch").innerHTML=G.story.map(function(s){return'<article class="ar"><div class="y">'+s.yr+'</div><img src="/images/'+s.img+'" alt="" loading="lazy"><div><h4>'+s.t+'</h4><p>'+s.txt+'</p></div></article>'}).join("");
+G.io(".ar","in");G.countOnView(".nums [data-to]");
+addEventListener("scroll",function(){var h=document.documentElement;$("#prog").style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+"%"},{passive:true});
+</script></body></html>
