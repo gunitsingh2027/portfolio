@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>gunit-singh · portfolio.ts</title><meta name="description" content="Gunit Singh's portfolio as a code editor with a working terminal. Type 'help' to start.">
+<style>
+@font-face{font-family:JB;src:url(/fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:JB;src:url(/fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#1e1e1e;--side:#252526;--tab:#2d2d2d;--ln:#3c3c3c;--fg:#d4d4d4;--mut:#858585;--k:#569cd6;--s:#ce9178;--n:#b5cea8;--c:#6a9955;--f:#dcdcaa;--t:#4ec9b0;--v:#9cdcfe;--p:#c586c0;--ac:#007acc}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}
+body{font:14px/1.6 JB,Menlo,monospace;background:var(--bg);color:var(--fg)}
+a{color:inherit}img{display:block;max-width:100%}
+.app{height:100dvh;display:grid;grid-template-rows:32px 1fr 22px;grid-template-columns:48px 230px 1fr}
+.title{grid-column:1/-1;background:#323233;display:flex;align-items:center;justify-content:center;font:12px Inter;color:#ccc;position:relative}.title i{position:absolute;left:12px;display:flex;gap:7px}.title i b{width:12px;height:12px;border-radius:50%;background:#ff5f57}.title i b+b{background:#febc2e}.title i b+b+b{background:#28c840}
+.act{background:#333;display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:16px;font-size:20px;color:#888}.act span.on{color:#fff}
+.exp{background:var(--side);overflow:auto;padding-top:6px;font-size:13px}.exp h6{font:600 11px Inter;letter-spacing:.1em;color:#bbb;padding:8px 14px}
+.exp button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:none;color:#ccc;padding:3px 14px 3px 24px;font:inherit;cursor:pointer;text-align:left}.exp button:hover{background:#2a2d2e}.exp button.on{background:#37373d;color:#fff}.exp .ic{width:14px;text-align:center;font-size:11px}
+.exp .dir{padding-left:14px;color:#ccc;font-weight:700;font-size:12px;padding-top:6px}
+.main{display:grid;grid-template-rows:35px 1fr 230px;min-height:0;min-width:0}
+.tabs{background:var(--tab);display:flex;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{border:0;background:#2d2d2d;color:#999;font:12.5px JB;padding:0 16px;display:flex;align-items:center;gap:8px;border-right:1px solid #252526;cursor:pointer;white-space:nowrap}.tabs button.on{background:var(--bg);color:#fff;border-top:1px solid var(--ac)}
+.ed{overflow:auto;padding:14px 0;min-height:0;position:relative}
+.ln{display:grid;grid-template-columns:54px 1fr}.ln>span{display:block}.ln .nu{color:#5a5a5a;text-align:right;padding-right:18px;user-select:none}
+.code{white-space:pre-wrap;word-break:break-word;padding-right:20px;max-width:980px}
+.k{color:var(--k)}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c)}.f{color:var(--f)}.t{color:var(--t)}.v{color:var(--v)}.p{color:var(--p)}
+.md h1{font:700 26px Inter;color:#fff;margin:6px 0 4px}.md h2{font:700 18px Inter;color:var(--k);margin:18px 0 4px}.md p{font:15px/1.7 Inter;color:#d8d8d8;max-width:700px;margin-bottom:8px}.md .tag{display:inline-block;background:#094771;color:#9cdcfe;padding:1px 10px;border-radius:99px;font:12px Inter;margin:2px 4px 2px 0}
+.md img.pf{width:120px;height:150px;object-fit:cover;object-position:top;border-radius:8px;float:right;margin:0 10px 10px 20px;border:2px solid #444}
+.btnr{display:inline-block;background:#0e639c;color:#fff;border:0;padding:3px 12px;border-radius:3px;font:12px Inter;cursor:pointer;margin:0 0 2px 6px;text-decoration:none}.btnr:hover{background:#1177bb}
+.run{color:var(--c);cursor:pointer;font:11px JB;text-decoration:underline;margin-left:30px;display:inline-block}
+.photo{position:fixed;z-index:50;width:220px;pointer-events:none;border:3px solid #fff;box-shadow:0 10px 30px #000;display:none}
+.term{background:#1b1b1b;border-top:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}
+.term .th{display:flex;gap:18px;padding:5px 16px;font:11px Inter;letter-spacing:.06em;color:#999;text-transform:uppercase;border-bottom:1px solid #2a2a2a}.term .th b{color:#fff;border-bottom:1px solid var(--ac);padding-bottom:3px}
+.out{flex:1;overflow:auto;padding:8px 16px;font-size:13px;line-height:1.55}.out .u{color:var(--n)}.out .g{color:var(--c)}.out a{color:var(--v)}.out .row{white-space:pre-wrap;word-break:break-word}
+.pr{display:flex;gap:8px;padding:0 16px 8px;align-items:center}.pr b{color:var(--n);white-space:nowrap}.pr input{flex:1;background:none;border:0;color:#fff;font:13px JB;outline:none;min-width:0}
+.sug{padding:0 16px 8px;display:flex;gap:6px;flex-wrap:wrap}.sug button{background:#2a2a2a;border:1px solid #444;color:#ccc;font:11.5px JB;padding:2px 9px;border-radius:3px;cursor:pointer}.sug button:hover{background:var(--ac);border-color:var(--ac);color:#fff}
+.status{grid-column:1/-1;background:var(--ac);color:#fff;font:11px Inter;display:flex;justify-content:space-between;padding:0 12px;align-items:center}.status a{text-decoration:none}
+@media(max-width:820px){.app{grid-template-columns:1fr;grid-template-rows:30px 1fr 22px}.act{display:none}.exp{display:none}.status{grid-row:3}.main{grid-row:2;grid-template-rows:35px 1fr 200px}.title{font-size:11px}.ln{grid-template-columns:30px 1fr}.ln .nu{padding-right:8px;font-size:11px}.code{font-size:12.5px}.md img.pf{width:84px;height:104px}}
+@media(max-width:820px){.mfiles{display:flex}}.mfiles{display:none}
+</style></head><body>
+<div class="app">
+<div class="title"><i><b></b><b></b><b></b></i>portfolio.ts — gunit-singh — Visual Studio Code (not really)</div>
+<div class="act"><span class="on">▤</span><span>⌕</span><span>⑂</span><span>▷</span></div>
+<nav class="exp" id="exp"><h6>EXPLORER</h6><div class="dir">▾ GUNIT-SINGH</div></nav>
+<div class="main"><div class="tabs" id="tabs"></div><div class="ed" id="ed"></div>
+<div class="term"><div class="th"><span>Problems</span><span>Output</span><b>Terminal</b></div><div class="out" id="out"></div><div class="sug" id="sug"></div><form class="pr" id="f"><b>visitor@gunit:~$</b><input id="in" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="type help"></form></div></div>
+<div class="status"><span>⎇ main · 0 problems · ready to hire</span><span><a href="/">Classic site</a> · UTF-8 · New Delhi</span></div>
+</div>
+<img class="photo" id="ph" alt="">
+<script src="/shared/data.js"></script><script src="/shared/content.js"></script>
+<script>
+var G=window.GS,$=G.$,esc=G.esc;
+function nums(n){var o="";for(var i=1;i<=n;i++)o+=i+"\n";return o}
+function wrap(h){var n=(h.match(/\n/g)||[]).length+1;return'<div class="ln"><span class="nu">'+nums(n)+'</span><span class="code">'+h+'</span></div>'}
+var files={
+"README.md":{ic:"ⓘ",html:function(){return wrap('<div class="md"><img class="pf" src="/images/gunit.jpg" alt="Gunit Singh"><h1># Gunit Singh</h1><p><span class="tag">Strategy &amp; Operations</span><span class="tag">7 years</span><span class="tag">New Delhi</span><span class="tag">MBA 2027, Masters’ Union</span></p><p><b>I turn a founder’s priorities into finished work.</b></p>'+G.bio.map(function(p){return"<p>"+p+"</p>"}).join("")+'<h2>## Open to</h2><p>Chief of Staff and Founder’s Office roles. <a class="btnr" id="rb" href="mailto:'+G.email+'">✉ Email me</a><a class="btnr" href="/Gunit-Singh-Resume.pdf">Résumé</a><a class="btnr" href="'+G.linkedin+'">LinkedIn</a></p><h2>## Toolkit</h2>'+G.skills.map(function(s){return"<p><b>"+s[0]+".</b> "+s[1]+".</p>"}).join("")+'<h2>## Run it</h2><p>Open <code>results.json</code>, <code>cases.ts</code> and <code>journey.log</code> from the explorer, or type <b>help</b> in the terminal below.</p></div>')}},
+"results.json":{ic:"{}",html:function(){var h='<span class="c">// real results, from BluOne India and Mealgiri</span>\n{\n';G.facts.forEach(function(f,i){var key=["tasks_closed_on_time","founder_hours_back_per_week","iso_27001_and_9001_months","client_commitments_on_time_usd","mealgiri_meals_per_day","people_led"][i];h+='  <span class="v">"'+key+'"</span>: <span class="n" data-to="'+f.n+'">0</span>'+(i==0?'<span class="c">  // % (95%+)</span>':i==3?'<span class="c">  // million</span>':i==2?'<span class="c">  // zero audit issues</span>':"")+(i<5?",":"")+"\n"});h+='  <span class="v">"status"</span>: <span class="s">"open to Chief of Staff roles"</span>\n}';return wrap(h)}},
+"cases.ts":{ic:"TS",html:function(){var h='<span class="k">type</span> <span class="t">Case</span> = { problem: <span class="t">string</span>; move: <span class="t">string</span>; result: <span class="t">string</span> };\n\n';G.cases.forEach(function(c,i){var nm=["prioritySystem","isoCertification","mealgiri","comicWorld"][i];h+='<span class="c">// '+esc(c.k)+'</span>\n<span class="k">export const</span> <span class="v">'+nm+'</span>: <span class="t">Case</span> = {\n  problem: <span class="s">"'+esc(c.s)+'"</span>,\n  move: <span class="s">"'+esc(c.d)+'"</span>,\n  result: <span class="s">"'+esc(c.r)+'"</span>,\n};'+(c.link?' <a class="run" href="'+c.link+'">▶ open full case</a>':"")+'\n\n'});return wrap(h)}},
+"journey.log":{ic:"≡",html:function(){var h='<span class="c"># hover a line for the photo</span>\n';G.story.forEach(function(s,i){h+='<span class="jl" data-i="'+i+'"><span class="n">['+esc(s.yr)+']</span> <span class="f">'+esc(s.t)+'</span> <span class="c">—</span> '+esc(s.txt)+'</span>\n\n'});return wrap(h)}},
+"projects.md":{ic:"▦",html:function(){return wrap('<div class="md"><h1># More projects</h1>'+G.projects.filter(function(p){return["iso","tracker","mealgiri","comicworld"].indexOf(p.id)<0}).map(function(p){var h=p.link?(/^http|^\//.test(p.link)?p.link:"/"+p.link):"";return'<p><b>'+(h?'<a href="'+h+'" style="color:var(--v)">'+esc(p.title)+'</a>':esc(p.title))+'</b> <span class="tag">'+p.type+'</span><br>'+esc(p.summary)+'</p>'}).join("")+'</div>')}},
+"hire.sh":{ic:"$",html:function(){return wrap('<span class="c">#!/bin/bash</span>\n<span class="c"># Run me. Takes 20 minutes.</span>\n\n<span class="f">echo</span> <span class="s">"Hi, I\'m Gunit. Let\'s talk about your founder\'s office."</span>\n<span class="f">open</span> <span class="s">"mailto:'+G.email+'"</span> <a class="btnr" href="mailto:'+G.email+'?subject=Hello%20Gunit">▶ ./hire.sh</a>\n<span class="f">open</span> <span class="s">"'+G.linkedin+'"</span> <a class="btnr" href="'+G.linkedin+'">LinkedIn</a>\n<span class="f">open</span> <span class="s">"/Gunit-Singh-Resume.pdf"</span> <a class="btnr" href="/Gunit-Singh-Resume.pdf">Résumé</a>\n\n<span class="c"># exit code 0: you hired the right person</span>')}}};
+var names=Object.keys(files),open=["README.md"],cur="README.md";
+var exp=$("#exp");names.forEach(function(n){var b=document.createElement("button");b.dataset.f=n;b.innerHTML='<span class="ic">'+files[n].ic+'</span>'+n;exp.appendChild(b)});
+function show(n){cur=n;if(open.indexOf(n)<0)open.push(n);$("#tabs").innerHTML=open.map(function(o){return'<button data-t="'+o+'" class="'+(o==n?"on":"")+'">'+files[o].ic+" "+o+'</button>'}).join("");G.$$(".exp button").forEach(function(b){b.classList.toggle("on",b.dataset.f==n)});$("#ed").innerHTML=files[n].html();$("#ed").scrollTop=0;
+ G.$$("#ed [data-to]").forEach(function(e){G.count(e,+e.dataset.to,1200)});
+ G.$$(".jl").forEach(function(l){l.onmousemove=function(e){var p=$("#ph");p.src="/images/"+G.story[+l.dataset.i].img;p.style.display="block";p.style.left=Math.min(innerWidth-240,e.clientX+20)+"px";p.style.top=Math.min(innerHeight-180,e.clientY+16)+"px"};l.onmouseleave=function(){$("#ph").style.display="none"}})}
+$("#tabs").onclick=function(e){var b=e.target.closest("button");if(b)show(b.dataset.t)};exp.onclick=function(e){var b=e.target.closest("button");if(b)show(b.dataset.f)};
+/* mobile file chips */
+var out=$("#out");function line(h,c){var d=document.createElement("div");d.className="row "+(c||"");d.innerHTML=h;out.appendChild(d);out.scrollTop=out.scrollHeight}
+var cmd={
+ help:function(){line("Commands: <b>whoami</b> · <b>ls</b> · <b>cat &lt;file&gt;</b> · <b>results</b> · <b>cases</b> · <b>journey</b> · <b>plan</b> · <b>skills</b> · <b>resume</b> · <b>hire</b> · <b>clear</b>")},
+ whoami:function(){line("Gunit Singh. Strategy &amp; operations, seven years, New Delhi. Looking for a Chief of Staff seat.")},
+ ls:function(){line(names.join("   "))},
+ cat:function(a){var n=names.filter(function(x){return x.toLowerCase().indexOf((a||"").toLowerCase())==0})[0];if(!a||!n)return line("cat: "+esc(a||"")+": No such file. Try <b>ls</b>.","");show(n);line("opened "+n,"g")},
+ results:function(){G.facts.forEach(function(f){line('<span class="u">✔</span> '+(f.p||"")+f.n+f.s+" "+f.l)})},
+ cases:function(){G.cases.forEach(function(c,i){line('<b>'+(i+1)+". "+esc(c.t)+'</b>\n   <span class="g">result:</span> '+esc(c.r))})},
+ journey:function(){G.story.forEach(function(s){line('<span class="u">['+esc(s.yr)+']</span> '+esc(s.t))})},
+ plan:function(){G.plan.forEach(function(p){line('<b>'+p[0]+" · "+p[1]+'</b>\n   '+p[2])})},
+ skills:function(){G.skills.forEach(function(s){line('<b>'+s[0]+'</b>: '+s[1])})},
+ resume:function(){line('Opening <a href="/Gunit-Singh-Resume.pdf">/Gunit-Singh-Resume.pdf</a> …');setTimeout(function(){location.href="/Gunit-Singh-Resume.pdf"},500)},
+ hire:function(){line("Compiling offer letter…","g");setTimeout(function(){line("0 errors, 0 warnings.","g")},500);setTimeout(function(){line('Great decision. Email: <a href="mailto:'+G.email+'">'+G.email+'</a> · <a href="'+G.linkedin+'">LinkedIn</a>')},1000)},
+ clear:function(){out.innerHTML=""},
+ sudo:function(){line("Nice try. But I’d still like to hear from you: <b>hire</b>")}};
+function run(t){t=t.trim();if(!t)return;line('<span class="u">visitor@gunit:~$</span> '+esc(t));var a=t.split(/\s+/),c=a[0].toLowerCase();if(cmd[c])cmd[c](a[1]);else line("command not found: "+esc(c)+". Type <b>help</b>.")}
+$("#f").onsubmit=function(e){e.preventDefault();var v=$("#in").value;$("#in").value="";run(v)};
+$("#sug").innerHTML=["help","results","cases","plan","hire"].map(function(c){return'<button data-c="'+c+'">'+c+'</button>'}).join("");$("#sug").onclick=function(e){var b=e.target.closest("button");if(b)run(b.dataset.c)};
+line("Welcome to gunit-singh v7.0. Type <b>help</b>, or click a suggestion below.","g");
+if(innerWidth<=820){var mf=document.createElement("div");}
+show("README.md");
+if(innerWidth<=820){$("#tabs").innerHTML="";var allt=function(){$("#tabs").innerHTML=names.map(function(o){return'<button data-t="'+o+'" class="'+(o==cur?"on":"")+'">'+files[o].ic+" "+o+'</button>'}).join("")};allt();var _s=show;show=function(n){cur=n;$("#ed").innerHTML=files[n].html();$("#ed").scrollTop=0;allt();G.$$("#ed [data-to]").forEach(function(e){G.count(e,+e.dataset.to,1200)})}}
+</script></body></html>
