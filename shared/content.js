@@ -5,7 +5,7 @@ G.line="I turn a founder’s priorities into finished work.";
 G.sub="Seven years in strategy and operations, most of them beside the founders of a consulting group. Now at Masters’ Union, aiming for a Chief of Staff seat.";
 G.bio=[
 "I’m Gunit. For seven years I’ve been the person founders hand the messy, important stuff to: the stalled certification, the report nobody can pull together, the client promise that has to land on Friday.",
-"At BluOne India I worked in the Office of the Board. I built the priority system the founders still run their week on, and closed ISO 27001 and 9001 after they’d been stuck for about a year and a half.",
+"At BluOne India I worked in the Office of the Board. I built the priority system that gave the founders 10+ hours a week back, and closed ISO 27001 and 9001 after they’d been stuck for about a year and a half.",
 "Alongside the day job I started things: Mealgiri, a meal subscription that reached 160+ meals a day, and now The Fig Crew, a growth agency. I’m at Masters’ Union to sharpen the strategy side, so the next founder’s office gets someone who can both plan and ship."];
 G.facts=[
  {n:95,s:"%+",l:"of the founders’ tasks closed on time",w:"BluOne"},
@@ -16,19 +16,19 @@ G.facts=[
  {n:14,s:"",l:"people led across video production and market research",w:"BluOne"}];
 G.cases=[
  {id:"priority",k:"BluOne · Office of the Board",t:"The founders’ priority system",
-  s:"Founders had too many priorities and no single place that said what was actually getting done.",
-  d:"I built one tracker where every task has an owner, a date and a weekly check, and wired reporting into it.",
+  s:"The founders needed one clear view of their priorities, and of whether each one was actually getting done.",
+  d:"I built a system that tracks the founders’ priorities in one place, and used the same trackers for reporting across 10+ projects.",
   r:"95%+ of tasks closed on time. 10+ founder hours a week given back. Reports from 2 weeks to 3 days across 10+ projects.",big:"95%"},
  {id:"iso",k:"BluOne · Management Representative",t:"ISO 27001 and 9001, finally closed",
-  s:"Two certifications had been stuck for about 1.5 years, with no clear owner across departments.",
-  d:"I became the single point of contact, mapped what each of 8+ departments owed, and ran the audit prep like a project.",
+  s:"Two certifications had been stuck for about 1.5 years.",
+  d:"As Management Representative, I got 8+ departments working together and drove the programme through to the audit.",
   r:"Closed in 3 months with zero audit issues (0 non-conformities).",big:"3 mo"},
  {id:"mealgiri",k:"Venture · Morosis Ventures",t:"Mealgiri: idea to 160+ meals a day",
-  s:"BluOne’s leadership wanted to test a direct-to-customer meal subscription.",
-  d:"I co-founded it from a ₹5 lakh seed (2021): menu, kitchen partners, pricing, delivery and the first company clients.",
+  s:"A meal subscription idea inside the BluOne Group, backed by BluOne’s leadership with a ₹5 lakh seed in 2021.",
+  d:"I co-founded it and built it from idea to launch, starting with three company clients.",
   r:"70+ repeat customers, ₹1.5 lakh a month in business sales, revenue doubled, on-time deliveries up 25 to 30%.",big:"160+",link:"/mealgiri",img:"/images/08-mealgiri.jpg"},
  {id:"comic",k:"Build · Masters’ Union",t:"Comic World: honest numbers",
-  s:"A website that turns a spoken story into a comic, with the same faces on every page, and nobody knew it existed.",
+  s:"A new website that turns a spoken story into a comic, with the same faces on every page, and it needed its first audience.",
   d:"I ran marketing and growth: the Instagram account, search posts and the launch plan.",
   r:"18 comics live, 35 Instagram followers from 418 views, 0 paid orders so far. Published as it is, with what I’d change.",big:"0 → 1",link:"/comicworld",img:"/images/comicworld/comic-cover.jpg"}];
 G.skills=[["Run the founder’s week","Priority systems, trackers, weekly reviews, board-ready reporting"],["Close the loop","Cross-team delivery, SOWs, audits, compliance programmes"],["Build 0 to 1","Ventures, launches, pricing, GTM and go-to-market experiments"],["Make it clear","Decks, dashboards, SOPs and writing people actually read"]];
@@ -41,7 +41,7 @@ G.chat=[
  ["What went wrong?","Comic World. 18 comics live, 35 Instagram followers from 418 views, 0 paid orders. I published the numbers as they are and wrote down what I’d change."],
  ["Why an MBA now?","Seven years of execution made me good at the how. I want the strategy side, finance, marketing and the language of boards, so I can be useful earlier in a founder’s thinking."],
  ["What next?","A Chief of Staff or Founder’s Office role after the programme. If that sounds like your company, email me and let’s talk."]];
-G.plan=[["Days 1 to 30","Listen and map","Sit in on the founder’s week. List every open commitment, owner and deadline. Show you the one-page picture."],["Days 31 to 60","Fix the loop","Set up one tracker and one weekly rhythm. Close the two oldest stuck items. Start the founder’s time-back clock."],["Days 61 to 90","Hand over a system","Write the playbooks so it runs without me chasing. Report what changed, in numbers."]];
+G.plan=[["Days 1 to 30","Listen and map","Sit in on the founder’s week. List every open commitment and who owns it. Show you the one-page picture."],["Days 31 to 60","Fix the loop","Set up one tracker and one weekly rhythm. Close the two oldest stuck items. Start the founder’s time-back clock."],["Days 61 to 90","Hand over a system","Write the playbooks so it runs without me chasing. Report what changed, in numbers."]];
 G.links={resume:"/Gunit-Singh-Resume.pdf",fig:"https://thefigcrew.com"};
 /* kit */
 G.$=function(s,c){return(c||document).querySelector(s)};G.$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
