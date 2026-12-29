@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E📌%3C/text%3E%3C/svg%3E">
 <title>Gunit Singh · The Scrapbook</title><meta name="description" content="A tactile scrapbook portfolio: drag the polaroids, flip the case cards, read the postcard.">
 <style>
 @font-face{font-family:PM;src:url(/fonts/permanent-marker-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -38,13 +39,13 @@ a{color:inherit}img{display:block;max-width:100%}
 .flip{perspective:1400px;height:420px;cursor:pointer;outline:none}.flip .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}.flip.on .in{transform:rotateY(180deg)}
 .fc,.bc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:26px;background:var(--paper);box-shadow:0 10px 24px rgba(0,0,0,.28);background-image:repeating-linear-gradient(transparent 0 30px,rgba(60,100,200,.18) 30px 31px);overflow:hidden}
 .fc:before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:rgba(220,60,60,.4)}
-.fc{display:flex;flex-direction:column;justify-content:space-between;padding-left:62px}.fc small{font:12px Mono;letter-spacing:.12em;text-transform:uppercase;color:#7a6a58}.fc h3{font:clamp(26px,3vw,38px)/1.05 PM;margin:8px 0;max-width:calc(100% - 100px)}.fc .big{font:clamp(64px,8vw,110px)/.9 PM;color:var(--red);transform:rotate(-3deg)}.fc .tap{font:700 22px Hand;color:var(--blue)}
+.fc{display:flex;flex-direction:column;justify-content:space-between;padding-left:62px}.fc small{font:12px Mono;letter-spacing:.12em;text-transform:uppercase;color:#7a6a58}.fc h3{font:clamp(26px,3vw,38px)/1.05 PM;margin:8px 0}.fc .ph+div h3,.fc .ph+div small{max-width:calc(100% - 100px)}.fc .big{font:clamp(64px,8vw,110px)/.9 PM;color:var(--red);transform:rotate(-3deg)}.fc .tap{font:700 22px Hand;color:var(--blue)}
 .fc .ph{position:absolute;right:-8px;top:18px;width:120px;transform:rotate(7deg);background:#fff;padding:6px 6px 22px;box-shadow:0 4px 10px rgba(0,0,0,.3)}.fc .ph img{aspect-ratio:1;object-fit:cover}
 .bc{transform:rotateY(180deg);padding-left:62px;overflow:auto}.bc:before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:rgba(220,60,60,.4)}.bc b{font:700 22px Hand;color:var(--red);display:block;margin-top:8px}.bc p{font:14.5px/1.45 Mono;margin-bottom:6px}.bc .r{background:#fff3b0;padding:6px 8px;border-radius:3px}.bc a{font:700 22px Hand;color:var(--blue)}
 @media(max-width:800px){.cards{grid-template-columns:1fr}.flip{height:460px}}
-.table{position:relative;height:980px;margin-top:10px}
-.table .pol{position:absolute;width:min(230px,44vw)}
-@media(max-width:700px){.table{height:1700px}}
+.table{position:relative;height:660px;margin-top:10px}
+.table .pol{position:absolute;width:min(204px,44vw)}
+@media(max-width:700px){.table{height:1460px}.table .pol .cp{font-size:20px}}
 .hint{font:700 26px Hand;color:#3a2a1a;transform:rotate(-2deg);display:inline-block}
 .more{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.more a,.more span{background:#fff59d;padding:8px 14px;font:700 21px Hand;box-shadow:2px 4px 8px rgba(0,0,0,.25);transform:rotate(var(--r));text-decoration:none}.more a:hover{background:#ffe27a}
 .post{display:grid;grid-template-columns:1.3fr .7fr;background:#fffdf5;box-shadow:0 14px 36px rgba(0,0,0,.35);transform:rotate(-1deg);margin:20px 0 70px;position:relative;border:10px solid #fff;outline:2px dashed #c9bfae;outline-offset:-18px}
@@ -58,12 +59,13 @@ footer{text-align:center;padding:10px 0 40px;font:700 22px Hand;color:#3a2a1a}
 .ring{position:absolute;right:6%;top:46px;width:130px;height:130px;border-radius:50%;border:7px solid rgba(90,50,20,.18);filter:blur(.6px);pointer-events:none}
 @media(max-width:800px){.hero{grid-template-columns:1fr}.hero .pol{max-width:260px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.torn,.hero .pol,.sn{animation:none;opacity:1}.flip .in{transition:none}}
+.sec{scroll-margin-top:50px}
 </style></head><body>
 <div class="nav"><a href="#top">Hello</a><a href="#notes">Notes</a><a href="#cases">Cases</a><a href="#pol">Photos</a><a class="p" href="#post">Write to me</a></div>
 <div class="wrap" id="top"><div class="ring"></div>
 <section class="hero"><div class="torn"><div class="tape"></div><small>Hello, I’m</small><h1>Gunit <u>Singh</u></h1><p>I turn a founder’s priorities into finished work. Seven years in strategy and operations, now doing my MBA, and looking for a <b>Chief of Staff</b> seat.</p><div class="b"><a class="btn" href="#post">Write to me</a><a class="btn o" href="/Gunit-Singh-Resume.pdf">Résumé</a><a class="btn o" href="#cases">See the work</a></div></div>
 <figure class="pol"><div class="tape"></div><img src="/images/gunit.jpg" alt="Gunit Singh" draggable="false"><span class="cp">that’s me, New Delhi 👋</span></figure></section>
-<section class="sec" id="notes"><h2>Sticky notes</h2><p class="s">the numbers I’m proudest of (all real)</p><div class="board"><div class="notes" id="notesg"></div></div></section>
+<section class="sec" id="notes"><h2>Sticky notes</h2><p class="s">the numbers I’m proudest of</p><div class="board"><div class="notes" id="notesg"></div></div></section>
 <section class="sec" id="cases"><h2>Case files</h2><p class="s">tap a card to flip it: problem, move, result</p><div class="cards" id="cardsg"></div><p class="s" style="margin-top:34px">and the smaller stuff:</p><div class="more" id="more"></div></section>
 <section class="sec" id="pol"><h2>The photo pile</h2><p class="s">drag them around, tap one to read the story <span class="hint">↓</span></p><div class="table" id="table"></div></section>
 <section class="sec" id="post" style="padding-top:20px"><div class="post"><div class="l"><h2>Dear founder,</h2><p>If your list is long and your week is short, I’d love to help. I’ll bring a system, a weekly rhythm and the follow-through. Twenty minutes on a call is plenty to see if we click.</p><p>Warmly,<br>Gunit</p><div class="b" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn" id="mail" href="#">Email me</a><a class="btn o" id="li" href="#">LinkedIn</a></div></div><div class="r"><div class="pm">NEW DELHI<br>2026</div><div class="stamp">FIRST<br>CLASS<br>HIRE</div><div style="margin-top:80px">Gunit Singh</div><div>Chief of Staff candidate</div><div>New Delhi, India</div><div style="font-size:19px;border:0">gunitsingh77@gmail.com</div></div></div></section>
@@ -74,12 +76,12 @@ footer{text-align:center;padding:10px 0 40px;font:700 22px Hand;color:#3a2a1a}
 var G=window.GS,$=G.$;$("#mail").href="mailto:"+G.email;$("#li").href=G.linkedin;
 var cols=["#fff59d","#ffc9de","#bfe3ff","#c8f2c0","#ffd9a8","#e1d0ff"],rs=[-3,2,-1.5,3,-2.5,1.5];
 $("#notesg").innerHTML=G.facts.map(function(f,i){return'<div class="sn" style="background:'+cols[i]+';--r:'+rs[i]+'deg;animation-delay:'+i*.12+'s"><small>'+f.w+'</small><b>'+(f.p||"")+'<span data-to="'+f.n+'">0</span>'+f.s.replace(" months"," mo")+'</b><p>'+f.l+'</p></div>'}).join("");
-$("#cardsg").innerHTML=G.cases.map(function(c,i){return'<div class="flip" tabindex="0" role="button" aria-label="Flip case card: '+G.esc(c.t)+'"><div class="in"><div class="fc">'+(c.img?'<div class="ph"><img src="'+c.img+'" alt=""></div>':"")+'<div><small>'+c.k+'</small><h3>'+c.t+'</h3></div><div class="big">'+c.big+'</div><div class="tap">tap to flip ↻</div></div><div class="bc"><b>The problem</b><p>'+c.s+'</p><b>What I did</b><p>'+c.d+'</p><b>Result</b><p class="r">'+c.r+'</p>'+(c.link?'<a href="'+c.link+'">read the full case →</a>':"")+'</div></div></div>'}).join("");
+$("#cardsg").innerHTML=G.cases.map(function(c,i){return'<div class="flip" tabindex="0" role="button" aria-label="Flip case card: '+G.esc(c.t)+'"><div class="in"><div class="fc">'+(c.img?'<div class="ph"><img src="'+c.img+'" style="object-position:'+c.pos+'" alt=""></div>':"")+'<div><small>'+c.k+'</small><h3>'+c.t+'</h3></div><div class="big">'+c.big+'</div><div class="tap">tap to flip ↻</div></div><div class="bc"><b>The problem</b><p>'+c.s+'</p><b>What I did</b><p>'+c.d+'</p><b>Result</b><p class="r">'+c.r+'</p>'+(c.link?'<a href="'+c.link+'">read the full case →</a>':"")+'</div></div></div>'}).join("");
 G.$$(".flip").forEach(function(f){function t(e){if(e.target.closest("a"))return;f.classList.toggle("on")}f.onclick=t;f.onkeydown=function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();t(e)}}});
 $("#more").innerHTML=G.projects.filter(function(p){return["iso","tracker","mealgiri","comicworld"].indexOf(p.id)<0}).map(function(p,i){var h=p.link?(/^http|^\//.test(p.link)?p.link:"/"+p.link):"";var r='style="--r:'+((i*37%7)-3)+'deg"';return h?'<a '+r+' href="'+h+'">'+p.title+'</a>':'<span '+r+'>'+p.title+'</span>'}).join("");
 /* polaroids */
 var T=$("#table"),z=10;
-function layout(){var w=T.clientWidth,mob=w<700,cols=mob?2:4,cw=mob?w/2:w/4;G.$$(".pol",T).forEach(function(p,i){var c=i%cols,r=Math.floor(i/cols),pw=p.offsetWidth||230;var x=c*cw+(cw-pw)/2+((i*53)%40-20),y=r*(mob?330:300)+((i*37)%50);p.style.left=Math.max(0,Math.min(w-pw,x))+"px";p.style.top=y+"px";p.style.transform="rotate("+(((i*29)%13)-6)+"deg)"})}
+function layout(){var w=T.clientWidth,mob=w<700,cols=mob?2:5,cw=w/cols;G.$$(".pol",T).forEach(function(p,i){var c=i%cols,r=Math.floor(i/cols),pw=p.offsetWidth||230;var x=c*cw+(cw-pw)/2+((i*53)%40-20),y=r*(mob?285:290)+((i*37)%50);p.style.left=Math.max(0,Math.min(w-pw,x))+"px";p.style.top=y+"px";p.style.transform="rotate("+(((i*29)%13)-6)+"deg)"})}
 T.innerHTML=G.story.map(function(s,i){return'<figure class="pol" data-i="'+i+'"><div class="tape" style="background:rgba('+(i%2?'255,200,200':'200,230,255')+',.75)"></div><img src="/images/'+s.img+'" alt="'+G.esc(s.t)+'" loading="lazy" draggable="false"><span class="cp">'+s.cap+'</span></figure>'}).join("");
 layout();addEventListener("resize",layout);
 G.$$(".pol",T).forEach(function(p){var sx,sy,ox,oy,mv=0,dr=false;p.addEventListener("pointerdown",function(e){dr=true;mv=0;sx=e.clientX;sy=e.clientY;ox=p.offsetLeft;oy=p.offsetTop;p.setPointerCapture(e.pointerId);p.style.zIndex=++z;p.style.transition="none"});

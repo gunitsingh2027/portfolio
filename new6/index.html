@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E📰%3C/text%3E%3C/svg%3E">
 <title>The Founder’s Office Gazette · Gunit Singh</title><meta name="description" content="A newspaper-style portfolio for Gunit Singh: strategy and operations, seven years, Chief of Staff next.">
 <style>
 @font-face{font-family:PF;src:url(/fonts/playfair-display-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -30,7 +31,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .cols{columns:2;column-gap:28px;column-rule:1px solid rgba(0,0,0,.25);text-align:justify;hyphens:auto}
 .cols p{margin-bottom:12px}.cols p:first-child:first-letter{font:900 4.6em/.82 PF,serif;float:left;padding:6px 10px 0 0;color:var(--red)}
 .photo{position:relative;border:1px solid var(--rule);padding:6px;background:#fff8}
-.photo img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;transition:filter .6s;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.photo img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;transition:filter .6s;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top}
 .photo:hover img{filter:none}
 .photo figcaption{font-size:13px;font-style:italic;padding:6px 2px 0}
 .stamp{position:absolute;right:-8px;top:24px;transform:rotate(12deg);border:4px solid var(--red);color:var(--red);font:900 26px PF,serif;letter-spacing:.1em;padding:2px 12px;background:rgba(239,231,213,.85);animation:stamp .6s .9s both cubic-bezier(.3,1.8,.5,1)}
@@ -61,6 +62,7 @@ a{color:inherit}img{display:block;max-width:100%}
 .cl.hot{background:var(--ink);color:var(--paper)}.cl.hot h4{border-color:var(--paper)}.cl.hot a.b{background:var(--paper);color:var(--ink)}
 @media(max-width:800px){.cls{grid-template-columns:1fr}}
 .ft{margin-top:28px;border-top:4px double var(--ink);padding-top:8px;text-align:center;color:var(--mut)}
+@media(max-width:700px){.nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:20px;white-space:nowrap;scrollbar-width:none}.sec>h3{gap:14px}.sec>h3 small{font-size:10.5px;text-align:right}}
 </style></head><body><div class="prog" id="prog"></div>
 <div class="sheet">
 <div class="meta mono"><span>Vol. VII · No. 1</span><span id="date">New Delhi</span><span>Price: one conversation</span></div>
@@ -70,10 +72,10 @@ a{color:inherit}img{display:block;max-width:100%}
 <section id="front" class="lead"><div>
  <div class="mono" style="color:var(--red)">Exclusive · Strategy &amp; Operations</div>
  <h2 id="hl">Operator who closed a stalled ISO audit in 3 months <em>seeks Chief of Staff seat</em></h2>
- <p class="byline mono">By Gunit Singh · 7 years at BluOne India · MBA ’27, Masters’ Union</p>
+ <p class="byline mono">By Gunit Singh · 7 years in strategy &amp; ops · MBA ’27, Masters’ Union</p>
  <div class="cols" id="bio"></div>
-</div><figure class="photo"><div class="stamp">HIRE!</div><img src="/images/gunit.jpg" alt="Gunit Singh portrait" width="800" height="1000"><figcaption>Gunit Singh, New Delhi. Hover the photo for colour; hover the numbers for the facts.</figcaption></figure></section>
-<section class="sec" id="nums"><h3>By the numbers <small>VERIFIED AT BLUONE &amp; MEALGIRI</small></h3><div class="nums" id="nm"></div></section>
+</div><figure class="photo"><div class="stamp">HIRE!</div><img src="/images/gunit.jpg" alt="Gunit Singh portrait" width="800" height="1000"><figcaption>Gunit Singh, New Delhi. Colour edition available on hover.</figcaption></figure></section>
+<section class="sec" id="nums"><h3>By the numbers <small>FROM BLUONE AND MEALGIRI</small></h3><div class="nums" id="nm"></div></section>
 <section class="sec" id="missions"><h3>Missions <small>FOUR STORIES, REPORTED IN FULL</small></h3><div class="arts" id="arts"></div></section>
 <section class="sec" id="brief"><h3>In brief <small>MORE FROM THE DESK</small></h3><div class="brief" id="br"></div></section>
 <section class="sec" id="archive"><h3>From the archive <small>2013 TO NOW</small></h3><div class="arch" id="arch"></div></section>
@@ -93,7 +95,7 @@ $("#bio").innerHTML=G.bio.map(function(p){return"<p>"+p+"</p>"}).join("");
 var tk=["PRIORITIES CLOSED ON TIME <b>95%+</b>","FOUNDER HOURS RECOVERED <b>10+/WK</b>","ISO 27001 &amp; 9001 <b>CLOSED IN 3 MO</b>","CLIENT COMMITMENTS ON TIME <b>$2M+</b>","MEALS SERVED DAILY <b>160+</b>","REPORTING TIME <b>2 WKS → 3 DAYS</b>","AUDIT NON-CONFORMITIES <b>0</b>"];var tt=tk.map(function(t){return"<span>"+t+"</span>"}).join("");$("#tick").innerHTML=tt+tt;
 $("#nm").innerHTML=G.facts.map(function(f){return'<div><small>'+f.w+'</small><b>'+(f.p||"")+'<span data-to="'+f.n+'">0</span>'+f.s.replace(" months","mo").replace("+ hrs","h+")+'</b><p>'+f.l+'</p></div>'}).join("");
 var heads=["Founders get 10+ hours a week back as one tracker takes over","Certification stuck 18 months closes in a single quarter","From a ₹5 lakh seed to 160+ meals a day","Comic site’s first numbers: 0 orders, 18 comics, honest lessons"];
-$("#arts").innerHTML=G.cases.map(function(c,i){return'<article class="art"><div class="k">'+c.k+'</div><h4>'+heads[i]+'</h4><p><b>The problem.</b> '+c.s+'</p><p><b>What happened.</b> '+c.d+'</p>'+(c.img?'<img src="'+c.img+'" alt="" loading="lazy">':"")+'<div class="res">'+c.r+'</div>'+(c.link?'<p style="margin-top:8px"><a class="more" href="'+c.link+'">Continued: the full case →</a></p>':"")+'</article>'}).join("");
+$("#arts").innerHTML=G.cases.map(function(c,i){return'<article class="art"><div class="k">'+c.k+'</div><h4>'+heads[i]+'</h4><p><b>The problem.</b> '+c.s+'</p><p><b>What happened.</b> '+c.d+'</p>'+(c.img?'<img src="'+c.img+'" style="object-position:'+c.pos+'" alt="" loading="lazy">':"")+'<div class="res">'+c.r+'</div>'+(c.link?'<p style="margin-top:8px"><a class="more" href="'+c.link+'">Continued: the full case →</a></p>':"")+'</article>'}).join("");
 $("#br").innerHTML=G.projects.filter(function(p){return["iso","tracker","mealgiri","comicworld"].indexOf(p.id)<0}).map(function(p){var h=p.link?(/^http|^\//.test(p.link)?p.link:"/"+p.link):"";return'<div><small>'+p.type+'</small><b>'+(h?'<a href="'+h+'">':'')+p.title+(h?'</a>':'')+'</b><p>'+(p.result||p.summary)+'</p></div>'}).join("");
 $("#arch").innerHTML=G.story.map(function(s){return'<article class="ar"><div class="y">'+s.yr+'</div><img src="/images/'+s.img+'" alt="" loading="lazy"><div><h4>'+s.t+'</h4><p>'+s.txt+'</p></div></article>'}).join("");
 G.io(".ar","in");G.countOnView(".nums [data-to]");

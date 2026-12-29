@@ -179,3 +179,7 @@ footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 @media(max-width:620px){.grid,.stats{grid-template-columns:1fr}.stat.big{grid-column:auto}.search{margin-left:0;width:100%}.tele{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.row .yr{white-space:nowrap}
+@media(max-width:980px){.jr a:last-child{grid-column:span 2;aspect-ratio:16/9}.jr a:last-child img{object-position:50% 30%}}
+@media(max-width:620px){.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{padding:18px 16px}.stat b{font-size:36px}.stat.big{grid-column:span 2}.stat.big b{font-size:52px}.stat.big p{max-width:none}}

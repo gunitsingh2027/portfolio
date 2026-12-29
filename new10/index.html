@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E📄%3C/text%3E%3C/svg%3E">
 <title>Gunit Singh · Memo: why hire me as Chief of Staff</title><meta name="description" content="A one-page-style executive memo from Gunit Singh: situation, evidence, a 90-day plan and honest gaps.">
 <style>
 @font-face{font-family:NR;src:url(/fonts/newsreader-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -8,12 +9,12 @@
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font:400 17px/1.65 Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft)}
 a{color:var(--navy)}img{display:block;max-width:100%}
-.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:200px 1fr;gap:36px;padding:0 20px}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;padding:0 20px}
 .side{position:sticky;top:0;align-self:start;padding:34px 0;height:100vh;display:flex;flex-direction:column;justify-content:space-between}
 .side b{font:700 22px NR,serif;color:var(--navy);display:block;line-height:1.1}.side small{color:var(--mut);display:block;margin-top:4px;font-size:13px}
 .toc{margin-top:36px;display:grid;gap:2px;border-left:2px solid var(--ln)}.toc a{padding:6px 14px;margin-left:-2px;border-left:2px solid transparent;text-decoration:none;font-size:14px;color:var(--mut);font-weight:500;transition:.2s}.toc a.on{color:var(--navy);border-color:var(--am);font-weight:700}.toc a:hover{color:var(--navy)}
-.side .cta{background:var(--navy);color:#fff;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;transition:.2s}.side .cta:hover{background:var(--am);color:#000}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;padding:20px 0 0;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}.toc{display:none}}
+.side .cta{display:block;background:var(--navy);color:#fff;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;transition:.2s}.side .cta:hover{background:var(--am);color:#000}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);padding:0 12px}.side{position:static;height:auto;padding:20px 0 0;flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}.toc{display:none}}
 .memo{background:var(--bg);box-shadow:0 2px 30px rgba(15,39,71,.08);margin:30px 0 60px;padding:clamp(24px,5vw,64px);border-top:6px solid var(--navy)}
 .head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-bottom:1px solid var(--ln);padding-bottom:22px;margin-bottom:26px}
 .kv{display:grid;grid-template-columns:70px 1fr;gap:4px 12px;font-size:14px}.kv b{color:var(--mut);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:.1em;padding-top:3px}
@@ -52,6 +53,8 @@ h2{font:700 clamp(24px,2.6vw,32px)/1.1 NR,serif;color:var(--navy);margin:50px 0 
 .pbtn{border:0;background:none;color:var(--navy);font:600 13px Inter;cursor:pointer;text-decoration:underline}
 @media print{body{background:#fff}.side,.ft,.cta2 .row{display:none}.layout{display:block;max-width:none;padding:0}.memo{box-shadow:none;margin:0;padding:0}.case .bd{display:grid}.case{break-inside:avoid}.bar i{width:var(--w)!important}.gt .tk i{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.bar i,.gt .tk i{transition:none}}
+@media(max-width:900px){.side{justify-content:space-between}.side .cta{padding:10px 18px}.side .pbtn{display:none}.side>div>div{margin:0!important}.memo{margin-top:16px;padding:24px 18px}.head .kv{grid-template-columns:52px 1fr}}
+@media(max-width:700px){.gt{min-width:0}.gt .yr{margin-left:112px;font-size:10px}.gt .yr span:nth-child(3n+2),.gt .yr span:nth-child(3n){visibility:hidden}.gt .r{grid-template-columns:112px 1fr;font-size:11.5px}}
 </style></head><body>
 <div class="layout">
 <aside class="side"><div><b>Gunit Singh</b><small>Memo · Dec 2026</small><nav class="toc" id="toc"><a href="#sum">Summary</a><a href="#ev">Evidence</a><a href="#cases">Cases</a><a href="#path">Career path</a><a href="#plan">First 90 days</a><a href="#gaps">Honest gaps</a><a href="#next">Next step</a></nav></div><div><a class="cta" id="m1" href="#">Email Gunit</a><div style="margin-top:10px;text-align:center"><button class="pbtn" onclick="print()">Save as PDF</button></div></div></aside>
@@ -82,7 +85,7 @@ var G=window.GS,$=G.$;["#m1","#m2"].forEach(function(s){$(s).href="mailto:"+G.em
 $("#kpis").innerHTML=G.facts.map(function(f){return'<div class="kp"><small>'+f.w+'</small><b>'+(f.p||"")+'<span data-to="'+f.n+'">0</span>'+f.s.replace(" months"," mo")+'</b><p>'+f.l+'</p></div>'}).join("");
 $("#cl").innerHTML=G.cases.map(function(c,i){return'<details class="case"'+(i?"":" open")+'><summary><div><h3>'+c.t+'</h3><small>'+c.k+'</small></div><span class="res">'+c.big+'</span></summary><div class="bd"><div><b>Situation</b><p>'+c.s+'</p></div><div><b>What I did</b><p>'+c.d+'</p></div><div><b>Result</b><p>'+c.r+'</p></div>'+(c.link?'<div class="full"><a href="'+c.link+'">Read the full case study →</a></div>':"")+'</div></details>'}).join("");
 var y0=2013,y1=2027,span=y1-y0;
-var rows=[["Summer Fields School",2013,2015,""],["B.Tech, MDU Rohtak",2015,2019,""],["Adventure Sports",2017.5,2018.5,""],["SysTools (intern)",2019,2019.4,""],["BluOne: UX",2019.5,2020.55,"a"],["Red Thoughts: Growth",2020.6,2021.65,""],["Mealgiri (venture)",2021.7,2022.4,"g"],["BluOne: Business &amp; Comms",2022.45,2024.2,"a"],["BluOne: Strategy &amp; Ops",2024.25,2026.45,"a"],["Masters’ Union",2026.5,2027.9,"g"],["The Fig Crew",2026.5,2027.9,"g"]];
+var rows=[["Summer Fields School",2013,2015,""],["B.Tech, MDU Rohtak",2015,2019,""],["Adventure Sports",2017.5,2018.5,""],["SysTools (intern)",2019,2019.4,""],["BluOne: UX",2019.5,2020.55,"a"],["Red Thoughts: Growth",2020.6,2021.65,""],["Mealgiri (venture)",2021.7,2022.4,"g"],["BluOne: Business",2022.45,2024.2,"a"],["BluOne: Strategy &amp; Ops",2024.25,2026.45,"a"],["Masters’ Union",2026.5,2027.9,"g"],["The Fig Crew",2026.5,2027.9,"g"]];
 $("#gy").innerHTML=Array.apply(null,Array(15)).map(function(_,i){return"<span>"+(y0+i)+"</span>"}).join("");
 $("#gt").insertAdjacentHTML("beforeend",rows.map(function(r,i){var l=(r[1]-y0)/15*100,w=(r[2]-r[1])/15*100;return'<div class="r"><span>'+r[0]+'</span><div class="tk"><i class="'+r[3]+'" style="left:'+l+'%;width:'+w+'%;transition-delay:'+i*.08+'s"></i></div></div>'}).join(""));
 $("#pl").innerHTML=G.plan.map(function(p){return'<div><small>'+p[0]+'</small><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div>'}).join("");

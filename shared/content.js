@@ -18,19 +18,19 @@ G.cases=[
  {id:"priority",k:"BluOne · Office of the Board",t:"The founders’ priority system",
   s:"The founders needed one clear view of their priorities, and of whether each one was actually getting done.",
   d:"I built a system that tracks the founders’ priorities in one place, and used the same trackers for reporting across 10+ projects.",
-  r:"95%+ of tasks closed on time. 10+ founder hours a week given back. Reports from 2 weeks to 3 days across 10+ projects.",big:"95%"},
+  r:"95%+ of tasks closed on time. 10+ founder hours a week given back. Reports from 2 weeks to 3 days across 10+ projects.",big:"95%+"},
  {id:"iso",k:"BluOne · Management Representative",t:"ISO 27001 and 9001, finally closed",
   s:"Two certifications had been stuck for about 1.5 years.",
   d:"As Management Representative, I got 8+ departments working together and drove the programme through to the audit.",
-  r:"Closed in 3 months with zero audit issues (0 non-conformities).",big:"3 mo"},
+  r:"Closed in 3 months with zero audit issues.",big:"3 mo"},
  {id:"mealgiri",k:"Venture · Morosis Ventures",t:"Mealgiri: idea to 160+ meals a day",
   s:"A meal subscription idea inside the BluOne Group, backed by BluOne’s leadership with a ₹5 lakh seed in 2021.",
-  d:"I co-founded it and built it from idea to launch, starting with three company clients.",
-  r:"70+ repeat customers, ₹1.5 lakh a month in business sales, revenue doubled, on-time deliveries up 25 to 30%.",big:"160+",link:"/mealgiri",img:"/images/08-mealgiri.jpg"},
+  d:"I co-founded it with Gaurav. He ran the kitchen; I ran delivery, customers, marketing and support, all from one WhatsApp number.",
+  r:"70+ repeat customers, ₹1.5 lakh a month in business sales, revenue doubled, on-time deliveries up 25 to 30%. We closed it in May 2022, when the kitchen it needed next cost more than we had left.",big:"160+",pos:"50% 8%",link:"/mealgiri",img:"/images/08-mealgiri.jpg"},
  {id:"comic",k:"Build · Masters’ Union",t:"Comic World: honest numbers",
   s:"A new website that turns a spoken story into a comic, with the same faces on every page, and it needed its first audience.",
   d:"I ran marketing and growth: the Instagram account, search posts and the launch plan.",
-  r:"18 comics live, 35 Instagram followers from 418 views, 0 paid orders so far. Published as it is, with what I’d change.",big:"0 → 1",link:"/comicworld",img:"/images/comicworld/comic-cover.jpg"}];
+  r:"18 comics live, 35 Instagram followers from 418 views, 0 paid orders so far. I published it as it is, with what I’d change.",big:"18 live",pos:"50% 12%",link:"/comicworld",img:"/images/comicworld/comic-cover.jpg"}];
 G.skills=[["Run the founder’s week","Priority systems, trackers, weekly reviews, board-ready reporting"],["Close the loop","Cross-team delivery, SOWs, audits, compliance programmes"],["Build 0 to 1","Ventures, launches, pricing, GTM and go-to-market experiments"],["Make it clear","Decks, dashboards, SOPs and writing people actually read"]];
 G.edu=[["Masters’ Union","PGP in Technology and Business Management, 2027 cohort · Pankaj Bansal Scholarship for Young Leaders"],["MDU Rohtak","B.Tech, Computer Science, 2019 (Satyug Darshan Institute)"]];
 G.award="5+ Years Service Award from the MD and CEO, 2026";
@@ -49,7 +49,7 @@ G.esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){retu
 G.reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 G.io=function(sel,cls,once){var els=G.$$(sel);if(G.reduce||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add(cls)});return}
  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add(cls);if(once!==false)o.unobserve(e.target)}else if(once===false)e.target.classList.remove(cls)})},{threshold:.18});els.forEach(function(e){o.observe(e)})};
-G.count=function(el,to,dur){dur=dur||1600;if(G.reduce){el.textContent=to;return}var t0=null;(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(performance.now())};
+G.count=function(el,to,dur){dur=dur||850;if(G.reduce){el.textContent=to;return}var t0=null;(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(performance.now())};
 G.countOnView=function(sel){var els=G.$$(sel);if(!("IntersectionObserver" in window)){els.forEach(function(e){e.textContent=e.dataset.to});return}
  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){G.count(e.target,+e.target.dataset.to);o.unobserve(e.target)}})},{threshold:.5});els.forEach(function(e){o.observe(e)})};
 G.type=function(el,txt,sp,cb){if(G.reduce){el.textContent=txt;cb&&cb();return}var i=0;el.textContent="";(function f(){el.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(f,sp||22);else cb&&cb()})()};

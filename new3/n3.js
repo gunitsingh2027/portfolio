@@ -30,7 +30,7 @@ var ctEl=$("#contact");
 if(ctEl){ctEl.outerHTML='<footer class="ct" id="talk"><div class="mono">Say hello</div><h2><span class="m"><span>Let’s</span></span><span class="m"><span>work.</span></span></h2>'
 +'<div class="row"><a class="em" href="mailto:'+G.email+'" data-cur="Mail">'+G.email+'</a><a class="mag" data-mag href="mailto:'+G.email+'">Start a<br>conversation</a></div>'
 +'<div class="lk"><a href="'+G.linkedin+'">LinkedIn</a><a href="/Gunit-Singh-Resume.pdf">Résumé</a><a href="/mealgiri">Mealgiri</a><a href="/comicworld">Comic World</a><a href="https://thefigcrew.com">The Fig Crew</a></div>'
-+'<div class="fine mono"><span>© 2026 Gunit Singh · New Delhi</span><span><a href="/">Classic site</a> · <a href="/new/">/new</a> · <a href="/new2/">/new2</a></span></div></footer>'}
++'<div class="fine mono"><span>© 2026 Gunit Singh · New Delhi</span><span><a href="/">Classic site</a></span></div></footer>'}
 
 /* ---------- smooth scroll ---------- */
 var lenis=null;
@@ -115,7 +115,7 @@ function counters(){
   $$("[data-count]").forEach(function(el){
     var to=parseFloat(el.getAttribute("data-count")),o={v:0};
     if(!anim){el.textContent=to;return}
-    ScrollTrigger.create({trigger:el,start:"top 88%",once:true,onEnter:function(){gsap.to(o,{v:to,duration:2,ease:"power3.out",onUpdate:function(){el.textContent=Math.round(o.v)}})}});
+    ScrollTrigger.create({trigger:el,start:"top 88%",once:true,onEnter:function(){gsap.to(o,{v:to,duration:.9,ease:"power3.out",onUpdate:function(){el.textContent=Math.round(o.v)}})}});
   });
   $$(".nu").forEach(function(n){n.addEventListener("mousemove",function(e){var r=n.getBoundingClientRect();n.style.setProperty("--mx",(e.clientX-r.left)+"px");n.style.setProperty("--my",(e.clientY-r.top)+"px")})});
 }

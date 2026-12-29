@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🚇%3C/text%3E%3C/svg%3E">
 <title>Gunit Singh · The Line to Chief of Staff</title><meta name="description" content="A metro-map portfolio: ten stations from school to a founder's office, with the results at each stop.">
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -14,14 +15,14 @@ a{color:inherit}img{display:block;max-width:100%}
 .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
 /* ticket */
 .hero{padding:clamp(36px,6vw,80px) 0 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
-.hero h1{font-size:clamp(44px,7vw,100px);letter-spacing:-.05em;line-height:.93;font-weight:900}.hero h1 span{background:var(--y);padding:0 .12em;border-radius:.1em}
+.hero h1{font-size:clamp(44px,7vw,100px);letter-spacing:-.05em;line-height:.93;font-weight:900}.hero h1 span{background:var(--y);display:inline-block;padding:.07em .14em .13em;margin-top:.1em;border-radius:.1em}
 .hero p{font-size:19px;color:#3b4150;margin:18px 0 22px;max-width:520px}
 .btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none;margin-right:8px;transition:transform .15s}.btn:hover{transform:translateY(-3px)}.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .ticket{background:#fff;border-radius:18px;position:relative;box-shadow:0 20px 50px rgba(20,30,60,.16);transform:rotate(2deg);transition:transform .5s;overflow:hidden}.ticket:hover{transform:rotate(0)}
 .ticket .tp{background:var(--bl);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 .ticket .tb{display:grid;grid-template-columns:1fr 110px;gap:12px;padding:18px}.ticket .tb img{width:110px;height:140px;object-fit:cover;object-position:top;border-radius:10px;background:#ddd}
 .ticket small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700}.ticket b{display:block;font-size:22px;letter-spacing:-.03em;margin-bottom:10px;line-height:1.1}
-.ticket .tf{border-top:2px dashed #ccc;margin:0 18px;padding:12px 0 16px;display:flex;justify-content:space-between;font:15px LED,monospace;letter-spacing:.1em;color:#444;font-size:20px}
+.ticket .tf{border-top:2px dashed #ccc;margin:0 18px;padding:12px 0 16px;display:flex;justify-content:space-between;font:15px LED,monospace;letter-spacing:.04em;color:#444;font-size:19px;white-space:nowrap}
 .ticket:before,.ticket:after{content:"";position:absolute;top:calc(100% - 62px);width:24px;height:24px;border-radius:50%;background:var(--bg)}.ticket:before{left:-12px}.ticket:after{right:-12px}
 @media(max-width:820px){.hero{grid-template-columns:1fr}}
 /* LED */
@@ -40,7 +41,7 @@ h2.sec{font-size:clamp(34px,5vw,64px);letter-spacing:-.045em;line-height:1;font-
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(20,30,60,.1);opacity:0;transform:translateX(var(--dx,-40px));transition:.7s cubic-bezier(.2,.9,.3,1)}
 .stn.on .card{opacity:1;transform:none}
 .stn:nth-child(odd) .card{grid-column:1;--dx:-50px}.stn:nth-child(even) .card{grid-column:2;--dx:50px}
-.card img{height:170px;width:100%;object-fit:cover}.card div{padding:16px 18px 18px}.card .yr{display:inline-block;background:var(--ink);color:var(--y);font:700 12px Inter;letter-spacing:.08em;padding:3px 10px;border-radius:5px;text-transform:uppercase}
+.card img{height:180px;width:100%;object-fit:cover;object-position:50% 22%}.card div{padding:16px 18px 18px}.card .yr{display:inline-block;background:var(--ink);color:var(--y);font:700 12px Inter;letter-spacing:.08em;padding:3px 10px;border-radius:5px;text-transform:uppercase}
 .card h3{font-size:22px;letter-spacing:-.03em;line-height:1.1;margin:8px 0 6px}.card p{font-size:15px;line-height:1.5;color:#3d4452}
 @media(max-width:820px){.rail{left:18px}.train{left:18px}.stn{grid-template-columns:1fr;padding-left:48px;gap:0}.stn:before{left:18px}.stn:nth-child(n) .card{grid-column:1}}
 /* interchanges */
@@ -62,6 +63,7 @@ h2.sec{font-size:clamp(34px,5vw,64px);letter-spacing:-.045em;line-height:1;font-
 .gap{position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(135deg,var(--y) 0 14px,var(--ink) 14px 28px)}
 footer{text-align:center;color:var(--mut);font-size:13px;padding-bottom:36px}
 @media(prefers-reduced-motion:reduce){.card,.tile,.led .row{opacity:1;transform:none;transition:none}}
+@media(min-width:821px){.stn{margin-bottom:-105px}.stn:last-child{margin-bottom:20px}}@media(max-width:480px){.led{padding:12px 14px;font-size:20px;letter-spacing:.02em}.led .row span:first-child{white-space:nowrap}.ticket .tf{font-size:16px}}
 </style></head><body>
 <div class="top"><b><i>G</i> Gunit Singh · Line 1</b><nav><a href="#now">Now boarding</a><a href="#line">The line</a><a href="#ix">Interchanges</a><a class="p" href="#end">Final stop</a></nav></div>
 <div class="wrap">
@@ -69,7 +71,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding-bottom:36px}
  <div class="ticket"><div class="tp"><span>Journey pass</span><span>No. 0007</span></div><div class="tb"><div><small>Passenger</small><b>Gunit Singh</b><small>From</small><b>Summer Fields School, 2013</b><small>To</small><b>Chief of Staff, 2027</b></div><img src="/images/gunit.jpg" alt="Gunit Singh"></div><div class="tf"><span>VIA BLUONE · MEALGIRI · MASTERS’ UNION</span></div></div></section>
 <div class="led" id="led"><div class="hd"><span>Passenger information</span><span id="clk">--:--</span></div></div>
 <h2 class="sec" id="line">The line, station by station.</h2><p class="sub">Ten stops from school to a founder’s office. Scroll and the train moves.</p>
-<div class="line" id="ln"><div class="rail"><i id="fill"></i></div><div class="train" id="train">🚇</div><div id="stns"></div></div>
+<div class="line" id="ln"><div class="rail"><i id="fill"></i></div><div class="train" id="train"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M7 4h18q3 0 3 4v14q0 4-4 4H8q-4 0-4-4V8q0-4 3-4z" fill="#fff"/><path d="M8 9h7v8H8zM17 9h7v8h-7z" fill="#0C5DA5"/><circle cx="10" cy="21.500" r="1.800" fill="#FFC20E"/><circle cx="22" cy="21.500" r="1.800" fill="#FFC20E"/><path d="M9 26l-3 4M23 26l3 4" stroke="#fff" stroke-width="2.500"/></svg></div><div id="stns"></div></div>
 <h2 class="sec" id="ix">Interchanges.</h2><p class="sub">Four places where I changed what the business could do. Problem, move, result.</p>
 <div class="ix" id="ixg"></div>
 <h2 class="sec">Route legend.</h2><div class="legend" id="lgd"></div>

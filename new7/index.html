@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🍱%3C/text%3E%3C/svg%3E">
 <title>Gunit Singh · Strategy &amp; Operations</title><meta name="description" content="Gunit Singh's portfolio as a bento board: proof, cases and story on one screen.">
 <style>
 @font-face{font-family:BG;src:url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -38,7 +39,7 @@ h1{font-size:clamp(40px,5.4vw,76px);line-height:.95;letter-spacing:-.05em;font-w
 .case h3{max-width:68%}.case .im{position:absolute;right:-20px;bottom:-20px;width:38%;aspect-ratio:1;border-radius:24px;overflow:hidden;transform:rotate(8deg);box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .5s}.case:hover .im{transform:rotate(3deg) scale(1.06)}.case .im img{width:100%;height:100%;object-fit:cover}
 .sk{background:var(--ink);color:#fff}.sk .lab{color:#aaa}.sk li{list-style:none;padding:9px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between;gap:12px;font-weight:600}.sk li span{color:#9a9aa8;font-weight:400;font-size:13px;text-align:right}
 .jr{padding:24px 0 24px 24px}.jr .sc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 8px 0;scrollbar-width:none}.jr .sc::-webkit-scrollbar{display:none}
-.jc{flex:0 0 250px;scroll-snap-align:start;background:var(--bg);border-radius:20px;overflow:hidden}.jc img{height:130px;width:100%;object-fit:cover}.jc div{padding:12px 14px 14px}.jc small{font:11px Mono,monospace;color:var(--mut)}.jc b{display:block;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}.jc p{font-size:13px;line-height:1.35;color:#555;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.jc{flex:0 0 250px;scroll-snap-align:start;background:var(--bg);border-radius:20px;overflow:hidden}.jc img{height:130px;width:100%;object-fit:cover;object-position:50% 22%}.jc div{padding:12px 14px 14px}.jc small{font:11px Mono,monospace;color:var(--mut)}.jc b{display:block;letter-spacing:-.02em;line-height:1.15;margin:2px 0 4px}.jc p{font-size:13px;line-height:1.35;color:#555;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .jr .lab{padding-right:24px}
 .more{background:#fff}.more a,.more div.i{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee;text-decoration:none;font-weight:500}.more .i span,.more a span{color:var(--mut);font-size:13px;text-align:right}.more a:hover b{text-decoration:underline}
 .edu{background:var(--sky)}.edu b{display:block;letter-spacing:-.02em;margin-top:6px}.edu p{font-size:14px;color:#445}
@@ -51,6 +52,7 @@ h1{font-size:clamp(40px,5.4vw,76px);line-height:.95;letter-spacing:-.05em;font-w
 .mb .x{float:right;border:0;background:var(--bg);width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0 40px}
 @media(prefers-reduced-motion:reduce){.c{opacity:1;transform:none;transition:none}h1 em{animation:none}}
+.stat{min-height:168px}.bar{background:rgba(255,255,255,.94)}.edu{align-content:center;display:grid}@media(max-width:560px){.stat{min-height:132px}.case{min-height:240px}}
 </style></head><body>
 <div class="bar"><b>Gunit Singh</b><nav><a href="#proof">Proof</a><a href="#cases">Cases</a><a href="#story">Story</a><a class="p" href="#talk">Let’s talk</a></nav></div>
 <main class="grid" id="g">
@@ -62,18 +64,18 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 0 40px}
 <div id="caseGrid" style="display:contents"></div>
 <section class="c w2 sk"><div class="lab">What I’m good at</div><ul id="sk"></ul></section>
 <section class="c w2 aw"><div class="lab">Recognition</div><div class="st">🏅</div><b>5+ Years Service Award</b><p style="margin-top:6px;color:#5a4030">From the MD and CEO of BluOne, 2026.</p></section>
-<section class="c w4 jr" id="story"><div class="lab">The story so far · swipe →</div><div class="sc" id="sc"></div></section>
-<section class="c w2 more"><div class="lab">More things I’ve made</div><div id="more"></div></section>
+<section class="c w2 h2 more"><div class="lab">More things I’ve made</div><div id="more"></div></section>
 <section class="c w2 edu"><div class="lab">Education</div><div id="edu"></div></section>
+<section class="c w4 jr" id="story"><div class="lab">The story so far · swipe →</div><div class="sc" id="sc"></div></section>
 <section class="c w4 cta" id="talk"><div><div class="lab" style="color:#bbb">Next step</div><h2>Got a founder who needs a second pair of hands? Let’s talk.</h2><p>A 20 minute call is plenty. I’ll bring a sketch of how I’d run your first 90 days.</p></div><div class="pills"><a id="mail" href="#">Email Gunit</a><a class="o" id="li" href="#">LinkedIn</a><a class="o" href="/Gunit-Singh-Resume.pdf">Résumé</a></div></section>
 </main><footer>© 2026 Gunit Singh · <a href="/">Classic site</a></footer>
 <div class="mod" id="mod"><div class="mb" id="mb"></div></div>
 <script src="/shared/data.js"></script><script src="/shared/content.js"></script>
 <script>
 var G=window.GS,$=G.$;$("#mail").href="mailto:"+G.email;$("#li").href=G.linkedin;
-var cols=["a","b","c","d","e","f"],os=[18,58,92,70,40,85];
-$("#proof").innerHTML=G.facts.map(function(f,i){return'<section class="c stat '+cols[i]+'"><svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22"/><circle cx="27" cy="27" r="22" style="--o:'+os[i]+'"/></svg><div class="lab">'+f.w+'</div><div><b>'+(f.p||"")+'<span data-to="'+f.n+'">0</span>'+f.s.replace(' months',' mo')+'</b><p>'+f.l+'</p></div></section>'}).join("");
-$("#caseGrid").innerHTML=G.cases.map(function(c,i){return'<section class="c w2 case k'+(i+1)+'" data-i="'+i+'" tabindex="0" role="button" aria-label="Open case: '+G.esc(c.t)+'"><div><div class="lab">'+c.k+'</div><h3>'+c.t+'</h3><div class="big">'+c.big+'</div></div><span class="go">Read the case <i>→</i></span>'+(c.img?'<div class="im"><img src="'+c.img+'" alt="" loading="lazy"></div>':"")+'</section>'}).join("");
+var cols=["a","b","c","d","e","f"];
+$("#proof").innerHTML=G.facts.map(function(f,i){return'<section class="c stat '+cols[i]+'"><div class="lab">'+f.w+'</div><div><b>'+(f.p||"")+'<span data-to="'+f.n+'">0</span>'+f.s.replace(' months',' mo')+'</b><p>'+f.l+'</p></div></section>'}).join("");
+$("#caseGrid").innerHTML=G.cases.map(function(c,i){return'<section class="c w2 case k'+(i+1)+'" data-i="'+i+'" tabindex="0" role="button" aria-label="Open case: '+G.esc(c.t)+'"><div><div class="lab">'+c.k+'</div><h3>'+c.t+'</h3><div class="big">'+c.big+'</div></div><span class="go">Read the case <i>→</i></span>'+(c.img?'<div class="im"><img src="'+c.img+'" style="object-position:'+c.pos+'" alt="" loading="lazy"></div>':"")+'</section>'}).join("");
 $("#sk").innerHTML=G.skills.map(function(s){return'<li>'+s[0]+'<span>'+s[1].split(",")[0]+'</span></li>'}).join("");
 $("#sc").innerHTML=G.story.map(function(s){return'<div class="jc"><img src="/images/'+s.img+'" alt="" loading="lazy"><div><small>'+s.yr+'</small><b>'+s.t+'</b><p>'+s.txt+'</p></div></div>'}).join("");
 $("#more").innerHTML=G.projects.filter(function(p){return["iso","tracker","mealgiri","comicworld"].indexOf(p.id)<0}).slice(0,8).map(function(p){var h=p.link?(/^http|^\//.test(p.link)?p.link:"/"+p.link):"";return h?'<a href="'+h+'"><b>'+p.title+'</b><span>'+p.type+'</span></a>':'<div class="i"><b style="font-weight:500">'+p.title+'</b><span>'+p.type+'</span></div>'}).join("");
