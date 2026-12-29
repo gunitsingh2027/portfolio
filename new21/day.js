@@ -83,7 +83,7 @@ function frame(now){requestAnimationFrame(frame);var dt=Math.min(.05,(now-last)/
  show(stars,lerp(A.st||0,B.st||0,t));
  /* what the circle is */
  var op={};if(A.k==B.k||!mv)op[A.k]=1;else{if(A.k)op[A.k]=B.k?1-ss(.56,.72,m):1-ss(.75,.95,m);if(B.k)op[B.k]=A.k?ss(.38,.54,m):1}
- if(mv&&B.fl==2)op[A.k]=1;var zt=i==13?1-ss(0,.12,m):1;if(ls.zt!==zt){ls.zt=zt;$("#zt").setAttribute("opacity",zt)}
+ if(mv&&B.fl==2)op[A.k]=1;if(i==12&&mv)op.pie=1-ss(.4,.55,m);var zt=i==13?1-ss(0,.12,m):i==12?ss(.62,.82,m):1,pf=i==12?1-ss(.02,.22,m):1;if(ls.pf!==pf){ls.pf=pf;$("#pt").setAttribute("opacity",pf)}if(ls.zt!==zt){ls.zt=zt;$("#zt").setAttribute("opacity",zt)}
  var wo=op.watch||0,off=O[1]<-O[2]*1.1||O[1]>SH+O[2]*1.1;if(!R&&wo){op.still=wo}
  for(var k in skin)show(skin[k],off?0:op[k]||0);var os=O[2]*(wo&&R?.965:1)/432;set(orb,"transform","translate3d("+O[0].toFixed(2)+"px,"+O[1].toFixed(2)+"px,0) scale("+os.toFixed(4)+")");
  if(R){show(cv,wo);if(wo>.004)watch(A,B,tt,q,m,O,now,dt)}
